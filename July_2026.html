@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>July 2026 Complete Current Affairs - Interactive MCQ Quiz</title>
+<style>
+  :root {
+    --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+    --card-bg: rgba(255, 255, 255, 0.97);
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --accent: #ec4899;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --info-bg: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: var(--bg-grad);
+    min-height: 100vh;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 14px 40px;
+  }
+
+  .header {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 20px;
+    max-width: 820px;
+    width: 100%;
+  }
+
+  .header h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #f472b6, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .header p {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+  }
+
+  .quiz-container {
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    max-width: 820px;
+    width: 100%;
+    padding: 26px 28px;
+    position: relative;
+    overflow: hidden;
+    border-top: 6px solid #ec4899;
+    animation: fadeIn 0.35s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .badge-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .q-counter {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .cat-badge {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+
+  .score-box {
+    display: flex;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .score-correct { color: #059669; background: #ecfdf5; padding: 5px 12px; border-radius: 10px; }
+  .score-wrong { color: #dc2626; background: #fef2f2; padding: 5px 12px; border-radius: 10px; }
+
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #06b6d4, #6366f1, #ec4899);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .question-text {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    text-align: left;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 1.02rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: #6366f1;
+    background: #eef2ff;
+    transform: translateX(4px);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #065f46;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #991b1b;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .extra-info-box {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--info-bg);
+    border-left: 5px solid #6366f1;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .extra-info-box.show {
+    display: block;
+  }
+
+  .extra-title {
+    font-weight: 800;
+    color: #4338ca;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .extra-content {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #334155;
+  }
+
+  .nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 11px 22px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-prev {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .btn-prev:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-prev:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-next {
+    background: linear-gradient(135deg, #4f46e5, #ec4899);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+  }
+  .btn-next:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+  .jump-select {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    font-weight: 600;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .result-screen {
+    text-align: center;
+    display: none;
+    padding: 20px 10px;
+  }
+
+  .result-screen h2 {
+    font-size: 1.9rem;
+    color: #1e1b4b;
+    margin-bottom: 10px;
+  }
+
+  .result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    padding: 16px 24px;
+    border-radius: 16px;
+    min-width: 130px;
+    font-weight: 800;
+  }
+
+  .stat-total { background: #eef2ff; color: #4338ca; }
+  .stat-right { background: #d1fae5; color: #065f46; }
+  .stat-wrong { background: #fee2e2; color: #991b1b; }
+  .stat-pct { background: #fef3c7; color: #92400e; }
+
+  .stat-num { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+
+  @media (max-width: 600px) {
+    .quiz-container { padding: 20px 16px; }
+    .question-text { font-size: 1.08rem; }
+    .option-btn { font-size: 0.95rem; padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🌈 July 2026 Current Affairs Interactive MCQ Quiz</h1>
+    <p>Step-by-Step Questions (One by One) with Complete Extra Facts &amp; Explanations</p>
+  </div>
+
+  <div class="quiz-container" id="quiz-box">
+    <div class="top-bar">
+      <div class="badge-group">
+        <span class="q-counter" id="q-counter">Question 1 / 100</span>
+        <span class="cat-badge" id="q-category">Category</span>
+      </div>
+      <div class="score-box">
+        <span class="score-correct" id="score-correct">✔ 0</span>
+        <span class="score-wrong" id="score-wrong">✘ 0</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="question-text" id="question-text">Loading question...</div>
+
+    <div class="options-list" id="options-list"></div>
+
+    <div class="extra-info-box" id="extra-info-box">
+      <div class="extra-title">💡 Extra Exam Information &amp; Key Facts:</div>
+      <div class="extra-content" id="extra-content"></div>
+    </div>
+
+    <div class="nav-controls">
+      <button class="btn btn-prev" id="prev-btn" onclick="prevQuestion()">⬅ Previous</button>
+      <select class="jump-select" id="jump-select" onchange="jumpToQuestion(this.value)"></select>
+      <button class="btn btn-next" id="next-btn" onclick="nextQuestion()">Next Question ➡</button>
+    </div>
+  </div>
+
+  <div class="quiz-container result-screen" id="result-screen">
+    <h2>🎉 Quiz Completed!</h2>
+    <p style="color:#64748b; font-size:1.05rem;">Here is your performance summary for July 2026 Current Affairs:</p>
+    <div class="result-stats">
+      <div class="stat-card stat-total"><span class="stat-num" id="res-total">0</span>Total MCQs</div>
+      <div class="stat-card stat-right"><span class="stat-num" id="res-correct">0</span>Correct</div>
+      <div class="stat-card stat-wrong"><span class="stat-num" id="res-wrong">0</span>Wrong</div>
+      <div class="stat-card stat-pct"><span class="stat-num" id="res-pct">0%</span>Accuracy</div>
+    </div>
+    <button class="btn btn-next" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+
+<script>
+const quizData = [{"q": "Sarnath became India's 45th World Heritage Site, located in which state? (सारनाथ भारत का 45वां विश्व धरोहर स्थल बन गया, जो किस राज्य में स्थित है?)", "options": ["A. Uttar Pradesh", "B. Bihar", "C. Gujarat", "D. Haryana"], "ans": 0, "category": "Art & Culture", "extra": "Ancient Buddhist Site of Sarnath (Varanasi, UP) is India's 45th UNESCO World Heritage Site. Gautama Buddha delivered his 1st sermon here in the 6th Century BCE. 4 Main Buddhist Pilgrimage Sites: Lumbini (birthplace), Bodh Gaya (enlightenment), Sarnath (1st sermon), Kushinagar (Mahaparinirvana). 43rd UWHS: Charaideo Moidams (Assam); 44th UWHS: Maratha Military Landscapes (MH+TN)."}, {"q": "Which Buddhist pilgrimage site is associated with Gautama Buddha's 'Mahaparinirvana' (Death)?", "options": ["A. Lumbini", "B. Bodh Gaya", "C. Sarnath", "D. Kushinagar"], "ans": 3, "category": "Art & Culture (Extra Info)", "extra": "The 4 Main Buddhist Pilgrimage Sites are: Lumbini, Nepal (Birthplace), Bodh Gaya (Enlightenment), Sarnath (1st Sermon), and Kushinagar (Mahaparinirvana – Death)."}, {"q": "Which country won the FIFA World Cup 2026 title? (किस देश ने फीफा विश्व कप 2026 का खिताब जीता?)", "options": ["A. Argentina", "B. France", "C. Spain", "D. England"], "ans": 2, "category": "Sports", "extra": "23rd FIFA World Cup 2026 | Hosts: USA, Canada, Mexico | Final Venue: MetLife Stadium, New Jersey (US) | Champion: Spain (2nd Title, $50M prize) | Runner-Up: Argentina ($33M) | Total Teams: 48 | Mascots: Maple the Moose (Canada), Zayu the Jaguar (Mexico), Clutch the Bald Eagle (USA)."}, {"q": "Who won the Golden Boot (Top Scorer - 10 goals) and Golden Ball (Best Player) at FIFA World Cup 2026 respectively?", "options": ["A. Lionel Messi & Kylian Mbappé", "B. Kylian Mbappé & Rodri", "C. Rodri & Unai Simón", "D. Pau Cubarsí & Lionel Messi"], "ans": 1, "category": "Sports (Extra Info)", "extra": "FIFA 2026 Awards: Golden Boot: Kylian Mbappé (10 goals, France) | Silver Boot: Lionel Messi (8 goals) | Golden Ball: Rodri (Spain) | Silver Ball: Lionel Messi | Golden Glove: Unai Simón (Spain) | Best Young Player: Pau Cubarsí (Spain) | Fair Play Award: Netherlands."}, {"q": "Which film won the Best Feature Film award at the 72nd National Film Awards 2026? (राष्ट्रीय फिल्म पुरस्कार 2026 में किस फिल्म ने सर्वश्रेष्ठ फिल्म का पुरस्कार जीता?)", "options": ["A. Chandu Champion", "B. Kalki 2898 AD", "C. Article 370", "D. Captain Miller"], "ans": 2, "category": "Film Awards", "extra": "72nd National Film Awards (for 2024): Best Feature Film: Article 370 | Wholesome Entertainment: Kalki 2898 AD | Best Hindi Film: Srikanth | Best Actor: Kartik Aaryan (Chandu Champion) & Mammootty (Bramayugam) | Best Actress: Yami Gautam (Article 370) | Best Director: Rajkumar Periasamy (Amaran) | Best Male Playback Singer: Abhay Jodhpurkar."}, {"q": "Who jointly won the Best Actor award at the 72nd National Film Awards?", "options": ["A. Kartik Aaryan & Mammootty", "B. Rajkummar Rao & Prabhas", "C. Sivakarthikeyan & Dhanush", "D. Ranbir Kapoor & Vikrant Massey"], "ans": 0, "category": "Film Awards (Extra Info)", "extra": "Kartik Aaryan (for Chandu Champion) and Mammootty (for Bramayugam) shared the Best Actor award, while Yami Gautam won Best Actress for Article 370."}, {"q": "What is the rank of India in the Environmental Performance Index (EPI) 2026? (पर्यावरण प्रदर्शन सूचकांक 2026 में भारत का रैंक क्या है?)", "options": ["A. 170", "B. 176", "C. 150", "D. 169"], "ans": 1, "category": "Index & Ranking", "extra": "Environmental Performance Index 2026: Published by Yale and Columbia Universities. India Rank: 176 out of 177 countries (Score: 22.46). Top 3: 1. Estonia, 2. Luxembourg, 3. UK. Last (177th): Laos. Neighbours: Bhutan (52nd), Nepal (128th), Pakistan (157th)."}, {"q": "What is the total financial outlay of the BHAVYA Rasayan Scheme? (भव्य रसायन योजना का कुल वित्तीय परिव्यय क्या है?)", "options": ["A. ₹3,030 Crore", "B. ₹2,030 Crore", "C. ₹4,030 Crore", "D. ₹5,030 Crore"], "ans": 0, "category": "Central Scheme", "extra": "Bharat Audyogik Vikas Yojana Rasayan (BHAVYA Rasayan) Scheme: Approved by Union Cabinet chaired by PM Narendra Modi. Total Outlay: ₹3,030 Crore. Purpose: To establish 3 dedicated Chemical Parks in India."}, {"q": "Who has been appointed as the CEO of NITI Aayog? (नीति आयोग के सीईओ के रूप में किसे नियुक्त किया गया है?)", "options": ["A. Anurag Jain", "B. B.V.R. Subrahmanyam", "C. Nidhi Chhibber", "D. Ashok Kumar Lahiri"], "ans": 0, "category": "Appointment", "extra": "NITI Aayog (National Institution for Transforming India): Founded 1 Jan 2015 (replaced Planning Commission). HQ: New Delhi. Chairman: PM Narendra Modi | Vice Chairman: Ashok Kumar Lahiri | CEO: Anurag Jain."}, {"q": "Which state became the 4th state in post-independence India to pass the Uniform Civil Code (UCC) Bill? (कौन सा राज्य UCC विधेयक पारित करने वाला चौथा राज्य बन गया?)", "options": ["A. Manipur", "B. Meghalaya", "C. Madhya Pradesh", "D. Tripura"], "ans": 2, "category": "Polity & Bills", "extra": "Order of states implementing/passing UCC: 1st Uttarakhand → 2nd Gujarat → 3rd Assam → 4th Madhya Pradesh. (Goa had it since Portuguese rule before independence). Constitutional Article: Article 44 (Part IV - DPSP). Scheduled Tribes (ST) are exempted."}, {"q": "Who received the Lokmanya Tilak National Award 2026? (लोकमान्य तिलक राष्ट्रीय पुरस्कार 2026 किसे मिला?)", "options": ["A. Amit Shah", "B. Nitin Gadkari", "C. Sudha Murty", "D. Ajit Doval"], "ans": 3, "category": "Awards", "extra": "Lokmanya Tilak National Award 2026: Awarded to National Security Adviser (NSA) Ajit Doval by Lokmanya Tilak Smarak Trust, Pune. Cash Prize: ₹1 Lakh. Instituted in 1983."}, {"q": "Which team won the ICC Women's T20 World Cup 2026? (ICC महिला T20 विश्व कप 2026 किस टीम ने जीता?)", "options": ["A. England", "B. India", "C. South Africa", "D. Australia"], "ans": 3, "category": "Sports", "extra": "ICC Women's T20 World Cup 2026: Host Country: England | Champions: Australia (7th Title) | Runners-up: England | Player of the Series: Beth Mooney (Australia) | Most Runs: Danni Wyatt-Hodge (302, England) | Most Wickets: Shree Charani (14, India)."}, {"q": "What is the theme of the 10th India Mobile Congress (IMC) 2026? (इंडिया मोबाइल कांग्रेस 2026 का विषय क्या है?)", "options": ["A. Connect India", "B. Digital India", "C. Scale Without Boundaries", "D. Technology For All"], "ans": 2, "category": "Summit", "extra": "10th India Mobile Congress (IMC) 2026: Theme: 'Scale Without Boundaries' (unveiled by Communications Minister Jyotiraditya M. Scindia). Dates: 7–10 October 2026 | Venue: Yashobhoomi, New Delhi | Organised by: DoT."}, {"q": "Who won the Men's Singles title at the 2026 Wimbledon Championships? ('2026 विंबलडन टाइटल' में पुरुषों का एकल खिताब किसने जीता है?)", "options": ["A. Novak Djokovic", "B. Ivan Dodig", "C. Austin Krajicek", "D. Jannik Sinner"], "ans": 3, "category": "Sports", "extra": "2026 Wimbledon Championships: Men's Singles Winner: Jannik Sinner (Italy), defeated Alexander Zverev (Germany). Men's Doubles: Harri Heliovaara (Finland) & Henry Patten (Great Britain)."}, {"q": "Who won the Women's Singles title at the 2026 Wimbledon Championships? ('2026 विंबलडन टाइटल' में महिला एकल खिताब किसने जीता है?)", "options": ["A. Iga Swiatek", "B. Linda Noskova", "C. Coco Gauff", "D. Barbora Krejčíková"], "ans": 1, "category": "Sports", "extra": "2026 Wimbledon Women's Singles: Linda Noskova (Czech Republic) defeated Karolína Muchová (Czech Republic). Women's Doubles: Guo Hanyu (China) & Kristina Mladenovic (France). Note: Wimbledon (est. 1877) is the oldest Grand Slam, played on Grass Court."}, {"q": "What is the name of India's 1st privately developed orbital rocket? (भारत के निजी तौर पर विकसित पहले कक्षीय रॉकेट का नाम क्या है?)", "options": ["A. Vikram-1", "B. Agnibaan", "C. SSLV", "D. Vikram-S"], "ans": 0, "category": "Space & ISRO", "extra": "Vikram-1 Rocket: India's 1st privately developed orbital rocket, developed by Skyroot Aerospace (Hyderabad) and launched by ISRO from Sriharikota under Mission 'Aagaman'. (Note: Vikram-S in 2022 was India's 1st suborbital private rocket under Mission 'Prarambh')."}, {"q": "Who won the Japan Open 2026 Women's Singles badminton title? (जापान ओपन 2026 महिला एकल खिताब किसने जीता?)", "options": ["A. P. V. Sindhu", "B. Akane Yamaguchi", "C. An Se-young", "D. Chen Yufei"], "ans": 0, "category": "Sports", "extra": "Japan Open 2026 (Badminton) in Tokyo, Japan: Women's Singles Winner: P. V. Sindhu (India) | Men's Singles Winner: Christo Popov (France)."}, {"q": "Borjuli Biodiversity Heritage Site is located in which state? (बोरजुली जैव विविधता विरासत स्थल किस राज्य में स्थित है?)", "options": ["A. Arunachal Pradesh", "B. Assam", "C. Meghalaya", "D. West Bengal"], "ans": 1, "category": "Environment", "extra": "Borjuli Wetland (Borjuli Village, Sonitpur District, Assam) was declared a Biodiversity Heritage Site by the National Biodiversity Authority (NBA) for conserving wild rice (Oryza rufipogon)."}, {"q": "Who became the first Chinese woman to win the Fields Medal (2026)? (फील्ड्स मेडल जीतने वाली पहली चीनी महिला कौन बनीं?)", "options": ["A. Hong Wang", "B. Yu Deng", "C. Maryna Viazovska", "D. Hannah Fry"], "ans": 0, "category": "Awards", "extra": "Fields Medal ('Nobel Prize of Mathematics', awarded every 4 years by IMU): 2026 Winners: 1. Yu Deng (China), 2. Hong Wang (1st Chinese woman winner), 3. John Pardon (USA), 4. Jacob Tsimerman (Canada)."}, {"q": "Who became India's first-ever World Junior Squash Champion in 2026? (भारत का पहला विश्व जूनियर स्क्वैश चैंपियन कौन बना?)", "options": ["A. Anahat Singh", "B. Joshna Chinappa", "C. Dipika Pallikal", "D. Tanvi Khanna"], "ans": 0, "category": "Sports", "extra": "World Squash Junior Championships 2026 (Niagara, Canada): Women's Singles Gold: Anahat Singh (New Delhi, India) defeated Ruqayya Salem (Egypt). Men's Singles: Mohamed Zakaria (Egypt)."}, {"q": "India's first air taxi (eVTOL) prototype was developed by which startup? (भारत का पहला एयर टैक्सी प्रोटोटाइप किस स्टार्टअप द्वारा विकसित किया गया था?)", "options": ["A. Sarla Aviation", "B. The ePlane Company", "C. Agnikul Cosmos", "D. SkyDrive India"], "ans": 1, "category": "Sci-Tech", "extra": "India's 1st Electric Vertical Take-Off and Landing (eVTOL) Aircraft prototype was developed by The ePlane Company, an IIT Madras-incubated startup."}, {"q": "What is the name of India's first approved dengue vaccine? (भारत के पहले स्वीकृत डेंगू वैक्सीन का नाम क्या है?)", "options": ["A. Covaxin", "B. Mosquirix", "C. Dengvaxia", "D. Qdenga"], "ans": 3, "category": "Sci-Tech & Health", "extra": "Qdenga (TAK-003): India's 1st approved dengue vaccine (for ages 4–60), developed by Takeda Pharmaceutical (Japan), manufactured by Takeda GmbH (Germany), and approved by CDSCO. Dengue is caused by Aedes Aegypti mosquito."}, {"q": "What is the name of India's first hydrogen-powered train? (भारत की पहली हाइड्रोजन से चलने वाली ट्रेन का नाम क्या है?)", "options": ["A. NaMo Green Rail", "B. Vande Bharat Green", "C. Hydrogen Express", "D. Amrit Green Rail"], "ans": 0, "category": "Environment & First", "extra": "NaMo Green Rail: India's 1st hydrogen-powered train flagged off by PM Modi on the Jind–Sonipat route (Haryana). Has 10 coaches (1200 kW power) using hydrogen fuel-cell technology with water vapour as the only byproduct."}, {"q": "Which state topped the 1st Investment Friendliness Index 2026 among Large States?", "options": ["A. Gujarat", "B. Maharashtra", "C. Tamil Nadu", "D. Odisha"], "ans": 0, "category": "Index & Ranking", "extra": "1st Investment Friendliness Index 2026 released by NITI Aayog (based on 8 pillars): Large & Overall Top: Gujarat (followed by Maharashtra, Tamil Nadu). Hilly & NE States: Uttarakhand (1st), Assam (2nd). City States & UTs: Goa (1st), Delhi (2nd)."}, {"q": "Prevention of Insults to National Honour (Amendment) Bill, 2026 provides legal protection to which of the following?", "options": ["A. Sare Jahan Se Achha", "B. Vande Mataram", "C. Jana Gana Mana", "D. Ae Mere Watan Ke Logon"], "ans": 1, "category": "Polity & Bills", "extra": "Amends the 1971 Act: Intentional insult to 'Vande Mataram' (National Song written by Bankim Chandra Chattopadhyay in novel Anandamath) is punishable with jail up to 3 years."}, {"q": "INS Malvan belongs to which class of warships? (आईएनएस मालवन किस श्रेणी के युद्धपोतों से संबंधित है?)", "options": ["A. Nilgiri-Class", "B. Visakhapatnam-Class", "C. Mahe-Class", "D. Kamorta-Class"], "ans": 2, "category": "Defence", "extra": "INS Malvan: 2nd of 8 indigenous Anti-Submarine Warfare Shallow Water Crafts (ASW-SWC) of the Mahe-Class, built by Cochin Shipyard and commissioned at Karwar (Karnataka). 1st was INS Mahe."}, {"q": "Andy Burnham became the new Prime Minister of which country? (एंडी बर्नहैम किस देश के नए प्रधान मंत्री बने?)", "options": ["A. Japan", "B. Germany", "C. UK", "D. Indonesia"], "ans": 2, "category": "International", "extra": "Andy Burnham (Labour Party) replaced Keir Starmer as the Prime Minister of the United Kingdom (Capital: London, on River Thames)."}, {"q": "Which country became the third foreign buyer of India's BrahMos supersonic cruise missile system?", "options": ["A. Malaysia", "B. Thailand", "C. Indonesia", "D. Singapore"], "ans": 2, "category": "Defence", "extra": "BrahMos buyers order: 1st Philippines, 2nd Vietnam, 3rd Indonesia. BrahMos is an India–Russia joint venture."}, {"q": "What is the rank of India in the Global Passport Index (GPI) 2026? (ग्लोबल पासपोर्ट इंडेक्स 2026 में भारत की रैंक क्या है?)", "options": ["A. 118th", "B. 125th", "C. 130th", "D. 140th"], "ans": 1, "category": "Index & Ranking", "extra": "Global Passport Index 2026 (by Global Citizen Solutions): India Rank: 125th (Score: 45.1, visa-free access to 26 countries). Top 3: 1. Sweden, 2. Switzerland, 3. Finland."}, {"q": "The 3,600-km I-2SEA undersea cable will connect which three countries? (I-2SEA अंडरसी केबल किन तीन देशों को जोड़ेगी?)", "options": ["A. India, Sri Lanka, Singapore", "B. India, Thailand, Indonesia", "C. India, UAE, Singapore", "D. India, Malaysia, Singapore"], "ans": 3, "category": "International & Tech", "extra": "I-2SEA (India-International Subsea Cable Express Asia): 3,600 km cable connecting India, Malaysia & Singapore. Partners: Microsoft, Lightstorm, Tata Communications."}, {"q": "GAGAN (GPS Aided GEO Augmented Navigation) is jointly developed by ISRO and which organisation?", "options": ["A. DGCA", "B. Airports Authority of India (AAI)", "C. Ministry of Civil Aviation", "D. HAL"], "ans": 1, "category": "Space & ISRO", "extra": "GAGAN is jointly developed by ISRO and Airports Authority of India (AAI). Recently DGCA conducted India's first satellite-based landing system on a commercial jet using GAGAN."}, {"q": "Mobile Phone Manufacturing Scheme (MPMS) was approved with what budget outlay?", "options": ["A. ₹22,919 Crore", "B. ₹50,000 Crore", "C. ₹62,500 Crore", "D. ₹1.27 Lakh Crore"], "ans": 2, "category": "Central Scheme", "extra": "MPMS Budget: ₹62,500 Cr (FY 2026–27 to FY 2030–31). Replaces PLI-LSEM. Expected mobile phone production: ~₹39 Lakh Crore. India is the world's 2nd largest mobile phone manufacturer."}, {"q": "Who won the Men's Singles title at the 22nd Commonwealth Table Tennis Championship 2026?", "options": ["A. Manush Shah", "B. Ankur Bhattacharjee", "C. Harmeet Desai", "D. Manav Thakkar"], "ans": 1, "category": "Sports", "extra": "22nd Commonwealth Table Tennis Championship 2026 held in New Delhi (Mascot: Mayur). Men's Singles Gold: Ankur Bhattacharjee (IND) | Women's Singles Gold: Yashaswini Ghorpade (IND). India won 6 Gold medals."}, {"q": "Who won the Ustad Bismillah Khan Yuva Puraskar 2025 for preserving Haveli Sangeet?", "options": ["A. Rakesh Chaurasia", "B. Acharya Ranchhodlal Goswami", "C. Shakir Khan", "D. Kaushiki Chakraborty"], "ans": 1, "category": "Awards", "extra": "Awarded by Sangeet Natak Akademi to Acharya Ranchhodlal Goswami for preserving Haveli Sangeet. Ustad Bismillah Khan (Shehnai player, Banaras Gharana) received Bharat Ratna in 2001."}, {"q": "The world's oldest scientifically dated Banyan tree (~700 years old) is located in which state?", "options": ["A. Bihar", "B. Uttar Pradesh", "C. West Bengal", "D. Odisha"], "ans": 0, "category": "Environment & First", "extra": "Ficus benghalensis located in Munger District, Bihar (~700 years old), dated via Radiocarbon (Carbon-14) dating by Birbal Sahni Institute of Palaeosciences (BSIP), Lucknow."}, {"q": "Who has been appointed as the new Executive Director of the Reserve Bank of India (RBI) in July 2026?", "options": ["A. M. Rajeshwar Rao", "B. Ravi Shankar", "C. Sanjay Hansda", "D. Swaminathan Janakiraman"], "ans": 1, "category": "Appointment", "extra": "Ravi Shankar appointed ED of RBI. RBI Founded: 1 April 1935 | HQ: Mumbai | 26th Governor: Sanjay Malhotra | 4 Deputy Governors: Rohit Jain, Swaminathan J, Shirish Chandra Murmu, Poonam Gupta."}, {"q": "Who has been reappointed as CBDT Chairman? (सीबीडीटी अध्यक्ष के रूप में किसे नियुक्त किया गया है?)", "options": ["A. Amit Kumar", "B. Ajit Singh", "C. Ravi Agrawal", "D. Nitin Gupta"], "ans": 2, "category": "Appointment", "extra": "Ravi Agrawal reappointed as Chairman of Central Board of Direct Taxes (CBDT), established in 1964 under Central Board of Revenue Act, 1963 (1 Chairman + 6 Members)."}, {"q": "When is International Tiger Day celebrated, and what was its 2026 theme?", "options": ["A. 29 July", "B. 30 July", "C. 1 August", "D. 2 August"], "ans": 0, "category": "Days & Themes", "extra": "International Tiger Day: 29 July. 2026 Theme: 'Securing the Future of Tigers with Indigenous Peoples and Local Communities at the Heart.' Madhav National Park (MP) is India's 58th Tiger Reserve. MP has the largest tiger population."}, {"q": "Viksit Bharat Yuva Connect Programme (VBYCP) 2026 was organised by which ministry?", "options": ["A. Ministry of Education", "B. Ministry of Youth Affairs & Sports", "C. Ministry of Home Affairs", "D. Ministry of Culture"], "ans": 1, "category": "Central Scheme", "extra": "Organised by Ministry of Youth Affairs & Sports via MY Bharat for 15–25-year-old youth. Theme: 'Nasha Mukt Yuva For Viksit Bharat'."}, {"q": "India's 1st Telecom Manufacturing Zone will be set up in which city?", "options": ["A. Indore", "B. Bhopal", "C. Jabalpur", "D. Gwalior"], "ans": 3, "category": "Sci-Tech & First", "extra": "Location: Gwalior, Madhya Pradesh (MoU between DoT and Govt of MP) to build an ecosystem for telecom equipment, data centres, and chip manufacturing."}, {"q": "Who became the new Union Minister of Education in July 2026 replacing Dharmendra Pradhan?", "options": ["A. Ashwini Vaishnaw", "B. Jayant Chaudhary", "C. Manohar Lal", "D. Pralhad Joshi"], "ans": 3, "category": "Appointment", "extra": "Pralhad Joshi became the new Education Minister after Dharmendra Pradhan resigned. He also holds Consumer Affairs, Food & Public Distribution, and New & Renewable Energy."}, {"q": "Who introduced the Public Examinations (Amendment) Bill, 2026 (Anti-Paper Leak Law)?", "options": ["A. Amit Shah", "B. Dharmendra Pradhan", "C. Dr. Jitendra Singh", "D. Piyush Goyal"], "ans": 2, "category": "Polity & Bills", "extra": "Introduced by Dr. Jitendra Singh (MoS Personnel, Public Grievances & Pensions). Provides 5–10 years imprisonment and ₹50 Lakh to ₹5 Crore fine for paper leaks in exams like NEET, UPSC, SSC."}, {"q": "Who flagged-in 'Samudra Pradakshina', India's 1st tri-service all-women circumnavigation expedition?", "options": ["A. Amit Shah", "B. Narendra Modi", "C. S. Jaishankar", "D. Rajnath Singh"], "ans": 3, "category": "Defence", "extra": "Defence Minister Rajnath Singh flagged-in IASV Triveni in Mumbai after a 314-day voyage covering ~25,500 nautical miles."}, {"q": "India's first AI-powered bird sanctuary is being developed in which state?", "options": ["A. Gujarat", "B. Maharashtra", "C. Karnataka", "D. Kerala"], "ans": 1, "category": "Environment & First", "extra": "Thane Creek Flamingo Sanctuary (TCFS), near Mumbai, Maharashtra (Project Cost: ₹45 Crore)."}, {"q": "Which state's Unjha Cumin and Unjha Fennel received GI tags?", "options": ["A. Rajasthan", "B. Gujarat", "C. Madhya Pradesh", "D. Maharashtra"], "ans": 1, "category": "GI Tags", "extra": "Unjha Cumin and Unjha Fennel belong to Mehsana District, Gujarat."}, {"q": "NIDAR 2.0 drone challenge was launched under which initiative of MeitY?", "options": ["A. SwaYaan", "B. Digital India", "C. Startup India", "D. Make in India"], "ans": 0, "category": "Central Scheme", "extra": "NIDAR (National Innovation Challenge for Drone Application and Research) 2.0 launched by MeitY & Drone Federation India under 'SwaYaan' (approved 2022)."}, {"q": "Which Santhali-language film became the first to win a National Film Award?", "options": ["A. Angen (Invisible)", "B. Hul", "C. Baha", "D. Sohrai"], "ans": 0, "category": "Film Awards", "extra": "'Angen (Invisible)', directed by Ravi Raj Murmu, won Best Debut Film of a Director."}, {"q": "Which city was ranked as India's happiest city (6th globally) in the Happy City Index 2026?", "options": ["A. Jaipur", "B. Ahmedabad", "C. Bengaluru", "D. Indore"], "ans": 0, "category": "Index & Ranking", "extra": "Jaipur (Rajasthan) ranked 6th globally and 1st in India. Top 3 globally: 1. Bath (England), 2. Panama City (Panama), 3. Guadalajara (Mexico)."}, {"q": "The International Booker Prize has been renamed as:", "options": ["A. Global Booker Prize", "B. Bukhman International Booker Prize", "C. World Booker Prize", "D. Playrix International Booker Prize"], "ans": 1, "category": "Awards", "extra": "Renamed as 'Bukhman International Booker Prize' (Prize: £100,000). 2026 Winner: Yáng Shuāng-zǐ (Taiwan) for 'Taiwan Travelogue' (translated by Lin King)."}, {"q": "Which country became the first international buyer of India's Astra Mk-1 missile?", "options": ["A. Indonesia", "B. Vietnam", "C. Philippines", "D. Malaysia"], "ans": 0, "category": "Defence", "extra": "Indonesia is the 1st international buyer of Astra Mk-1 (Beyond-Visual-Range Air-to-Air Missile developed by DRDO and manufactured by BDL)."}, {"q": "India's first air-filled rubber dams using South Korean technology have been built in which state?", "options": ["A. Gujarat", "B. Rajasthan", "C. Maharashtra", "D. Punjab"], "ans": 0, "category": "Infrastructure & First", "extra": "Built in Gujarat across 2 rivers: Heran River (Chhota Udepur) and Ambika River (Tapi district) at a cost of ₹162 Crore."}, {"q": "PM Narendra Modi was conferred which country's highest civilian honour 'Bintang Adipurna'?", "options": ["A. Malaysia", "B. Vietnam", "C. Thailand", "D. Indonesia"], "ans": 3, "category": "Awards", "extra": "Presented by Indonesian President Prabowo Subianto. Indonesia Capital: Jakarta; Straits of Malacca lies between Indonesia and Malaysia."}, {"q": "When is National Flag Day observed in India? (भारत में राष्ट्रीय ध्वज दिवस कब मनाया जाता है?)", "options": ["A. 15 August", "B. 26 January", "C. 2 October", "D. 22 July"], "ans": 3, "category": "Days & Themes", "extra": "On 22 July 1947, the Constituent Assembly adopted the Indian National Flag designed by Pingali Venkayya."}, {"q": "When is World Hepatitis Day celebrated every year?", "options": ["A. 28 July", "B. 27 July", "C. 29 July", "D. 26 July"], "ans": 0, "category": "Days & Themes", "extra": "28 July (birthday of Dr. Baruch Blumberg, discoverer of Hepatitis B virus). 2026 Theme: 'Hepatitis: Let's Break It Down'. Affects the liver."}, {"q": "When is GST Day observed every year in India?", "options": ["A. 1 July", "B. 2 July", "C. 3 July", "D. 5 July"], "ans": 0, "category": "Days & Themes", "extra": "GST was implemented on 1 July 2017 via 101st Constitutional Amendment Act, 2016 (Article 279A - GST Council). 12% & 28% slabs abolished; simplified slabs 5% & 18% introduced (+40% for luxury/sin goods)."}, {"q": "Kargil Vijay Diwas is celebrated on which date? (कारगिल विजय दिवस किस तिथि को मनाया जाता है?)", "options": ["A. 26 July", "B. 27 July", "C. 28 July", "D. 29 July"], "ans": 0, "category": "Days & Themes", "extra": "Commemorates India's victory over Pakistan in the 1999 Kargil War (Operation Vijay) in Kargil district, Ladakh."}, {"q": "National Doctor's Day in India is celebrated on 1 July in honour of whom?", "options": ["A. Dr. Bidhan Chandra Roy", "B. Dr. Devi Shetty", "C. Dr. Naresh Trehan", "D. Dr. Randeep Guleria"], "ans": 0, "category": "Days & Themes", "extra": "Observed on 1 July (birth & death anniversary of Dr. Bidhan Chandra Roy, physician & 1st CM of West Bengal, Bharat Ratna 1961). 2026 Theme: 'Behind the Mask: Who Heals the Healers'."}, {"q": "World's first commercial nuclear-powered satellite 'BOHR' was launched by which organization?", "options": ["A. NASA", "B. ISRO", "C. ESA", "D. SpaceX"], "ans": 3, "category": "Space & Tech", "extra": "BOHR (Betavoltaic Orbital High-Reliability), developed by US company City Labs, was launched aboard SpaceX Falcon 9."}, {"q": "Who has been honoured with the 35th Saraswati Samman 2025?", "options": ["A. Ramdarash Mishra", "B. Ranan Prasad", "C. Prabha Varma", "D. Dr. Ramkumar Mukhopadhyay"], "ans": 3, "category": "Awards", "extra": "35th Saraswati Samman (2025) by KK Birla Foundation (₹15 Lakh prize) awarded to Dr. Ramkumar Mukhopadhyay for his novel 'Hara Parbati Katha'. 1st winner was Harivansh Rai Bachchan."}, {"q": "Which city hosted the 2nd Bharat Green Hydrogen Summit 2026?", "options": ["A. Surat", "B. Pune", "C. Hyderabad", "D. New Delhi"], "ans": 3, "category": "Summit", "extra": "Held in New Delhi on July 23, 2026, organised by FICCI. Theme: 'Positioning India as a Global Hydrogen Hub'."}, {"q": "Which scheme was launched with a ₹60,000 Cr budget to modernize 1,000 government ITIs across India?", "options": ["A. PM-Kaushal Vikas Yojana", "B. PM-SETU", "C. Skill India Mission", "D. Digital Bharat Abhiyan"], "ans": 1, "category": "Central Scheme", "extra": "PM-SETU (Pradhan Mantri Skilling and Employability Transformation through Upgraded ITIs): Budget ₹60,000 Cr; Phase 1 covers Odisha, Gujarat & Telangana (200 ITIs)."}, {"q": "Who won India's first Gold Medal at the Commonwealth Games 2026 (Glasgow)?", "options": ["A. Lovlina Borgohain", "B. Gyaneshwari Yadav", "C. Bindyarani Devi", "D. Mirabai Chanu"], "ans": 3, "category": "Sports", "extra": "Mirabai Chanu won Gold in Women's 48 kg weightlifting (her 3rd consecutive CWG Gold: 2018, 2022, 2026). India's 1st overall medal at CWG 2026 was Bronze by Jhandu Kumar in Para Powerlifting."}, {"q": "What is the official mascot of the 2026 Commonwealth Games in Glasgow, Scotland?", "options": ["A. Finnie", "B. Perry", "C. Clyde", "D. Borobi"], "ans": 0, "category": "Sports", "extra": "Mascot: 'Finnie', a Unicorn (national animal of Scotland)."}, {"q": "India's first indigenous expendable turbojet engine was designed and developed by which organisation?", "options": ["A. HAL", "B. DRDO (GTRE)", "C. ISRO", "D. BHEL"], "ans": 1, "category": "Defence", "extra": "Designed by DRDO's Gas Turbine Research Establishment (GTRE), to be manufactured by Azad Engineering (Hyderabad). Weight: 350 kg."}, {"q": "Lokmanya Tilak Jayanti is observed on which date (170th birth anniversary in 2026)?", "options": ["A. 19 February", "B. 23 July", "C. 1 August", "D. 15 August"], "ans": 1, "category": "Days & History", "extra": "Born 23 July 1856 in Ratnagiri, Maharashtra. Newspapers: Kesari (Marathi) & The Mahratta (English). Founded Indian Home Rule League (1916) with Annie Besant. Book: 'Gita Rahasya'."}, {"q": "Who became the UK's first dedicated cabinet-level Minister for Artificial Intelligence?", "options": ["A. Kanishka Narayan", "B. Rishi Sunak", "C. Jonathan Reynolds", "D. Demis Hassabis"], "ans": 0, "category": "Appointment", "extra": "Kanishka Narayan (born in Muzaffarpur, Bihar; MP for Vale of Glamorgan) became UK's 1st cabinet-level AI Minister."}, {"q": "Semicon 2.0 Scheme was approved with a budget outlay of:", "options": ["A. ₹76,000 Crore", "B. ₹1,00,000 Crore", "C. ₹1,27,500 Crore", "D. ₹1,50,000 Crore"], "ans": 2, "category": "Central Scheme", "extra": "Approved by Union Cabinet with an outlay of ₹1,27,500 Crore to accelerate India's semiconductor ecosystem."}, {"q": "Which state announced India's first government-backed AI University?", "options": ["A. Maharashtra", "B. Tamil Nadu", "C. Karnataka", "D. Telangana"], "ans": 2, "category": "Sci-Tech & First", "extra": "Announced by Karnataka CM D. K. Shivakumar."}, {"q": "INS Mahendragiri (Project 17A Nilgiri-class stealth frigate) was commissioned at which place?", "options": ["A. Visakhapatnam", "B. Mumbai", "C. Kochi", "D. Chennai"], "ans": 0, "category": "Defence", "extra": "Commissioned at Visakhapatnam; built by Mazagon Dock Shipbuilders Ltd, Mumbai. Project 17A has 7 frigates: Nilgiri, Udaygiri, Himgiri, Taragiri, Dunagiri, Mahendragiri, and Vindhyagiri (yet to be commissioned)."}, {"q": "Which ministry released the AISHE Report 2023-24?", "options": ["A. Ministry of Skill Development", "B. Ministry of Education", "C. Home Ministry", "D. Ministry of Statistics"], "ans": 1, "category": "Report", "extra": "All India Survey on Higher Education (AISHE) 2023-24 by Ministry of Education: GER: 30 | Total enrolment: 4.50 crore (+31.5%) | STEM enrolment: 1.02 crore | Gender Parity Index (GPI): 1.08."}, {"q": "What is the full form of SOLVE, recently ground-tested by ISRO to support Gaganyaan?", "options": ["A. Sub-Orbital Launch Vehicle For Experiments", "B. Space Orbital Launch Vehicle Engine", "C. Satellite Orbital Launch Vehicle Experiment", "D. Solar Orbital Launch Vehicle Equipment"], "ans": 0, "category": "Space & ISRO", "extra": "SOLVE = Sub-Orbital Launch Vehicle For Experiments, a new reusable sub-orbital launch vehicle supporting the Gaganyaan mission."}, {"q": "Which country chaired the 9th Session of UNCTAD's Intergovernmental Group of Experts (IGE) on Consumer Protection 2026?", "options": ["A. India", "B. Switzerland", "C. South Africa", "D. Brazil"], "ans": 1, "category": "Summit", "extra": "Held in Geneva, Switzerland (UNCTAD HQ, founded 1964). Chaired by Nidhi Khare (Secretary, Dept of Consumer Affairs, India)."}, {"q": "Kinnauri Apple from which state recently received a GI tag along with 7 other products?", "options": ["A. Odisha", "B. Himachal Pradesh", "C. Bihar", "D. West Bengal"], "ans": 1, "category": "GI Tags", "extra": "8 products from Himachal Pradesh got GI tags: Spiti's Seabuckthorn (Chharma), Salooni Safed Makka, Chamba Metal Art, Sirmauri Loiya, Kinnauri Topi, Sepu Vadi of Mandi, Kinnauri Apple, and Kinnauri Jewellery."}, {"q": "Who assumed charge as the 51st Vice Chief of the Air Staff?", "options": ["A. Narmdeshwar Tiwari", "B. Amar Preet Singh", "C. Ashutosh Dixit", "D. Tejinder Singh"], "ans": 2, "category": "Defence Appointments", "extra": "Air Marshal Ashutosh Dixit became the 51st Vice Chief of the Air Staff. Chief of the Air Staff: Air Chief Marshal Amar Preet Singh."}, {"q": "Who assumed charge as the 50th Vice Chief and 31st Chief of the Army Staff respectively?", "options": ["A. Gen. Sandeep Jain & Gen. Dhiraj Seth", "B. Gen. Dhiraj Seth & Gen. Upendra Dwivedi", "C. Gen. Upendra Dwivedi & Gen. Manoj Pande", "D. Gen. Sandeep Jain & Gen. Anil Chauhan"], "ans": 0, "category": "Defence Appointments", "extra": "General Sandeep Jain assumed charge as the 50th Vice Chief of the Army Staff, and General Dhiraj Seth assumed charge as the 31st Chief of the Army Staff."}, {"q": "According to NSO's PLFS 2025, India's overall unemployment rate declined to what eight-year low level?", "options": ["A. 2.4%", "B. 4.8%", "C. 5.0%", "D. 3.1%"], "ans": 3, "category": "Economy & Report", "extra": "NSO Periodic Labour Force Survey (PLFS) 2025: Overall unemployment: 3.1% | Urban: 4.8% | Rural: 2.4%."}, {"q": "India's first and deepest geothermal wells (1,000m depth, 1 MW capacity) were commissioned in which location?", "options": ["A. Nubra Valley", "B. Zanskar Valley", "C. Puga Valley", "D. Drass Valley"], "ans": 2, "category": "Energy & First", "extra": "Commissioned in Puga Valley, Eastern Ladakh (Depth: 1000 metres, Capacity: 1 MW)."}, {"q": "Awiqli (Insulin Icodec), the world's first once-weekly basal insulin developed by Novo Nordisk, was introduced in which country in 2026?", "options": ["A. India", "B. USA", "C. Denmark", "D. UK"], "ans": 0, "category": "Sci-Tech & Health", "extra": "Introduced in India in 2026; developed by Danish company Novo Nordisk."}, {"q": "India's first Made-in-India EXIM shipping container was unveiled at Dadri in which state?", "options": ["A. Uttar Pradesh", "B. Bihar", "C. West Bengal", "D. Gujarat"], "ans": 0, "category": "Infrastructure & First", "extra": "Unveiled by Union Minister Sarbananda Sonowal at Dadri, Uttar Pradesh."}, {"q": "Rashtrapati Bhavan will auction selected gifts of Presidents of India through which online portal?", "options": ["A. E-Sampada", "B. E-Upahaar", "C. GeM Portal", "D. e-Gift India"], "ans": 1, "category": "Portal & App", "extra": "E-Upahaar portal is used to auction selected gifts presented to the President of India."}, {"q": "Baaz Battalions (dedicated Remotely Piloted Aircraft / drone units) are being raised by which force?", "options": ["A. Indian Army", "B. Indian Air Force", "C. Indian Navy", "D. BSF"], "ans": 0, "category": "Defence", "extra": "Indian Army is raising 'Baaz Battalions' as dedicated Remotely Piloted Aircraft (RPA) units for military drone operations & aerial surveillance."}, {"q": "What is the rank of India in the Market Distortions Performance Index (released by Competere Foundation)?", "options": ["A. 47th", "B. 57th", "C. 67th", "D. 77th"], "ans": 1, "category": "Index & Ranking", "extra": "India improved from 82nd to 57th rank in the report 'India's Next Growth Frontier'."}, {"q": "DWEEPTI Yojana (to empower rural women as 'Solar Didis') was launched by which state?", "options": ["A. Odisha", "B. Jharkhand", "C. Madhya Pradesh", "D. Chhattisgarh"], "ans": 3, "category": "State Scheme", "extra": "DWEEPTI (Decentralised Women Empowerment on Energy and Policy for Transformative Inclusion) Yojana launched by Chhattisgarh."}, {"q": "Which bank was named 'World's Best Corporate Bank' by Global Finance in 2026?", "options": ["A. DBS Bank", "B. HSBC", "C. JPMorgan Chase", "D. Bank of America"], "ans": 0, "category": "Banking", "extra": "DBS Bank (HQ: Singapore) was named World's Best Corporate Bank 2026."}, {"q": "India's first direct commercial container cargo train to Nepal (Biratnagar) ran from which Indian port?", "options": ["A. Mumbai Port", "B. Chennai Port", "C. Visakhapatnam Port", "D. Kolkata Port"], "ans": 3, "category": "International & Trade", "extra": "Ran from Kolkata Port to Biratnagar (Nepal) carrying Canola."}, {"q": "How much has the Govt allocated for rural employment under the VB-G RAM G Act, 2025 for FY 2026-27?", "options": ["A. ₹75,000 Crore", "B. ₹85,692 Crore", "C. ₹95,692 Crore", "D. ₹1,00,000 Crore"], "ans": 2, "category": "Central Scheme", "extra": "VB-G RAM G Act, 2025 (came into force 1 July 2026) guarantees 125 days of rural employment (up from 100 days under MGNREGA). Budget: ₹95,692 Cr; highest allocation to Uttar Pradesh. Fund sharing: 60:40 (90:10 for NE/Himalayan states)."}, {"q": "Delhi Lakshmi Yojana (renamed from Mahila Samriddhi Yojana) provides what monthly financial assistance?", "options": ["A. ₹1,000", "B. ₹1,500", "C. ₹2,500", "D. ₹3,000"], "ans": 2, "category": "State Scheme", "extra": "Delhi Government renamed Mahila Samriddhi Yojana as Delhi Lakshmi Yojana, providing ₹2,500 per month to eligible women."}, {"q": "Esha Singh won which medal in Women's 25m Pistol at ISSF World Cup 2026 in Hangzhou?", "options": ["A. Gold", "B. Silver", "C. Bronze", "D. None"], "ans": 0, "category": "Sports", "extra": "ISSF World Cup 2026 (Hangzhou, China): Esha Singh – Gold (25m Pistol); Sainyam Vij – Silver (10m Air Pistol); Manu Bhaker – Bronze (25m Pistol)."}, {"q": "Who will lead the High-Powered Task Force on Examination Reforms announced by PM Modi?", "options": ["A. S. Somanath", "B. V. Kamakoti", "C. Nandan Nilekani", "D. Tapan Deka"], "ans": 2, "category": "Appointment", "extra": "Infosys co-founder Nandan Nilekani chairs the High-Powered Task Force on Examination Reforms."}, {"q": "The 48th Session of the UNESCO World Heritage Committee was held in which city?", "options": ["A. Paris", "B. New Delhi", "C. Busan", "D. Tokyo"], "ans": 2, "category": "Summit", "extra": "48th Session of UNESCO World Heritage Committee was hosted in Busan, South Korea."}, {"q": "International Type 1 Diabetes Summit 2026 was held in which city?", "options": ["A. Jaipur", "B. Udaipur", "C. Bikaner", "D. Jodhpur"], "ans": 3, "category": "Summit & Health", "extra": "Held in Jodhpur, Rajasthan. Diabetes is caused by insufficient insulin production by the pancreas."}, {"q": "Who became the youngest player to score a fifty in T20I cricket (19 balls vs Zimbabwe at age 15y 118d)?", "options": ["A. Ayush Mhatre", "B. Vaibhav Sooryavanshi", "C. Rahmanullah Gurbaz", "D. Yashasvi Jaiswal"], "ans": 1, "category": "Sports", "extra": "Vaibhav Sooryavanshi (15 years, 118 days) also became India's youngest international cricketer (15y 99d vs England, breaking Sachin Tendulkar's record)."}, {"q": "Where was the first flight test of DRDO's Kusha Long-Range Surface-to-Air Missile (LR-SAM) conducted?", "options": ["A. Pokhran, Rajasthan", "B. Sriharikota, Andhra Pradesh", "C. Dr APJ Abdul Kalam Island, Odisha", "D. Chandipur, Odisha"], "ans": 2, "category": "Defence", "extra": "Conducted by DRDO at Dr. APJ Abdul Kalam Island, Odisha."}, {"q": "Who unveiled the statue of Mahatma Gandhi in North Macedonia (Capital: Skopje)?", "options": ["A. Droupadi Murmu", "B. Nirmala Sitharaman", "C. S. Jaishankar", "D. Meenakashi Lekhi"], "ans": 0, "category": "International", "extra": "President Droupadi Murmu unveiled Mahatma Gandhi's statue in North Macedonia."}, {"q": "What is India's global rank in Broad Gauge railway electrification (99.6% electrified)?", "options": ["A. First", "B. Second", "C. Third", "D. Fourth"], "ans": 1, "category": "Index & Infrastructure", "extra": "1. Switzerland (100%), 2. India (99.6%), 3. China. Haryana was India's 1st state with 100% electrified railway network."}, {"q": "Who became the first Indian batsman to score an ODI century at Lord's Cricket Ground (London) in 2026?", "options": ["A. Virat Kohli", "B. Sachin Tendulkar", "C. Rohit Sharma", "D. Sourav Ganguly"], "ans": 2, "category": "Sports", "extra": "Rohit Sharma scored an ODI century vs England at Lord's in 2026."}, {"q": "Which village became Tamil Nadu's first Climate-Resilient Village (CRV)?", "options": ["A. Killai", "B. Muthupet", "C. Kovilur", "D. Pichavaram"], "ans": 0, "category": "Environment & First", "extra": "Killai became Tamil Nadu's first Climate-Resilient Village."}, {"q": "Mini Nandini Krishak Samriddhi Yojana (50% subsidy for 10-cow dairy farm) was launched by which state?", "options": ["A. Rajasthan", "B. Madhya Pradesh", "C. Uttar Pradesh", "D. Haryana"], "ans": 2, "category": "State Scheme", "extra": "Launched by Uttar Pradesh under Nand Baba Milk Mission. (UP Capital: Lucknow on Gomti river; CM: Yogi Adityanath; Gov: Anandiben Patel; Assembly: 403, Lok Sabha: 80, Rajya Sabha: 31)."}, {"q": "PARIVARTAN Scheme to replace old commercial vehicles with BS-VI or EVs was approved by which government?", "options": ["A. Punjab Government", "B. Haryana Government", "C. Uttar Pradesh Govt", "D. Delhi Government"], "ans": 3, "category": "State Scheme", "extra": "Approved by Delhi Government to reduce transport air pollution."}, {"q": "India's first immersive language museum 'Shabdalok' (inaugurated by Amit Shah) is located in which city?", "options": ["A. New Delhi", "B. Kolkata", "C. Mumbai", "D. Chennai"], "ans": 1, "category": "Art & Culture", "extra": "Established by Ministry of Culture at the National Library, Kolkata."}, {"q": "Who has been appointed as the new Chairperson of the National Commission for Minorities (NCM)?", "options": ["A. Iqbal Singh Lalpura", "B. Harjit Singh Grewal", "C. Mukhtar Abbas Naqvi", "D. George Kurian"], "ans": 1, "category": "Appointment", "extra": "Harjit Singh Grewal appointed Chairperson of NCM (established under NCM Act, 1992; HQ: New Delhi)."}, {"q": "VISHWAS 2026 and AMNESTY 2026 initiatives were launched by which organisation?", "options": ["A. EPFO", "B. ESIC", "C. PFRDA", "D. NPS Trust"], "ans": 0, "category": "Central Scheme", "extra": "Both VISHWAS 2026 (damages & penalty settlement) and AMNESTY 2026 (PF trusts regularisation) were launched by Employees' Provident Fund Organisation (EPFO)."}, {"q": "Which state launched 'Kaushal Setu' and 'Kaushal Sarathi' portals?", "options": ["A. Madhya Pradesh", "B. Rajasthan", "C. Bihar", "D. Uttar Pradesh"], "ans": 3, "category": "Portal & App", "extra": "Launched by Uttar Pradesh to make its skill development system paperless and transparent."}, {"q": "Operation Southern Readiness 2026 (26 nations maritime security training) was hosted by Indian Navy at:", "options": ["A. Kochi, Kerala", "B. Mumbai, Maharashtra", "C. Visakhapatnam, Andhra Pradesh", "D. Chennai, Tamil Nadu"], "ans": 0, "category": "Defence Exercise", "extra": "Hosted at Southern Naval Command, Kochi, Kerala."}, {"q": "Who has been appointed as Secretary, Ministry of Earth Sciences?", "options": ["A. M. Ravichandran", "B. Dr. Srinivasa Kumar Tummala", "C. Ajit Kumar Mohanty", "D. Samir V. Kamat"], "ans": 1, "category": "Appointment", "extra": "Dr. Srinivasa Kumar Tummala appointed Secretary, Ministry of Earth Sciences (Minister: Dr. Jitendra Singh)."}, {"q": "Jagannath Rath Yatra (Puri, Odisha) features three chariots: Nandighosa, Taladhwaja, and:", "options": ["A. Darpadalana", "B. Pushpaka", "C. Garudadhwaja", "D. Airavata"], "ans": 0, "category": "Festival & Culture", "extra": "Jagannath Rath Yatra (Puri, Odisha): Nandighosa (Lord Jagannath, 16 wheels), Taladhwaja (Lord Balabhadra), Darpadalana (Devi Subhadra). Travels from Jagannath Temple to Gundicha Temple."}, {"q": "Who has been awarded the 60th Jnanpith Award for 2025?", "options": ["A. R. Vairamuthu", "B. Naresh Mehta", "C. Liladhar Mandloi", "D. Nagarjun"], "ans": 0, "category": "Awards", "extra": "60th Jnanpith Award (2025) awarded to Tamil poet & lyricist R. Vairamuthu (59th was Vinod Kumar Shukla; 1st in 1965 was G. Sankara Kurup; Cash Prize: ₹11 Lakhs)."}, {"q": "India's first monthly Index of Services Production (ISP), covering 19 sub-sectors, was introduced by:", "options": ["A. Ministry of Finance", "B. MoSPI", "C. Ministry of Commerce & Industry", "D. RBI"], "ans": 1, "category": "Economy & Index", "extra": "Introduced by Ministry of Statistics and Programme Implementation (MoSPI)."}, {"q": "Who released the 2nd Edition of the Digital Threat Report 2025–26 focusing on BFSI & Payments?", "options": ["A. MeitY", "B. RBI", "C. NITI Aayog", "D. SEBI"], "ans": 0, "category": "Report", "extra": "Released by Ministry of Electronics and Information Technology (MeitY)."}, {"q": "Which state decided to observe August 16 as 'Ayushman Diwas' instead of 'Khela Hobe Diwas'?", "options": ["A. Odisha", "B. West Bengal", "C. Assam", "D. Jharkhand"], "ans": 1, "category": "Days & State News", "extra": "Announced by West Bengal Chief Minister Suvendu Adhikari."}, {"q": "Former Emir Sheikh Hamad bin Khalifa Al Thani, who passed away at 74, belonged to which country?", "options": ["A. Qatar", "B. Kuwait", "C. Bahrain", "D. Oman"], "ans": 0, "category": "Obituary", "extra": "Former Emir of Qatar (Current Emir: Tamim bin Hamad Al Thani)."}, {"q": "India and New Zealand launched 'Strategic Partnership Roadmap to 2030' targeting what bilateral trade by 2030?", "options": ["A. NZ$5 Billion", "B. NZ$7 Billion (≈ ₹35,000 Cr)", "C. NZ$10 Billion", "D. NZ$12 Billion"], "ans": 1, "category": "International & MoU", "extra": "Signed 10 MoUs during PM Modi's visit to New Zealand (PM: Christopher Luxon)."}, {"q": "What is the rank of the Indian Air Force in the WDMMA Global Air Power Rankings 2026?", "options": ["A. 2nd", "B. 3rd", "C. 4th", "D. 5th"], "ans": 1, "category": "Defence & Index", "extra": "WDMMA Global Air Power Rankings 2026: 1. USA, 2. Russia, 3. Indian Air Force, 4. China."}, {"q": "India inaugurated the 'Manas and Mahabharata' International Centre for Civilizational Studies with which country?", "options": ["A. Kazakhstan", "B. Uzbekistan", "C. Tajikistan", "D. Kyrgyzstan"], "ans": 3, "category": "Art & Culture", "extra": "Manas is the national epic of Kyrgyzstan, paired with the Indian epic Mahabharata."}, {"q": "Who became the 12th Indian cricketer to be inducted into the ICC Hall of Fame?", "options": ["A. Rahul Dravid", "B. Sourav Ganguly", "C. Anil Kumble", "D. Virender Sehwag"], "ans": 1, "category": "Sports", "extra": "Sourav Ganguly became the 12th Indian cricketer inducted into the ICC Hall of Fame (MS Dhoni was inducted in 2025)."}, {"q": "Which airport has been notified as a designated port for import of drugs under the Drugs Rules, 1945 (bringing total to 42)?", "options": ["A. Navi Mumbai International Airport", "B. Noida International Airport", "C. Kempegowda International Airport", "D. Mopa International Airport"], "ans": 0, "category": "Economy", "extra": "Navi Mumbai International Airport became the 42nd notified port of entry for import of drugs."}, {"q": "TribeX digital learning platform to preserve tribal heritage was launched by which ministry?", "options": ["A. Ministry of Culture", "B. Ministry of Education", "C. Ministry of Tourism", "D. Ministry of Tribal Affairs"], "ans": 3, "category": "Central Scheme", "extra": "Launched by Union Minister for Tribal Affairs Jual Oram."}, {"q": "India signed 14 strategic agreements (MoUs) with which country in July 2026?", "options": ["A. Vietnam", "B. Indonesia", "C. Malaysia", "D. Philippines"], "ans": 1, "category": "International & MoU", "extra": "India and Indonesia signed 14 MoUs covering Defence, Outer Space, Maritime Safety, Critical Minerals & Steel Supply Chains."}, {"q": "Kamarajar Port, which became India's 2nd major port with 18-metre draft capability (after Visakhapatnam), is in which state?", "options": ["A. Andhra Pradesh", "B. Kerala", "C. Odisha", "D. Tamil Nadu"], "ans": 3, "category": "Infrastructure & First", "extra": "Kamarajar Port is located in Tamil Nadu; 1st major port with 18m draft was Visakhapatnam Port (AP)."}, {"q": "Which state's Natural History Museum became India's 21st Designated Repository under the Biological Diversity Act, 2002?", "options": ["A. Nagaland", "B. Manipur", "C. Meghalaya", "D. Mizoram"], "ans": 3, "category": "Environment", "extra": "Natural History Museum, Mizoram notified by MoEFCC as India's 21st Designated Repository."}, {"q": "Who has been appointed as the Director of the National Crime Records Bureau (NCRB)?", "options": ["A. Tapan Kumar Deka", "B. Amit Garg", "C. Rajeev Kumar", "D. Vivek Srivastava"], "ans": 1, "category": "Appointment", "extra": "Amit Garg appointed Director of NCRB (Established 1986, HQ: New Delhi, under MHA)."}, {"q": "Sanjeev Jain has been appointed as India's next Ambassador to which country (Capital: Pyongyang)?", "options": ["A. South Korea", "B. North Korea", "C. Japan", "D. Mongolia"], "ans": 1, "category": "Appointment", "extra": "Appointed Ambassador to North Korea (Capital: Pyongyang)."}, {"q": "Sirsa Kinnow, which became Haryana's first GI-tagged fruit, belongs to which state?", "options": ["A. Punjab", "B. Rajasthan", "C. Haryana", "D. Gujarat"], "ans": 2, "category": "GI Tags", "extra": "Sirsa Kinnow is Haryana's first GI-tagged fruit."}, {"q": "PM Cha Shramik Protsahan Yojana (₹313.3 Cr for tea garden workers) was approved by which state?", "options": ["A. Assam", "B. West Bengal", "C. Tripura", "D. Sikkim"], "ans": 1, "category": "State Scheme", "extra": "Approved by West Bengal Government (₹313.3 Crore) to support tea garden workers."}, {"q": "Jalalabad town in Shahjahanpur district, Uttar Pradesh has been renamed as:", "options": ["A. Ramnagar", "B. Ayodhyapuri", "C. Vishnupuri", "D. Parashurampuri"], "ans": 3, "category": "Renamed Places", "extra": "Jalalabad town (Shahjahanpur district, UP) renamed as Parashurampuri."}, {"q": "Mission Kayakalp was launched by which State/UT government to modernise government schools?", "options": ["A. Delhi", "B. Uttar Pradesh", "C. J&K", "D. Bihar"], "ans": 0, "category": "State Scheme", "extra": "Launched by Delhi Government to modernise government schools."}, {"q": "Which state received GI tags for Jalbhara Sandesh, Janai Manohara, and Balagarh Traditional Boats?", "options": ["A. Odisha", "B. Assam", "C. Bihar", "D. West Bengal"], "ans": 3, "category": "GI Tags", "extra": "West Bengal received GI tags for these 3 products (Darjeeling Tea was India's 1st GI tag product)."}, {"q": "Which state launched Rashtriya Parivarik Labh Yojana providing ₹30,000 one-time assistance to BPL families?", "options": ["A. Bihar", "B. Uttar Pradesh", "C. Madhya Pradesh", "D. Rajasthan"], "ans": 1, "category": "State Scheme", "extra": "Launched by Uttar Pradesh Government for BPL families."}, {"q": "Electronic Overseas Citizen of India (e-OCI) card can be stored & downloaded via which mobile app?", "options": ["A. DigiLocker", "B. UMANG", "C. Indian Visa Su-Swagatam", "D. mPassport Seva"], "ans": 2, "category": "Portal & App", "extra": "Launched by Amit Shah; downloadable on 'Indian Visa Su-Swagatam' app."}, {"q": "International Day of Cooperatives is observed every year on:", "options": ["A. 1 July", "B. First Saturday of July", "C. 5 July", "D. Second Saturday of July"], "ans": 1, "category": "Days & Themes", "extra": "Observed on First Saturday of July. 2026 Theme: 'Cooperatives For A Peaceful World!'."}, {"q": "Which state launched 'Operation Surakshit Cyberspace' to protect women and children from cyber threats?", "options": ["A. Gujarat", "B. Maharashtra", "C. Rajasthan", "D. Karnataka"], "ans": 0, "category": "State Campaign", "extra": "Launched by Gujarat Government."}, {"q": "Who was honoured with the 2026 U.S.-India Strategic Partnership Forum (USISPF) Leadership Award in Washington, D.C.?", "options": ["A. N. Chandrasekaran", "B. Mukesh Ambani", "C. Kumar Mangalam Birla", "D. Sunil Bharti Mittal"], "ans": 3, "category": "Awards", "extra": "Awarded to Sunil Bharti Mittal at USISPF Annual Leadership Summit 2026."}, {"q": "NPCI partnered with which two global banking institutions to enable real-time international UPI payments?", "options": ["A. HSBC India and J.P. Morgan Payments", "B. Citibank and Standard Chartered", "C. Deutsche Bank and Barclays", "D. Bank of America and Wells Fargo"], "ans": 0, "category": "Banking & Fintech", "extra": "NPCI partnered with HSBC India and J.P. Morgan Payments for real-time FX conversion & settlement."}, {"q": "Which CPSE (HQ: Ranchi, Jharkhand) was recently granted Miniratna Category-I status by the Ministry of Steel?", "options": ["A. SAIL", "B. MECON Limited", "C. NMDC Limited", "D. MOIL Limited"], "ans": 1, "category": "Economy & PSU", "extra": "MECON Limited (Ranchi, Jharkhand) granted Miniratna Category-I status."}, {"q": "The Ministry of Tourism signed an MoU with which company to promote India's tourism digitally using AI & analytics?", "options": ["A. Microsoft India", "B. Google India", "C. Meta India", "D. Infosys"], "ans": 1, "category": "MoU & Tech", "extra": "Signed with Google India."}, {"q": "World Day Against Trafficking in Persons is observed on which date (2026 Theme: 'Trapped Behind The Scam')?", "options": ["A. 30 July", "B. 29 July", "C. 22 July", "D. 31 July"], "ans": 0, "category": "Days & Themes", "extra": "30 July | 2026 Theme: 'Trapped Behind The Scam'."}, {"q": "Match the July Days correctly: When are World Zoonosis Day, World Population Day, World Youth Skills Day, and World Brain Day observed?", "options": ["A. 6 July, 11 July, 15 July, 22 July", "B. 1 July, 11 July, 17 July, 24 July", "C. 6 July, 15 July, 22 July, 28 July", "D. 11 July, 15 July, 24 July, 28 July"], "ans": 0, "category": "Days & Themes (Extra Info)", "extra": "6 July: World Zoonosis Day | 11 July: World Population Day | 15 July: World Youth Skills Day ('Skills For A Shared Future') | 17 July: World Day for International Justice | 22 July: World Brain Day ('Brain Health: Access For All') | 24 July: Income Tax Day | 28 July: World Nature Conservation Day."}, {"q": "Legendary West Indies cricketer Sir Garfield Sobers, who passed away recently, belonged to which country?", "options": ["A. Jamaica", "B. Barbados (West Indies)", "C. Trinidad & Tobago", "D. Guyana"], "ans": 1, "category": "Obituary (Extra Info)", "extra": "Sir Garfield Sobers was a legendary West Indies cricketer."}, {"q": "Which football star from Brazil announced retirement from international football in July 2026?", "options": ["A. Vinicius Jr.", "B. Neymar", "C. Casemiro", "D. Alisson Becker"], "ans": 1, "category": "Sports One-Liner", "extra": "Neymar (Brazil) announced retirement from international football. Also note: Lionel Messi became the 1st player to start 3 FIFA World Cup finals; FIFA World Cup 2030 will be hosted by Morocco, Spain & Portugal."}, {"q": "Which project won GOLD at the National Awards for e-Governance 2026 in AI & New Age Technologies?", "options": ["A. ICMR-MINDS Project", "B. BHASHINI", "C. Aarogya Setu 2.0", "D. DigiYatra"], "ans": 0, "category": "Awards One-Liner", "extra": "ICMR-MINDS Project won Gold at National Awards for e-Governance 2026."}, {"q": "Who have been appointed as DG of BPR&D and MD & CEO of South Indian Bank respectively?", "options": ["A. Alok Kumar Mittal & Mahesh Pai", "B. Amit Garg & Ravi Shankar", "C. Tapan Deka & Sanjay Malhotra", "D. Naresh Pal Gangwar & Rahul Himalian"], "ans": 0, "category": "Appointments One-Liner", "extra": "Alok Kumar Mittal (DG, BPR&D); Mahesh Pai (MD & CEO, South Indian Bank, HQ: Thrissur, Kerala); Rahul Himalian (CMD, IRCTC); Naresh Pal Gangwar (Higher Education Secretary)."}, {"q": "Which city will host the Global AI Summit in June 2027, and where will Australia's Victoria University open its first India campus?", "options": ["A. Geneva & Gurugram", "B. Paris & Bengaluru", "C. New Delhi & Mumbai", "D. Tokyo & Hyderabad"], "ans": 0, "category": "International One-Liner", "extra": "Global AI Summit (June 2027) will be hosted in Geneva; Victoria University (Australia) will open its 1st India campus in Gurugram."}, {"q": "Which city set a Guinness World Record by planting 3.61 lakh saplings in one hour using the Miyawaki method?", "options": ["A. Surat", "B. Indore", "C. Ahmedabad", "D. Jaipur"], "ans": 2, "category": "Environment One-Liner", "extra": "Ahmedabad set the Guinness World Record by planting 3.61 lakh saplings in one hour using Miyawaki method."}, {"q": "Which state recorded the highest number of cyber fraud complaints in India during the first half of 2026?", "options": ["A. Maharashtra", "B. Uttar Pradesh", "C. Karnataka", "D. Delhi"], "ans": 1, "category": "Report One-Liner", "extra": "Uttar Pradesh recorded the highest cyber fraud complaints in H1 2026. Meanwhile, Gujarat launched the e-Zero FIR system for cyber financial fraud and ranked 1st in 'Most Improvement' under TB-Free India Campaign 2025."}, {"q": "Which IIT will establish a Centre of Excellence for Green Hydrogen Research, and which company developed the 'Bhargavastra' counter-drone system?", "options": ["A. IIT Kanpur & Solar Defence and Aerospace Ltd", "B. IIT Madras & HAL", "C. IIT Bombay & DRDO", "D. IIT Delhi & BEL"], "ans": 0, "category": "Sci-Tech & Defence One-Liner", "extra": "IIT Kanpur will set up a CoE for Green Hydrogen Research; Solar Defence and Aerospace Ltd (Nagpur) developed 'Bhargavastra' counter-drone system; DRDO is developing UFOSS (Underwater Fiber Optic Sensing System)."}, {"q": "What is the new name of the Chief Minister's Breakfast Scheme in Tamil Nadu?", "options": ["A. Kalaignar Breakfast Scheme", "B. Perunthalaivar Kamarajar Breakfast Scheme", "C. Anna Breakfast Scheme", "D. Amma Breakfast Scheme"], "ans": 1, "category": "State Scheme One-Liner", "extra": "Renamed as 'Perunthalaivar Kamarajar Breakfast Scheme' in Tamil Nadu. Also note: CRPF Foundation Day 2026 marked its 87th anniversary; MRF was ranked India's most valuable & strongest tyre brand."}];
+
+let currentIndex = 0;
+let userAnswers = new Array(quizData.length).fill(null);
+
+const qCounter = document.getElementById('q-counter');
+const qCategory = document.getElementById('q-category');
+const scoreCorrectEl = document.getElementById('score-correct');
+const scoreWrongEl = document.getElementById('score-wrong');
+const progressBar = document.getElementById('progress-bar');
+const questionText = document.getElementById('question-text');
+const optionsList = document.getElementById('options-list');
+const extraInfoBox = document.getElementById('extra-info-box');
+const extraContent = document.getElementById('extra-content');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const jumpSelect = document.getElementById('jump-select');
+
+function initJumpMenu() {
+  jumpSelect.innerHTML = '';
+  quizData.forEach((_, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = `Go to Q.${idx + 1}`;
+    jumpSelect.appendChild(opt);
+  });
+}
+
+function updateScoreDisplay() {
+  let correct = 0, wrong = 0;
+  userAnswers.forEach((ans, idx) => {
+    if (ans !== null) {
+      if (ans === quizData[idx].ans) correct++;
+      else wrong++;
+    }
+  });
+  scoreCorrectEl.textContent = `✔ ${correct}`;
+  scoreWrongEl.textContent = `✘ ${wrong}`;
+}
+
+function loadQuestion(index) {
+  currentIndex = index;
+  const item = quizData[index];
+
+  qCounter.textContent = `Question ${index + 1} / ${quizData.length}`;
+  qCategory.textContent = item.category;
+  progressBar.style.width = `${((index + 1) / quizData.length) * 100}%`;
+  questionText.textContent = `${index + 1}. ${item.q}`;
+  jumpSelect.value = index;
+
+  optionsList.innerHTML = '';
+  const chosen = userAnswers[index];
+
+  item.options.forEach((optText, optIdx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span>${optText}</span>`;
+
+    if (chosen !== null) {
+      btn.disabled = true;
+      if (optIdx === item.ans) {
+        btn.classList.add('correct');
+        btn.innerHTML += '<span>✅</span>';
+      } else if (optIdx === chosen) {
+        btn.classList.add('wrong');
+        btn.innerHTML += '<span>❌</span>';
+      }
+    } else {
+      btn.onclick = () => selectAnswer(optIdx);
+    }
+    optionsList.appendChild(btn);
+  });
+
+  if (chosen !== null) {
+    extraContent.textContent = item.extra;
+    extraInfoBox.classList.add('show');
+  } else {
+    extraInfoBox.classList.remove('show');
+  }
+
+  prevBtn.disabled = index === 0;
+  nextBtn.textContent = index === quizData.length - 1 ? 'Finish Quiz 🏁' : 'Next Question ➡';
+  updateScoreDisplay();
+}
+
+function selectAnswer(optIdx) {
+  if (userAnswers[currentIndex] !== null) return;
+  userAnswers[currentIndex] = optIdx;
+  loadQuestion(currentIndex);
+}
+
+function nextQuestion() {
+  if (currentIndex < quizData.length - 1) {
+    loadQuestion(currentIndex + 1);
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    loadQuestion(currentIndex - 1);
+  }
+}
+
+function jumpToQuestion(val) {
+  loadQuestion(parseInt(val, 10));
+}
+
+function showResults() {
+  document.getElementById('quiz-box').style.display = 'none';
+  const resScreen = document.getElementById('result-screen');
+  resScreen.style.display = 'block';
+
+  let correct = 0, wrong = 0;
+  userAnswers.forEach((ans, idx) => {
+    if (ans !== null) {
+      if (ans === quizData[idx].ans) correct++;
+      else wrong++;
+    }
+  });
+  const pct = Math.round((correct / quizData.length) * 100);
+  document.getElementById('res-total').textContent = quizData.length;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-pct').textContent = `${pct}%`;
+}
+
+function restartQuiz() {
+  userAnswers = new Array(quizData.length).fill(null);
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-box').style.display = 'block';
+  loadQuestion(0);
+}
+
+initJumpMenu();
+loadQuestion(0);
+</script>
+</body>
+</html>
