@@ -29,21 +29,21 @@
       { "title": "", "file": "" }
     ],
     "CURRENT AFFAIRS · MAY 2026": [
-      { "title": "", "file": "" },
+      { "title": "May_2026", "file": "May_2026.html" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
       { "title": "", "file": "" }
     ],
     "CURRENT AFFAIRS · JUNE 2026": [
-      { "title": "", "file": "" },
+      { "title": "June_2026", "file": "June_2026.html" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
       { "title": "", "file": "" }
     ],
     "CURRENT AFFAIRS · JULY 2026": [
-      { "title": "", "file": "" },
+      { "title": "July_2026", "file": "July_2026.html" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
@@ -114,7 +114,7 @@
     "POLITICAL SCIENCE": [
       { "title": "Power_Sharing", "file": "Power_Sharing.html" },
       { "title": "Federalism", "file": "Federalism.html" },
-      { "title": "", "file": "" },
+      { "title": "DEMOCRACY AND DEVERSITY", "file": "DEMOCRACY AND DEVERSITY.html" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
       { "title": "", "file": "" },
