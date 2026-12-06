@@ -8,14 +8,14 @@
 <style>
 :root{--primary:#6d28d9;--deep:#4c1d95;--accent:#fbbf24;--bg:#f5f3ff;--card:#ffffff;--ink:#241746;--muted:#71658b;--line:#e6ddf7;--good:#15803d;--bad:#b91c1c;--pill-bg:#ede9fe;--pill-ink:#6d28d9;}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Oriya","Noto Sans",sans-serif;font-size:17px;line-height:1.55;background:linear-gradient(145deg,#fdf2f8 0%,#f3e8ff 45%,#e0f2fe 100%);background-attachment:fixed;color:var(--ink);min-height:100vh;padding-bottom:76px;transition:background .2s;}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Oriya","Noto Sans",sans-serif;font-size:17px;line-height:1.55;background:linear-gradient(145deg,#fdf2f8 0%,#f3e8ff 45%,#e0f2fe 100%);background-attachment:fixed;color:var(--ink);min-height:100vh;padding-bottom:calc(90px + min(env(safe-area-inset-bottom,0px),10px));transition:background .2s;}
 body.dark{--bg:#101827;--card:#1d293b;--ink:#edf2f7;--muted:#aab7c8;--line:#344256;--pill-bg:#312e81;--pill-ink:#e0e7ff;background:linear-gradient(145deg,#111827,#1e1b4b 55%,#172554);background-attachment:fixed;}
 body.quiz-mode header,body.quiz-mode footer{display:none!important}
 body.quiz-mode{padding-bottom:0;overflow:hidden}
 body.quiz-mode main{padding:0;max-width:100%;height:100vh;display:flex;flex-direction:column}
 body.quiz-mode #quizScreen.screen.active{display:flex;flex-direction:column;flex:1;min-height:0;padding:6px 8px;gap:8px}
 body.quiz-mode #noteActionToolbar{flex-shrink:0;margin-bottom:0!important;display:flex!important;gap:6px}
-body.quiz-mode #quizFrameContainer{flex:1;min-height:0;display:flex;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+body.quiz-mode #quizFrameContainer{position:relative;flex:1;min-height:0;display:flex;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.1)}
 body.quiz-mode #quizFrame{flex:1;width:100%;height:100%;border:0;display:block;background:#fff}
 body.quiz-mode #quizScreen .btnrow{margin:0!important;flex-shrink:0}
 body.quiz-mode #quizScreen .btnrow .back{margin-top:0!important}
@@ -105,12 +105,14 @@ body.dark .pro-quote{color:#94a3b8;border-color:#475569;}
 .quick-btn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:750;color:var(--ink);cursor:pointer;transition:.15s;box-shadow:0 2px 8px rgba(76,29,149,.05);}
 .quick-btn span:first-child{font-size:22px;line-height:1;}
 .quick-btn:active{transform:scale(.94);background:var(--pill-bg);}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:60;box-shadow:0 -6px 18px rgba(76,29,149,.12);}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;align-items:stretch;padding:6px 8px calc(6px + min(env(safe-area-inset-bottom,0px),10px));z-index:60;box-shadow:0 -6px 18px rgba(76,29,149,.12);}
 .bottom-nav.hidden{display:none;}
-.nav-item{flex:1;background:none;border:0;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:10.5px;font-weight:750;cursor:pointer;border-radius:10px;transition:.15s;font-family:inherit;}
-.nav-item .nav-icon{font-size:20px;line-height:1;transition:.2s;}
+.nav-item{flex:1;background:none;border:0;padding:6px 2px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1;color:var(--muted);font-size:10.5px;font-weight:750;cursor:pointer;border-radius:10px;transition:.15s;font-family:inherit;}
+.nav-item .nav-icon{display:grid;place-items:center;width:28px;height:28px;transition:.2s;}
+.nav-item .nav-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
 .nav-item.active{color:var(--primary);background:var(--pill-bg);}
-.nav-item.active .nav-icon{transform:scale(1.15);}
+.nav-item.active .nav-icon{transform:scale(1.1);}
+.nav-item.active .nav-icon svg{stroke-width:2.3;}
 body.dark .nav-item.active{color:#c4b5fd;}
 .wrong-folder{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 2px 10px rgba(76,29,149,.05);}
 .wrong-folder.ca-folder{border-left:5px solid #f59e0b;}
@@ -121,6 +123,99 @@ body.dark .nav-item.active{color:#c4b5fd;}
 .qnum-badge{display:inline-block;background:#7c3aed;color:#fff;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;margin-right:6px;letter-spacing:.3px;vertical-align:middle;}
 #toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:#1f2937;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90vw;text-align:center;}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.tt-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 12px}
+.tt-day{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.2}
+.tt-day small{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.tt-day.sel{background:linear-gradient(135deg,#6d28d9,#4f46e5);color:#fff;border-color:transparent}
+.tt-day.sel small{color:#ddd6fe}
+.tt-day.today:not(.sel){border-color:#db2777;color:#db2777}
+.tt-item{display:flex;gap:10px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-left:5px solid #8b5cf6;border-radius:12px;padding:10px 12px;margin-bottom:9px;box-shadow:0 3px 10px rgba(76,29,149,.06)}
+.tt-item.now{border-left-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.35)}
+.tt-item.done{opacity:.55}
+.tt-item.done .tt-sub{text-decoration:line-through}
+.tt-time{min-width:84px;font-size:12.5px;font-weight:800;color:#6d28d9;line-height:1.35}
+body.dark .tt-time{color:#c4b5fd}
+.tt-time span{display:block;color:var(--muted);font-weight:700}
+.tt-main{flex:1;min-width:0}
+.tt-sub{font-size:16px;font-weight:800;word-break:break-word}
+.tt-note{font-size:13.5px;color:var(--muted);margin-top:2px;word-break:break-word}
+.tt-act{display:flex;flex-direction:column;gap:6px;align-items:flex-end;justify-content:space-between}
+.tt-act button{border:0;background:var(--pill-bg);color:var(--pill-ink);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.tt-act .tt-chk{width:26px;height:26px;padding:0;font-size:15px;border-radius:50%;background:transparent;border:2px solid #a78bfa}
+.tt-item.done .tt-chk{background:#16a34a;border-color:#16a34a;color:#fff}
+.tt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 12px}
+.tt-chip{border:1.5px solid #c4b5fd;background:var(--card);color:var(--ink);border-radius:18px;padding:6px 12px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.tt-chip.on{background:#6d28d9;color:#fff;border-color:#6d28d9}
+.tt-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tt-lbl{font-size:13px;font-weight:800;color:var(--muted)}
+.tt-now{border-left:5px solid #16a34a}
+
+body.quiz-mode #quizScreen .btnrow{gap:8px}
+body.quiz-mode #quizScreen .btnrow .back,#quizScreen .btnrow .back{padding:7px 10px;font-size:14px;line-height:1.2;border-width:1.5px;border-radius:18px;box-shadow:none;margin-top:0!important}
+body.quiz-mode #quizScreen{padding:4px 8px 6px!important;gap:5px!important}
+body.quiz-mode #noteActionToolbar .btn{padding:7px 8px!important;font-size:12.5px!important;border-radius:9px}
+@media (orientation:landscape) and (max-height:520px){
+  body.quiz-mode #quizScreen .btnrow .back,#quizScreen .btnrow .back{padding:4px 8px;font-size:12.5px}
+  body.quiz-mode #noteActionToolbar .btn{padding:4px 6px!important;font-size:11.5px!important}
+}
+
+body{color-scheme:light}
+body.dark{color-scheme:dark}
+body.dark .card h3,body.dark #studyClock{color:#c4b5fd!important}
+body.dark #appVersion{color:#e0e7ff!important}
+body.dark #captureChosen{background:#3b1d24!important;color:#fee2e2;border-color:#7f1d1d!important}
+body.dark #captureCorrect{background:#12301f!important;color:#dcfce7;border-color:#166534!important}
+body.dark #captureQ{background:#1d293b;color:#edf2f7;border-color:#4c1d95!important}
+body.dark .modal-box div[onclick^="fillCaptureCorrect"]{background:#312e81!important;border-color:#4338ca!important;color:#ede9fe}
+body.dark .tile{box-shadow:0 5px 14px rgba(0,0,0,.35)}
+body.dark .quick-btn,body.dark .subject{box-shadow:none}
+.theme-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.theme-seg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 4px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.3}
+.theme-seg button.on{background:linear-gradient(135deg,#6d28d9,#4f46e5);color:#fff;border-color:transparent}
+
+#routineCard,#revCard{padding:10px 12px;margin-bottom:8px;border-radius:14px}
+.rt-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rt-lbl{font-size:12px;font-weight:800;color:var(--muted)}
+.rt-mini{border:0;background:var(--pill-bg);color:var(--pill-ink);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.rt-main{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.rt-sub{font-size:17px;font-weight:850;line-height:1.3;min-width:0;word-break:break-word}
+.rt-done{border:0;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,#10b981,#047857);font-family:inherit;cursor:pointer;white-space:nowrap}
+.rt-done.undo{background:#64748b}
+.rt-meta{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px;word-break:break-word}
+.rt-next{font-size:12.5px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.rv-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.rv-row .t{font-size:14px;font-weight:800;word-break:break-word}
+.rv-row .m{font-size:12px;color:var(--muted)}
+.pro-widget{padding:14px 16px;gap:8px;margin-bottom:12px;border-radius:18px}
+.pro-hello{font-size:20px}
+.pro-clock-box{padding:6px 12px}
+.pro-clock{font-size:20px}
+.pro-date-row{padding:6px 10px;margin-top:0}
+.pro-quote{padding-top:6px;font-size:12px}
+.section-title{margin:12px 0 8px}
+body.home-compact main{padding-top:12px}
+
+.bottom-nav{padding:3px 6px calc(3px + min(env(safe-area-inset-bottom,0px),10px));box-shadow:0 -4px 12px rgba(76,29,149,.1)}
+.nav-item{min-height:44px;padding:3px 2px;gap:1px;font-size:10px;border-radius:9px}
+.nav-item .nav-icon{width:22px;height:22px}
+.nav-item .nav-icon svg{width:20px;height:20px}
+.nav-item.active .nav-icon{transform:none}
+body{padding-bottom:calc(60px + min(env(safe-area-inset-bottom,0px),10px))}
+#toast{bottom:68px}
+.grid .tile{min-height:64px!important;padding:10px 8px;gap:3px!important;font-size:13.5px!important;border-radius:12px}
+.grid .tile span{font-size:22px!important}
+.grid{gap:10px}
+.quick-btn{padding:9px 4px;border-radius:12px;font-size:10.5px;gap:3px}
+.quick-btn span:first-child{font-size:19px}
+.grid .tile[style*="grid-column"]{gap:8px!important;font-size:15px!important;min-height:50px!important;flex-direction:row!important}
+
+body.quiz-mode main{height:100vh;height:100dvh}
+body.quiz-mode #quizScreen .btnrow{margin:0 -8px!important;padding:7px 10px calc(7px + min(env(safe-area-inset-bottom,0px),12px));background:var(--card);border-top:1.5px solid var(--line);box-shadow:0 -5px 14px rgba(76,29,149,.12);gap:10px}
+body.quiz-mode #quizScreen .btnrow .back{padding:9px 10px;font-size:15px;border:2px solid #8b5cf6;background:var(--pill-bg);color:var(--pill-ink);font-weight:800}
+body.dark.quiz-mode #quizScreen .btnrow .back,body.dark #quizScreen .btnrow .back{background:#312e81;color:#f5f3ff}
+body.quiz-mode #quizFrameContainer{margin-bottom:0}
+
 </style>
 </head>
 <body>
@@ -147,12 +242,15 @@ body.dark .nav-item.active{color:#c4b5fd;}
     </div>
     <div class="pro-quote" id="dailyQuote">"ଶିକ୍ଷା ହେଉଛି ସଫଳତାର ଚାବିକାଠି।"</div>
   </div>
+  <div id="routineCard" class="card" style="display:none"></div>
+  <div id="revCard" class="card" style="display:none;border-left:5px solid #f59e0b"></div>
   <h3 class="section-title">📚 ମୁଖ୍ୟ ବିଭାଗ</h3>
   <div class="grid">
     <button class="tile" onclick="openMcqSetup()" style="flex-direction:column;gap:6px;min-height:88px;font-size:14px;"><span style="font-size:28px;">📝</span>MCQ Practice</button>
     <button class="tile" onclick="showClasses()" style="flex-direction:column;gap:6px;min-height:88px;font-size:14px;"><span style="font-size:28px;">📂</span>OAVS Notes</button>
     <button class="tile" onclick="openOfflineQuizMenu()" style="flex-direction:column;gap:6px;min-height:88px;font-size:14px;"><span style="font-size:28px;">⚡</span>Downloaded</button>
     <button class="tile" onclick="openWrongQs()" style="flex-direction:column;gap:6px;min-height:88px;font-size:14px;"><span style="font-size:28px;">❌</span>Wrong Questions</button>
+    <button class="tile" onclick="showScreen('timetable')" style="grid-column:1/-1;flex-direction:row;gap:10px;min-height:68px;font-size:16px;background:linear-gradient(135deg,#db2777,#7c3aed);"><span style="font-size:26px;">📅</span>ମୋ Time Table / Routine</button>
   </div>
   <h3 class="section-title">🛠 ଶୀଘ୍ର ପ୍ରବେଶ</h3>
   <div class="quick-actions">
@@ -165,7 +263,7 @@ body.dark .nav-item.active{color:#c4b5fd;}
 
 <section id="months" class="screen"><h2>📰 Current Affairs · 2026</h2><div class="grid" id="monthGrid"></div><button type="button" class="back" onclick="goBack()">← Back</button></section>
 <section id="subjects" class="screen"><h2 id="subjectTitle">Select Subject</h2><div id="subjectList"></div><button type="button" class="back" onclick="goBack()">← Back</button></section>
-<section id="folder" class="screen"><h2 id="folderTitle">OAVS Notes</h2><div class="card"><p id="folderMessage" class="muted">Google Drive folder is ready for your chapters.</p><button type="button" class="btn full" onclick="openDrive()">📂 Open Google Drive</button><button type="button" class="btn light full" onclick="bookmarkCurrent()">⭐ Bookmark this Subject</button><p id="noteStatus" style="font-size:14px;color:var(--muted);margin-top:10px;text-align:center;"></p></div><button type="button" class="back" onclick="goBack()">← Back</button></section>
+<section id="folder" class="screen"><h2 id="folderTitle">OAVS Notes</h2><div class="card"><p id="folderMessage" class="muted">HTML Notes ବା Google Drive ରୁ ଆପଣଙ୍କ chapters ଖୋଲନ୍ତୁ।</p><button type="button" class="btn full" onclick="openHtmlNotes()">📄 Open HTML Notes</button><button type="button" class="btn light full" onclick="openDrive()">📂 Open Google Drive</button><button type="button" class="btn light full" onclick="openSubjectOffline()">📴 Downloaded Notes (Offline)</button><button type="button" class="btn light full" onclick="bookmarkCurrent()">⭐ Bookmark this Subject</button><p id="noteStatus" style="font-size:14px;color:var(--muted);margin-top:10px;text-align:center;"></p></div><button type="button" class="back" onclick="goBack()">← Back</button></section>
 
 <section id="mcqSetup" class="screen">
 <h2>OAVS · MCQ Practice</h2>
@@ -185,8 +283,11 @@ body.dark .nav-item.active{color:#c4b5fd;}
 </section>
 
 <section id="offlineQuizMenuScreen" class="screen">
-<h2>⚡ Downloaded Quiz Sets</h2>
-<div class="card"><p class="muted">ଅଫଲାଇନ୍‌ରେ ଅଭ୍ୟାସ କରିବା ପାଇଁ ଆପଣଙ୍କ ଡାଉନଲୋଡ୍ ହୋଇଥିବା ସେଟ୍:</p><div id="downloadedQuizList"></div></div>
+<h2 id="dlQuizHead">⚡ Downloaded Quiz Sets</h2>
+<div class="card" id="dlQuizCard"><p class="muted">ଅଫଲାଇନ୍‌ରେ ଅଭ୍ୟାସ କରିବା ପାଇଁ ଆପଣଙ୍କ ଡାଉନଲୋଡ୍ ହୋଇଥିବା ସେଟ୍:</p><div id="downloadedQuizList"></div></div>
+<h2 id="dlNotesHead" style="margin-top:18px;">📄 Downloaded Notes</h2>
+<button type="button" id="dlShowAll" class="btn light full" style="display:none;margin:0 0 10px" onclick="openOfflineQuizMenu()">📋 ସବୁ Downloads ଦେଖ</button>
+<div class="card"><p class="muted">ଇଣ୍ଟରନେଟ୍ ବିନା ପଢ଼ିବା ପାଇଁ ଡାଉନଲୋଡ୍ ହୋଇଥିବା Notes:</p><div id="downloadedNotesList"></div></div>
 <button type="button" class="back" onclick="goBack()">← Back</button>
 </section>
 
@@ -196,11 +297,13 @@ body.dark .nav-item.active{color:#c4b5fd;}
 <button type="button" id="captureBtn" class="btn orange" style="display:none;flex:1;padding:10px;font-size:13px;" onclick="toggleCaptureMode()">🎯 Capture</button>
 <button type="button" id="manualWrongBtn" class="btn purple" style="display:none;flex:1;padding:10px;font-size:13px;" onclick="manualScanWrong()">📌 Auto</button>
 <button type="button" id="debugBtn" class="btn cyan" style="display:none;padding:10px;font-size:13px;" onclick="debugQuizFrame()">🔍</button>
+<button type="button" id="noteSaveBtn" class="btn green" style="display:none;flex:1;padding:10px;font-size:13px;" onclick="saveCurrentNote()">💾 Save Page</button>
+<button type="button" id="noteSaveAllBtn" class="btn orange" style="display:none;flex:1;padding:10px;font-size:13px;" onclick="saveAllNotes()">📥 Save All</button>
 </div>
 <div id="quizFrameContainer"><iframe id="quizFrame" title="Content Viewer" onload="hookQuizFrame()"></iframe></div>
-<div class="btnrow" style="margin-top:14px;">
-<button type="button" id="viewerBackButton" class="back" style="margin-top:0;" onclick="handleViewerBack()">← Back</button>
-<button type="button" class="back home-alt" style="margin-top:0;" onclick="goHomeFromViewer()">⌂ Home</button>
+<div class="btnrow" style="display:none!important">
+<button type="button" id="viewerBackButton" class="back vb-icon" aria-label="Back" title="Back" onclick="handleViewerBack()">←</button>
+<button type="button" class="back home-alt vb-icon" aria-label="Home" title="Home" onclick="goHomeFromViewer()">🏠</button>
 </div>
 </section>
 
@@ -222,6 +325,35 @@ body.dark .nav-item.active{color:#c4b5fd;}
 
 <section id="bookmarks" class="screen"><h2>⭐ Bookmarks</h2><div id="bookmarkList"></div><button type="button" class="btn red full" onclick="clearBookmarks()">Clear All Bookmarks</button><button type="button" class="back" onclick="goBack()">← Back</button></section>
 
+<section id="timetable" class="screen">
+<h2>📅 ମୋ Time Table</h2>
+<div class="card tt-now" id="ttNow"></div>
+<div class="tt-days" id="ttDays"></div>
+<div id="ttList"></div>
+<button type="button" class="btn green full" onclick="ttOpenForm()">➕ ନୂଆ ସମୟ ଯୋଡ଼</button>
+<div class="card" id="ttForm" style="display:none;margin-top:12px">
+  <div class="tt-lbl">ଦିନ (ଗୋଟିଏରୁ ଅଧିକ ବାଛି ପାରିବ)</div>
+  <div class="tt-chips" id="ttFormDays"></div>
+  <div class="tt-row2">
+    <div><div class="tt-lbl">ଆରମ୍ଭ ସମୟ</div><input type="time" id="ttStart" class="field"></div>
+    <div><div class="tt-lbl">ଶେଷ ସମୟ</div><input type="time" id="ttEnd" class="field"></div>
+  </div>
+  <div class="tt-lbl">ବିଷୟ</div>
+  <select id="ttSub" class="field" onchange="ttSubChange()">
+    <option>ଓଡ଼ିଆ</option><option>ଗଣିତ (Math)</option><option>English</option><option>Reasoning</option>
+    <option>GK / Current Affairs</option><option>Science</option><option>Social Science</option>
+    <option>MCQ Practice</option><option>Revision</option><option>ବିଶ୍ରାମ / Break</option><option value="__other">ଅନ୍ୟ (ନିଜେ ଲେଖ)…</option>
+  </select>
+  <input type="text" id="ttSubOther" class="field" placeholder="ବିଷୟର ନାମ ଲେଖ" style="display:none" maxlength="40">
+  <div class="tt-lbl">କଣ ପଢ଼ିବ? (ଇଚ୍ଛାଧୀନ)</div>
+  <input type="text" id="ttNote" class="field" placeholder="ଯେପରି: Chapter 3, ଭଗ୍ନାଂଶ" maxlength="80">
+  <div class="btnrow"><button type="button" class="btn green" id="ttSaveBtn" onclick="ttSaveForm()">✅ Save</button><button type="button" class="btn secondary" onclick="ttCloseForm()">Cancel</button></div>
+</div>
+<button type="button" class="btn light full" onclick="ttLoadSample()">📋 Sample Routine ଭର</button>
+<button type="button" class="btn red full" onclick="ttClearDay()">🗑 ଏହି ଦିନର ସବୁ ହଟାଅ</button>
+<button type="button" class="back" onclick="goBack()">← Back</button>
+</section>
+
 <section id="studyTimer" class="screen">
 <h2>⏱ Study Timer</h2>
 <div class="card" style="text-align:center;">
@@ -238,20 +370,41 @@ body.dark .nav-item.active{color:#c4b5fd;}
 <p class="muted" style="text-align:center;font-size:16px">OAVS ପରୀକ୍ଷା ପାଇଁ ଏକ ସ୍ମାର୍ଟ ଶିକ୍ଷଣ ପୋର୍ଟାଲ୍।</p>
 <div class="dev-badge-card"><div class="dev-tag">App Creator & Educator</div><div class="dev-name">👨‍🏫 Sangram Sahu</div><div class="dev-desc">Dedicated to empowering OAVS aspirants with smart notes and MCQ practice.</div></div>
 </div>
+<div class="card" id="themeSettings">
+<h3 style="margin:0 0 6px;color:#7c3aed">🎨 Theme</h3>
+<div class="theme-seg">
+<button type="button" data-th="light" onclick="setThemeMode('light')">☀️<br>Light</button>
+<button type="button" data-th="dark" onclick="setThemeMode('dark')">🌙<br>Dark</button>
+<button type="button" data-th="auto" onclick="setThemeMode('auto')">📱<br>Auto</button>
+</div>
+<div class="muted" style="font-size:13px;margin-bottom:10px">Auto = ଫୋନ୍‌ର setting ଅନୁସାରେ ନିଜେ ବଦଳିବ।</div>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800"><span>📜 Dark mode re Notes ଭିତରେ ବି dark</span><input type="checkbox" id="notesDarkChk" onchange="setNotesDark(this.checked)" style="width:24px;height:24px"></label>
+<div class="muted" style="font-size:13px;margin-top:4px">Notes ର ରଙ୍ଗ ସାମାନ୍ୟ ବଦଳିପାରେ। ଭଲ ନ ଲାଗିଲେ ବନ୍ଦ କରନ୍ତୁ।</div>
+</div>
+<div class="card" id="revSettings">
+<h3 style="margin:0 0 10px;color:#7c3aed">⚙ Revision Reminder</h3>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:12px"><span>🔔 Reminder ଚାଲୁ ରଖ</span><input type="checkbox" id="revOnChk" onchange="revSetOn(this.checked)" style="width:24px;height:24px"></label>
+<div class="tt-lbl">କେତେ ଦିନ note ଖୋଲା ନ ଗଲେ ମନେ ପକାଇବ?</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 2px">
+<button type="button" class="btn light" style="width:48px;font-size:22px;padding:8px" onclick="revStep(-1)">−</button>
+<div style="font-size:26px;font-weight:900;min-width:92px;text-align:center"><span id="revDaysVal">2</span> <span style="font-size:15px">ଦିନ</span></div>
+<button type="button" class="btn light" style="width:48px;font-size:22px;padding:8px" onclick="revStep(1)">+</button>
+</div>
+</div>
 <button type="button" class="btn cyan full" onclick="verifyAllStorage()">🔍 Verify Storage</button>
 <button type="button" class="btn purple full" onclick="exportAllData()">📤 Export Backup</button>
 <button type="button" class="btn purple full" onclick="checkForAppUpdate(true)">🔄 Check for Updates</button>
 <button type="button" class="btn red full" onclick="cleanAllStorage()">🗑 ସବୁ Quiz ସଫା କର</button>
-<div class="dev-badge-card"><div class="dev-tag">Version</div><div style="font-size:16px;font-weight:800;color:#4c1d95;" id="appVersion">v1.5.7</div></div>
+<div class="dev-badge-card"><div class="dev-tag">Version</div><div style="font-size:16px;font-weight:800;color:#4c1d95;" id="appVersion">v1.5.9</div></div>
 <button type="button" class="back" onclick="goBack()">← Back</button>
 </section>
 </main>
 
 <nav id="bottomNav" class="bottom-nav">
-  <button class="nav-item active" data-nav="home" onclick="showScreen('home')"><span class="nav-icon">🏠</span>Home</button>
-  <button class="nav-item" data-nav="mcq" onclick="openMcqSetup()"><span class="nav-icon">📝</span>MCQ</button>
-  <button class="nav-item" data-nav="classes" onclick="showClasses()"><span class="nav-icon">📂</span>Notes</button>
-  <button class="nav-item" data-nav="more" onclick="showScreen('about')"><span class="nav-icon">⋯</span>More</button>
+  <button class="nav-item active" data-nav="home" onclick="showScreen('home')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5a1 1 0 0 0 1 1H10v-5.5h4v5.5h3.5a1 1 0 0 0 1-1V10"/></svg></span>Home</button>
+  <button class="nav-item" data-nav="mcq" onclick="openMcqSetup()"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></span>MCQ</button>
+  <button class="nav-item" data-nav="classes" onclick="showClasses()"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></span>Notes</button>
+  <button class="nav-item" data-nav="more" onclick="showScreen('about')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/></svg></span>More</button>
 </nav>
 
 <footer>© 2026 GyanSetu Odisha · Developed by Sangram Sahu</footer>
@@ -290,7 +443,8 @@ function toast(msg, ms) {
   clearTimeout(el._t); el._t = setTimeout(function() { el.classList.remove("show"); }, ms);
 }
 
-const CURRENT_APP_VERSION = "v1.5.7";
+function hideToast() { var el = document.getElementById("toast"); if (el) { clearTimeout(el._t); el.classList.remove("show"); } }
+const CURRENT_APP_VERSION = "v1.5.9";
 const GITHUB_PAGES_BASE = "https://silusahu360.github.io/GYANSETU-ODISHA-COMPETITIVE/";
 const GITHUB_MCQ_JSON_URL = GITHUB_PAGES_BASE + "mcq_data.json";
 const GITHUB_VERSION_JSON_URL = GITHUB_PAGES_BASE + "version.json";
@@ -306,13 +460,14 @@ const oavsDriveFolders = {
   "INDIAN HISTORY":"https://drive.google.com/drive/folders/1qk2UXB95xiMzwK_J3Pqp_ZNvJv_DP2NJ",
   "WORLD HISTORY":"https://drive.google.com/drive/folders/1erQJv5nWS43Lde38cP8Lo7bkFN4RqchZ",
   "ECONOMY":"https://drive.google.com/drive/folders/1ifjPoRfnTV0tIoPrdWraxThxsygOd2lK",
-  "PEDAGOGY":"https://drive.google.com/drive/folders/1XvW8dUBAhSr7DDjr0pCDQtq4EEVNm-fB"
+  "PEDAGOGY":"https://drive.google.com/drive/folders/1XvW8dUBAhSr7DDjr0pCDQtq4EEVNm-fB",
+  "REASONING":"https://drive.google.com/drive/folders/REPLACE_WITH_REASONING_FOLDER_ID"
 };
 const CA = "CURRENT AFFAIRS";
 const CA_MONTHS = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 const CA_YEAR = 2026;
 function caKey(month) { return CA + " · " + month + " " + CA_YEAR; }
-const subjectsByClass = { "OAVS":[CA,"INDIAN GEOGRAPHY","POLITICAL SCIENCE","WORLD GEOGRAPHY","INDIAN HISTORY","WORLD HISTORY","ECONOMY","PEDAGOGY"] };
+const subjectsByClass = { "OAVS":[CA,"INDIAN GEOGRAPHY","POLITICAL SCIENCE","WORLD GEOGRAPHY","INDIAN HISTORY","WORLD HISTORY","ECONOMY","PEDAGOGY","REASONING"] };
 const currentAffairsMonthFolders = {};
 
 let mcqDataStore = {};
@@ -353,14 +508,7 @@ function hydrateFromApp() {
   } catch (e) {}
 }
 hydrateFromApp();
-function applyStoredPrefs() {
-  try {
-    var dark = load("gs_dark_theme", "0") === "1";
-    document.body.classList.toggle("dark", dark);
-    var tb = document.getElementById("themeBtn");
-    if (tb) tb.textContent = dark ? "☀️" : "🌙";
-  } catch (e) {}
-}
+function applyStoredPrefs() { try { applyTheme(); } catch (e) {} }
 (function hydrateWithRetry() {
   let attempts = 0;
   const retry = setInterval(() => {
@@ -377,7 +525,11 @@ function flushNow() {
   const payload = {};
   keys.forEach(k => { payload[k] = pendingBridge[k]; delete pendingBridge[k]; });
   if (!hasBridge()) return;
-  try { window.AppInventor.setWebViewString("SAVE~" + JSON.stringify(payload)); }
+  try {
+    hydrateFromApp(); // TinyDB ର ପୁରୁଣା data ହଜିବାକୁ ରୋକିବା ପାଇଁ
+    // ପୂରା memoryFallback ପଠାନ୍ତୁ -> TinyDB ରେ ସିଧା overwrite
+    window.AppInventor.setWebViewString("SAVE~" + JSON.stringify(memoryFallback));
+  }
   catch (e) { keys.forEach(k => { pendingBridge[k] = payload[k]; }); }
 }
 window.addEventListener("pagehide", flushNow);
@@ -417,7 +569,7 @@ try {
 // ==========================================
 // 3. INDEXEDDB
 // ==========================================
-const IDB_NAME = "gso_db", IDB_VERSION = 2, IDB_STORE = "quizzes", IDB_WRONG_STORE = "wrong_qs";
+const IDB_NAME = "gso_db", IDB_VERSION = 3, IDB_STORE = "quizzes", IDB_WRONG_STORE = "wrong_qs", IDB_PROGRESS_STORE = "progress";
 let _idbPromise = null;
 function openIDB() {
   if (_idbPromise) return _idbPromise;
@@ -428,6 +580,7 @@ function openIDB() {
       const db = e.target.result;
       if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "id" });
       if (!db.objectStoreNames.contains(IDB_WRONG_STORE)) db.createObjectStore(IDB_WRONG_STORE, { keyPath: "id" });
+      if (!db.objectStoreNames.contains(IDB_PROGRESS_STORE)) db.createObjectStore(IDB_PROGRESS_STORE, { keyPath: "key" });
     };
     req.onsuccess = () => res(req.result);
     req.onerror = () => rej(req.error);
@@ -450,6 +603,27 @@ function idbPutWrong(item) { return openIDB().then(db => new Promise((res, rej) 
 function idbDeleteWrong(id) { return openIDB().then(db => new Promise((res, rej) => { const tx = db.transaction(IDB_WRONG_STORE, "readwrite"); tx.objectStore(IDB_WRONG_STORE).delete(id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); })); }
 function idbListWrong() { return openIDB().then(db => new Promise((res, rej) => { const r = db.transaction(IDB_WRONG_STORE, "readonly").objectStore(IDB_WRONG_STORE).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); })); }
 function idbClearWrong() { return openIDB().then(db => new Promise((res, rej) => { const tx = db.transaction(IDB_WRONG_STORE, "readwrite"); tx.objectStore(IDB_WRONG_STORE).clear(); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); })); }
+
+function idbPutProgress(key, data) {
+  return openIDB().then(db => new Promise((res, rej) => {
+    const tx = db.transaction(IDB_PROGRESS_STORE, "readwrite");
+    tx.objectStore(IDB_PROGRESS_STORE).put({ key, clicks: data.clicks, ts: data.ts });
+    tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error("aborted"));
+  }));
+}
+function idbGetProgress(key) {
+  return openIDB().then(db => new Promise((res, rej) => {
+    const r = db.transaction(IDB_PROGRESS_STORE, "readonly").objectStore(IDB_PROGRESS_STORE).get(key);
+    r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error);
+  }));
+}
+function idbDeleteProgress(key) {
+  return openIDB().then(db => new Promise((res, rej) => {
+    const tx = db.transaction(IDB_PROGRESS_STORE, "readwrite");
+    tx.objectStore(IDB_PROGRESS_STORE).delete(key);
+    tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error);
+  }));
+}
 
 async function storageQuota() {
   try {
@@ -503,6 +677,12 @@ async function verifyAllStorage() {
     const w = await idbListWrong();
     await idbDeleteWrong("__vwtest__");
     msg += w && w.some(x => x.id === "__vwtest__") ? "✅ Wrong Q store: OK\n" : "❌ Wrong Q store: FAIL\n";
+    try {
+      await idbPutProgress("__vptest__", { clicks: 3, ts: Date.now() });
+      const p = await idbGetProgress("__vptest__");
+      await idbDeleteProgress("__vptest__");
+      msg += p && p.clicks === 3 ? "✅ Progress store: OK\n" : "❌ Progress store: FAIL\n";
+    } catch (e) { msg += "❌ Progress store: " + e.message + "\n"; }
     const allWrong = await idbListWrong();
     const allQuiz = await idbList();
     msg += "\n📊 Stored data:\n• Quizzes: " + allQuiz.length + "\n• Wrong Qs: " + allWrong.length + "\n";
@@ -536,7 +716,8 @@ async function exportAllData() {
 async function cleanAllStorage() {
   askConfirm("ସବୁ Downloaded Quiz କାଢ଼ିଦେବେ?\n\n(Wrong Questions ରହିବ)", async function() {
     try {
-      await idbClear(); store("gs_saved_mcqs", {}); flushNow();
+      const _all = await idbList(); for (const it of _all) { if (!it.kind) await idbDelete(it.id); }
+      store("gs_saved_mcqs", {}); flushNow();
       toast("✅ ସବୁ Quiz ସଫା ହୋଇଗଲା");
       if (document.getElementById("offlineQuizMenuScreen").classList.contains("active")) renderDownloadedQuizList();
     } catch (e) { alert("❌ ବିଫଳ: " + e.message); }
@@ -607,7 +788,10 @@ let backStack = ["home"];
 function lsGet(k) { try { return hasLocalStorage ? localStorage.getItem(k) : (memoryFallback[k] || null); } catch (e) { return null; } }
 function lsSet(k, v) { memoryFallback[k] = v; try { if (hasLocalStorage) localStorage.setItem(k, v); } catch (e) {} }
 let savedScreen = lsGet("gs_last_screen");
-if (["classes","subjects","months","folder","quizScreen"].indexOf(savedScreen) !== -1) savedScreen = "home";
+let _gsViewer = null; try { _gsViewer = load("gs_viewer", null); } catch (e) {}
+let gsPendingScroll = 0, _gsViewerLast = "";
+const _gsViewerOk = !!(_gsViewer && (_gsViewer.mode === "notes" || _gsViewer.mode === "downloaded_note") && Array.isArray(_gsViewer.stack) && _gsViewer.stack.length);
+if (["classes","subjects","months","folder","quizScreen"].indexOf(savedScreen) !== -1 && !(savedScreen === "quizScreen" && _gsViewerOk)) savedScreen = "home";
 if (savedScreen && document.getElementById(savedScreen)) backStack = [savedScreen];
 
 function pushHistoryState(screenId) {
@@ -616,6 +800,11 @@ function pushHistoryState(screenId) {
 }
 window.addEventListener("popstate", function (e) {
   const currentActive = document.querySelector(".screen.active");
+  if (currentActive && currentActive.id === "quizScreen" && (currentViewMode === "notes" || currentViewMode === "downloaded_note") && noteStack.length > 1) {
+    history.pushState({ screen: "quizScreen" }, "", "#quizScreen");
+    handleViewerBack();
+    return;
+  }
   if (currentActive && currentActive.id === "quizScreen") cleanViewerFrame();
   if (backStack.length > 1) {
     backStack.pop();
@@ -628,6 +817,9 @@ window.addEventListener("popstate", function (e) {
     if (prevScreen === "bookmarks") renderBookmarks();
     if (prevScreen === "offlineQuizMenuScreen") renderDownloadedQuizList();
     if (prevScreen === "wrongScreen") renderWrongQs();
+    if (prevScreen === "timetable") renderTimetable();
+    if (prevScreen === "home") { renderRevision(); renderHomeRoutine(); }
+    if (prevScreen === "about") revSettingsSync();
     updateBottomNav(prevScreen);
     lsSet("gs_last_screen", prevScreen);
   } else {
@@ -638,7 +830,10 @@ history.replaceState({ screen: savedScreen || "home" }, "", "#" + (savedScreen |
 
 window.addEventListener("load", function() {
   syncHeaderHeight(); applyStoredPrefs(); ensureMigration(); initWrongQs();
-  if (savedScreen && document.getElementById(savedScreen)) showScreen(savedScreen, false);
+  renderRevision(); renderHomeRoutine();
+  if (savedScreen === "quizScreen" && _gsViewerOk) gsRestoreViewer(_gsViewer);
+  else if (savedScreen && document.getElementById(savedScreen) && savedScreen !== "quizScreen") showScreen(savedScreen, false);
+  else if (savedScreen === "quizScreen") showScreen("home", false);
   setTimeout(() => checkForAppUpdate(false), 2000);
 });
 
@@ -666,7 +861,7 @@ function syncHeaderHeight() {
 window.addEventListener("resize", syncHeaderHeight);
 
 function updateBottomNav(id) {
-  const map = {home:"home",mcqSetup:"mcq",classes:"classes",subjects:"classes",months:"classes",folder:"classes",about:"more",bookmarks:"more",studyTimer:"more",offlineQuizMenuScreen:"mcq",wrongScreen:"more"};
+  const map = {home:"home",mcqSetup:"mcq",classes:"classes",subjects:"classes",months:"classes",folder:"classes",about:"more",bookmarks:"more",studyTimer:"more",offlineQuizMenuScreen:"mcq",wrongScreen:"more",timetable:"more"};
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
   const key = map[id] || "home";
   const el = document.querySelector('.nav-item[data-nav="' + key + '"]');
@@ -685,6 +880,9 @@ function showScreen(id, pushHistory = true) {
   if (id === "bookmarks") renderBookmarks();
   if (id === "offlineQuizMenuScreen") renderDownloadedQuizList();
   if (id === "wrongScreen") renderWrongQs();
+  if (id === "timetable") renderTimetable();
+  if (id === "home") { renderRevision(); renderHomeRoutine(); }
+  if (id === "about") { revSettingsSync(); applyTheme(); }
   updateBottomNav(id);
   if (pushHistory) pushHistoryState(id);
 }
@@ -739,6 +937,12 @@ function openSubject(sub) {
 // 9. MCQ & VIEWER
 // ==========================================
 function cleanViewerFrame() {
+  // Persist while the original topic key is still available. activeQuizLabel is
+  // intentionally retained after the iframe is cleared for the next resume.
+  try { saveProgressByClicks(); } catch (e) {}
+  _resumeClicks = 0;
+  _resumePendingClicks = 0;
+  _resumeTrackingOn = false; _resumeApplying = false;
   if (wrongObserver) { try { wrongObserver.disconnect(); } catch (e) {} wrongObserver = null; }
   if (autoPollTimer) { clearInterval(autoPollTimer); autoPollTimer = null; }
   if (captureClickHandler) {
@@ -752,17 +956,33 @@ function cleanViewerFrame() {
   const cb = $("captureBtn");
   if (cb) { cb.textContent = "🎯 Capture"; cb.classList.remove("green"); cb.classList.add("orange"); }
   currentQuizHtml = ""; currentQuizTitle = ""; currentQuizUrl = "";
+  try { _gsViewerLast = ""; store("gs_viewer", null); } catch (e) {}
   const toolbar = $("noteActionToolbar"); if (toolbar) toolbar.style.display = "none";
+  ["noteSaveBtn","noteSaveAllBtn"].forEach(function(i){ var b = $(i); if (b) b.style.display = "none"; });
+  noteStack = []; currentNoteUrl = ""; currentNoteHtml = "";
   const frame = $("quizFrame"); if (frame) frame.srcdoc = "";
+  try {
+    const zf = $("quizFrame");
+    if (zf) { zf.style.flex = ""; zf.style.width = ""; zf.style.height = ""; zf.style.transform = ""; zf.style.transformOrigin = ""; }
+  } catch (e) {}
 }
 function handleViewerBack() {
-  cleanViewerFrame();
+  if ((currentViewMode === "notes" || currentViewMode === "downloaded_note") && noteStack.length > 1) {
+    noteStack.pop(); loadNote(noteStack[noteStack.length - 1], false); return;
+  }
+  // Keep a live quiz iframe in memory when returning to Topics. Clearing srcdoc
+  // destroys the quiz's current question and answer state.
+  if (currentViewMode !== "quiz") cleanViewerFrame();
   if (currentViewMode === "quiz") { showScreen("mcqSetup", false); backStack = ["home", "mcqSetup"]; history.replaceState({ screen: "mcqSetup" }, "", "#mcqSetup"); }
-  else if (currentViewMode === "downloaded_quiz") { showScreen("offlineQuizMenuScreen", false); backStack = ["home", "offlineQuizMenuScreen"]; history.replaceState({ screen: "offlineQuizMenuScreen" }, "", "#offlineQuizMenuScreen"); }
+  else if (currentViewMode === "notes") { showScreen("folder", false); backStack = ["home", "subjects", "folder"]; history.replaceState({ screen: "folder" }, "", "#folder"); }
+  else if (currentViewMode === "downloaded_quiz" || currentViewMode === "downloaded_note") { showScreen("offlineQuizMenuScreen", false); backStack = ["home", "offlineQuizMenuScreen"]; history.replaceState({ screen: "offlineQuizMenuScreen" }, "", "#offlineQuizMenuScreen"); }
   else { showScreen("subjects", false); backStack = ["home", "subjects"]; history.replaceState({ screen: "subjects" }, "", "#subjects"); }
 }
 function goHomeFromViewer() {
-  cleanViewerFrame(); showScreen("home", false); backStack = ["home"];
+  // Preserve the active quiz iframe so reopening the same Topic resumes exactly
+  // where it was, without trying to simulate clicks on the Next button.
+  if (currentViewMode !== "quiz") cleanViewerFrame();
+  showScreen("home", false); backStack = ["home"];
   history.replaceState({ screen: "home" }, "", "#home");
 }
 async function saveCurrentQuizOffline() {
@@ -799,7 +1019,7 @@ function makeRow(titleText, dateText, openLabel, onOpen, onDelete, sizeText) {
   row.className = "item"; row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:12px 6px;gap:8px;";
   const info = document.createElement("div"); info.style.cssText = "flex:1;min-width:0;";
   const title = document.createElement("b"); title.textContent = titleText;
-  title.style.cssText = "display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+  title.style.cssText = "display:block;word-break:break-word;line-height:1.35;";
   const date = document.createElement("small"); date.className = "muted";
   date.textContent = (dateText || "") + (sizeText ? " · " + sizeText : "");
   info.append(title, document.createElement("br"), date);
@@ -809,24 +1029,81 @@ function makeRow(titleText, dateText, openLabel, onOpen, onDelete, sizeText) {
   actions.append(o, d); row.append(info, actions);
   return row;
 }
-function openOfflineQuizMenu() { showScreen("offlineQuizMenuScreen"); }
+let dlFilter = "";
+function openOfflineQuizMenu() { dlFilter = ""; showScreen("offlineQuizMenuScreen"); }
+function openSubjectOffline() {
+  const key = oavsDriveFolders[currentSubject] ? currentSubject : CA;
+  dlFilter = key.replace(/ /g, "_");
+  showScreen("offlineQuizMenuScreen");
+}
+function dlApplyFilterUI() {
+  const on = !!dlFilter;
+  const q = document.getElementById("dlQuizHead"), qc = document.getElementById("dlQuizCard"), nh = document.getElementById("dlNotesHead"), sa = document.getElementById("dlShowAll");
+  if (q) q.style.display = on ? "none" : ""; if (qc) qc.style.display = on ? "none" : "";
+  if (sa) sa.style.display = on ? "block" : "none";
+  if (nh) { nh.textContent = on ? "📄 " + dlFilter.replace(/_/g, " ") + " · Notes" : "📄 Downloaded Notes"; nh.style.marginTop = on ? "4px" : "18px"; }
+}
+function dlQuizSplit(title) {
+  const parts = String(title || "").split(" · ").map(x => x.trim()).filter(Boolean);
+  if (parts.length < 2) return { group: "Other", topic: String(title || "") };
+  if (/CURRENT AFFAIRS/i.test(parts[1])) {
+    if (parts.length >= 3) return { group: parts[1] + " · " + parts[2], topic: parts.slice(3).join(" · ") || parts[2] };
+    return { group: parts[1], topic: parts[1] };
+  }
+  return { group: parts[1], topic: parts.slice(2).join(" · ") || parts[1] };
+}
+function dlDeleteQuizFolder(name, ids) {
+  askConfirm("\"" + name + "\" ର " + ids.length + " ଟି Quiz କାଢ଼ିବେ?", async function () {
+    for (const id of ids) { try { await deleteQuizFromStorage(id); } catch (e) {} }
+    renderDownloadedQuizList();
+  });
+}
 async function renderDownloadedQuizList() {
   await ensureMigration();
+  dlApplyFilterUI();
+  renderDownloadedNotesList();
   const container = $("downloadedQuizList");
   container.innerHTML = '<div class="muted" style="text-align:center;padding:10px;">Loading...</div>';
   try {
-    const all = await idbList();
+    const all = (await idbList()).filter(x => !x.kind);
     if (!all.length) { container.innerHTML = '<div style="text-align:center;padding:18px;color:var(--muted);">କୌଣସି Quiz Download ହୋଇନାହିଁ।</div>'; return; }
-    let totalBytes = 0; container.innerHTML = "";
-    all.forEach(it => {
-      totalBytes += (it.size || 0);
-      container.appendChild(makeRow("📝 " + (it.title || it.id), it.date, "Play", () => openDownloadedMcq(it.id), () => deleteDownloadedMcq(it.id), fmtBytes(it.size || 0)));
-    });
+    const groups = {}; let totalBytes = 0;
+    all.forEach(it => { totalBytes += (it.size || 0); const sp = dlQuizSplit(it.title || it.id); it._topic = sp.topic; (groups[sp.group] = groups[sp.group] || []).push(it); });
+    const isCA = n => /CURRENT AFFAIRS/i.test(n);
+    const names = Object.keys(groups).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const subj = names.filter(n => !isCA(n)), ca = names.filter(isCA);
+    container.innerHTML = "";
     const q = await storageQuota();
     const head = document.createElement("div"); head.className = "muted";
     head.style.cssText = "text-align:center;padding:4px 0 10px;font-size:13px;";
     head.textContent = "Total: " + fmtBytes(totalBytes) + " · " + all.length + " quizzes" + (q ? " | Quota: " + fmtBytes(q.quota) : "");
-    container.prepend(head);
+    container.appendChild(head);
+    const addSection = (label, list) => {
+      if (!list.length) return;
+      const h = document.createElement("div"); h.className = "section-title"; h.style.margin = "10px 0 8px"; h.textContent = label; container.appendChild(h);
+      list.forEach(gname => {
+        const key = "q:" + gname;
+        const items = groups[gname].sort((a, b) => String(a._topic).localeCompare(String(b._topic), undefined, { numeric: true }));
+        let sz = 0; items.forEach(x => sz += x.size || 0);
+        const box = document.createElement("div"); box.className = "wrong-folder" + (isCA(gname) ? " ca-folder" : "");
+        const hd = document.createElement("div"); hd.className = "wrong-folder-header";
+        const left = document.createElement("div"); left.style.cssText = "min-width:0;flex:1;";
+        const t = document.createElement("b"); t.style.cssText = "display:block;word-break:break-word;"; t.textContent = (isCA(gname) ? "📰 " : "📂 ") + gname;
+        const sm = document.createElement("small"); sm.className = "muted"; sm.textContent = items.length + " quizzes · " + fmtBytes(sz);
+        left.append(t, sm);
+        const right = document.createElement("div"); right.style.cssText = "display:flex;align-items:center;gap:8px;flex-shrink:0;";
+        const del = document.createElement("button"); del.type = "button"; del.className = "btn red"; del.style.cssText = "padding:5px 9px;font-size:12px;"; del.textContent = "🗑";
+        del.onclick = ev => { ev.stopPropagation(); dlDeleteQuizFolder(gname, items.map(x => x.id)); };
+        const arrow = document.createElement("span"); arrow.textContent = _dlOpen[key] ? "▾" : "▸"; arrow.style.cssText = "font-size:18px;font-weight:900;";
+        right.append(del, arrow); hd.append(left, right);
+        const body = document.createElement("div"); body.className = "wrong-folder-body"; body.style.display = _dlOpen[key] ? "block" : "none";
+        items.forEach(it => body.appendChild(makeRow("📝 " + it._topic, it.date, "Play", () => openDownloadedMcq(it.id), () => deleteDownloadedMcq(it.id), fmtBytes(it.size || 0))));
+        hd.onclick = () => { _dlOpen[key] = !_dlOpen[key]; body.style.display = _dlOpen[key] ? "block" : "none"; arrow.textContent = _dlOpen[key] ? "▾" : "▸"; };
+        box.append(hd, body); container.appendChild(box);
+      });
+    };
+    addSection("📂 Subject Quizzes", subj);
+    addSection("📰 Current Affairs", ca);
   } catch (e) { container.innerHTML = '<div class="card" style="color:var(--bad);">Storage error: ' + esc(e.message) + '</div>'; }
 }
 async function openDownloadedMcq(id) {
@@ -838,7 +1115,7 @@ async function openDownloadedMcq(id) {
   $("noteActionToolbar").style.display = "none";
   $("viewerBackButton").textContent = "← Back to Sets";
   showScreen("quizScreen");
-  $("quizFrame").srcdoc = withBase(item.content);
+  askResume(item.title, function () { $("quizFrame").srcdoc = withBase(item.content); });
 }
 function deleteDownloadedMcq(id) {
   askConfirm("ଏହି Quiz କାଢ଼ିବେ?", async function() {
@@ -848,8 +1125,216 @@ function deleteDownloadedMcq(id) {
 }
 
 // ==========================================
-// 10. WRONG QUESTIONS — v1.5.7 FIXED ID
+// 10. WRONG QUESTIONS
 // ==========================================
+
+// ==========================================
+// 10a. QUIZ RESUME HELPERS — v3 (IDB-backed, works ALL subjects & WebView)
+// ==========================================
+var _resumeClicks = 0;
+var _resumePendingClicks = 0;
+// FIX: tracking stays OFF until the quiz is really loaded / resume finished,
+// so the 2s timer & onPause can never overwrite or delete saved progress.
+var _resumeTrackingOn = false;
+var _resumeApplying = false;
+
+function _btnText(el) {
+  if (!el) return "";
+  var t = (el.innerText || "").trim();
+  if (!t && el.value) t = String(el.value).trim();
+  if (!t && el.getAttribute) t = (el.getAttribute("aria-label") || el.getAttribute("title") || "").trim();
+  return t;
+}
+
+function isNextBtn(el) {
+  if (!el) return false;
+  var txt = _btnText(el);
+  if (/^(next|next\s*[→➜➡>]|→|➜|➡|>|>>|continue|proceed|ପରବର୍ତ୍ତୀ|ଆଗକୁ)$/i.test(txt)) return true;
+  // FIX: "Next ➡️", "Next Question →", "ପରବର୍ତ୍ତୀ ➡" etc. (emoji / extra word)
+  var t2 = txt.replace(/[\s→➜➡>»›\u200d\ufe0f\u2190-\u21ff\u2794-\u27bf\u{1F300}-\u{1FAFF}]+/gu, " ").trim();
+  if (/^(next|next question|next que|next q|continue|proceed|ପରବର୍ତ୍ତୀ|ଆଗକୁ)$/i.test(t2)) return true;
+  var cls = (el.className || "") + " " + (el.id || "");
+  var parts = cls.split(/\s+/).filter(Boolean);
+  for (var c = 0; c < parts.length; c++) {
+    if (/^(next|nextbtn|nextbutton|btn-next|btnnext|next-btn|next-button|nav-next|nextpage|btnnextpage)$/i.test(parts[c])) return true;
+  }
+  return false;
+}
+
+function isPrevBtn(el) {
+  if (!el) return false;
+  var txt = _btnText(el);
+  if (/^(prev|previous|prev\s*[←⬅<]|←|⬅|<|<<|back|ପୂର୍ବବର୍ତ୍ତୀ|ପଛକୁ)$/i.test(txt)) return true;
+  var cls = (el.className || "") + " " + (el.id || "");
+  var parts = cls.split(/\s+/).filter(Boolean);
+  for (var c = 0; c < parts.length; c++) {
+    if (/^(prev|prevbtn|prevbutton|btn-prev|btnprev|prev-btn|prev-button|nav-prev|prevpage|btnprevpage)$/i.test(parts[c])) return true;
+  }
+  return false;
+}
+
+function findNextBtn(doc) {
+  if (!doc) return null;
+  var els = doc.querySelectorAll("button, a, [role=button], input[type=button], [class*=next], [id*=next]");
+  for (var i = 0; i < els.length; i++) {
+    if (isNextBtn(els[i])) return els[i];
+  }
+  return null;
+}
+
+function installClickTracker(doc) {
+  if (!doc) return;
+  if (doc._gsClickTracker) return;
+  doc._gsClickTracker = true;
+  doc.addEventListener("click", function(e) {
+    var t = e.target;
+    for (var i = 0; i < 6 && t && t !== doc.body; i++) {
+      if (isNextBtn(t)) {
+        _resumeClicks++;
+        if (_resumeApplying) return;
+        _resumeTrackingOn = true;
+        saveProgressByClicks();
+        setTimeout(saveProgressByClicks, 0);
+        return;
+      }
+      if (isPrevBtn(t)) {
+        if (_resumeClicks > 0) { _resumeClicks--; }
+        if (_resumeApplying) return;
+        _resumeTrackingOn = true; saveProgressByClicks(); setTimeout(saveProgressByClicks, 0);
+        return;
+      }
+      t = t.parentElement;
+    }
+  }, true);
+}
+
+function saveProgressByClicks() {
+  if (!_resumeTrackingOn) return;
+  var key = currentQuizTitle || activeQuizLabel;
+  if (!key) return;
+  try {
+    var progress = load("gs_quiz_progress", {}) || {};
+    if (_resumeClicks === 0) {
+      if (progress[key]) { delete progress[key]; store("gs_quiz_progress", progress); }
+      try { idbDeleteProgress(key).catch(function(){}); } catch (e) {}
+    } else {
+      var item = { clicks: _resumeClicks, ts: Date.now() };
+      progress[key] = item;
+      store("gs_quiz_progress", progress);
+      try { idbPutProgress(key, item).catch(function(){}); } catch (e) {}
+    }
+  } catch (e) {}
+}
+
+// Android WebView may pause or background the Activity before navigation
+// finishes. Persist the last known question position on every lifecycle exit.
+function persistQuizProgressSafely() {
+  try { saveProgressByClicks(); } catch (e) {}
+  try { flushNow(); } catch (e) {}
+}
+window.addEventListener("pagehide", persistQuizProgressSafely);
+window.addEventListener("beforeunload", persistQuizProgressSafely);
+// Periodic checkpoint: keeps the latest question index saved even if Android
+// terminates the app without a normal page-unload event.
+setInterval(persistQuizProgressSafely, 2000);
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "hidden") persistQuizProgressSafely();
+});
+
+function askResume(title, callback) {
+  if (typeof callback !== "function") callback = function () {};
+  _resumeClicks = 0;
+  _resumePendingClicks = 0;
+  _resumeTrackingOn = false; _resumeApplying = false;
+  var p = null;
+  try {
+    var progress = load("gs_quiz_progress", {}) || {};
+    p = progress[title];
+  } catch (e) {}
+  if (p && typeof p.clicks === "number" && p.clicks > 0) {
+    _showResumePrompt(title, p, callback);
+    return;
+  }
+  idbGetProgress(title).then(function(p2) {
+    if (p2 && typeof p2.clicks === "number" && p2.clicks > 0) {
+      _showResumePrompt(title, p2, callback);
+    } else {
+      callback();
+    }
+  }).catch(function() { callback(); });
+}
+
+function _showResumePrompt(title, p, callback) {
+  if (false) { // ସମୟସୀମା ନାହିଁ: progress କେବେ expire ହେବ ନାହିଁ
+    try {
+      var progress = load("gs_quiz_progress", {}) || {};
+      delete progress[title];
+      store("gs_quiz_progress", progress);
+    } catch (e) {}
+    try { idbDeleteProgress(title).catch(function(){}); } catch (e) {}
+    callback();
+    return;
+  }
+  var qnum = p.clicks + 1;
+  askConfirm("Q" + qnum + " ରୁ Resume କରିବେ?", function () {
+    _resumePendingClicks = p.clicks;
+    callback();
+  }, function () {
+    _resumePendingClicks = 0;
+    try {
+      var pp = load("gs_quiz_progress", {}) || {};
+      delete pp[title];
+      store("gs_quiz_progress", pp);
+    } catch (e) {}
+    try { idbDeleteProgress(title).catch(function(){}); } catch (e) {}
+    callback();
+  });
+}
+
+function applyResume(doc) {
+  if (!doc) return;
+  if (_resumePendingClicks <= 0) {
+    // No resume requested: start tracking only once a real quiz page is loaded.
+    if (doc.body && doc.body.children.length && (currentQuizTitle || activeQuizLabel)) _resumeTrackingOn = true;
+    return;
+  }
+  var target = Math.max(0, Math.min(10000, Number(_resumePendingClicks) || 0));
+  _resumePendingClicks = 0;
+  _resumeApplying = true;
+  _resumeClicks = 0;
+  var count = 0, retries = 0;
+  function finish(ok) {
+    _resumeApplying = false;
+    _resumeClicks = count;
+    if (ok) {
+      _resumeTrackingOn = true;
+      saveProgressByClicks();
+      toast("✅ Q" + (count + 1) + " ରୁ Resume", 2500);
+    } else {
+      // Keep the old saved progress untouched; tracking restarts on the user's next real click.
+      toast("⚠ Q" + (count + 1) + " ପର୍ଯ୍ୟନ୍ତ ଯାଇପାରିଲା। ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନକୁ ନିଜେ ଯାଆନ୍ତୁ।", 3500);
+    }
+  }
+  function clickOne() {
+    if (count >= target) { finish(true); return; }
+    var nextBtn = findNextBtn(doc);
+    if (!nextBtn || !nextBtn.isConnected) {
+      if (retries++ < 20) { setTimeout(clickOne, 250); return; }
+      finish(false); return;
+    }
+    if (nextBtn.disabled || nextBtn.getAttribute("disabled") !== null) {
+      // Many quizzes keep Next disabled until an option is chosen. Wait briefly, then force it.
+      if (retries++ < 8) { setTimeout(clickOne, 250); return; }
+      try { nextBtn.disabled = false; nextBtn.removeAttribute("disabled"); } catch (e) {}
+    }
+    retries = 0;
+    nextBtn.click();
+    count++;
+    setTimeout(clickOne, 300);
+  }
+  clickOne();
+}
+
 var wrongObserver = null, wrongTimer = null;
 var WRONG_OPT_SEL = "button,li,label,a,input[type=radio],input[type=checkbox],[role=option],[role=radio],[role=button],[class*=opt],[class*=choice],[class*=answer],[class*=selectable],[class*=option],[class*=ans],[onclick]";
 
@@ -1140,7 +1625,6 @@ function stripQNum(text) {
   return String(text || "").replace(/^\s*(?:Q(?:ues(?:tion)?)?\s*[.:)]?\s*)?\d{1,3}\s*[.):\-]\s/i, "").trim();
 }
 
-// ⭐ v1.5.7 — ID now includes chosen + options key (dedup fix)
 function makeWrongQId(quiz, question, chosen, optsKey) {
   var s = String(quiz || "") + "|" + String(question || "") + "|" + String(chosen || "") + "|" + String(optsKey || "");
   var h = 5381;
@@ -1168,7 +1652,6 @@ async function initWrongQs() {
       try { idbPutWrong(qq).catch(() => {}); } catch (e) {}
     });
 
-    // ⭐ MIGRATE old IDs (w prefix) → new format (w2 + chosen + opts)
     const oldIdsToDelete = [];
     const newItems = [];
     merged.forEach(q => {
@@ -1189,7 +1672,6 @@ async function initWrongQs() {
     for (const item of newItems) {
       try { await idbPutWrong(item); } catch (e) {}
     }
-    // Dedupe by new ID
     const seen = new Set();
     const deduped = [];
     for (const q of merged) {
@@ -1209,7 +1691,6 @@ async function initWrongQs() {
   return _wrongQsInitPromise;
 }
 
-// ⭐ v1.5.7 — saveWrongQ uses optsKey for ID
 function saveWrongQ(item) {
   if (!item) return;
   if (!item.question) item.question = "[Question text unavailable]";
@@ -1247,7 +1728,6 @@ function saveWrongQ(item) {
   toast("✅ Wrong Q saved!");
 }
 
-// ⭐ MANUAL CAPTURE MODE
 let captureMode = false;
 let captureClickHandler = null;
 let _captureOpts = [];
@@ -1334,7 +1814,6 @@ function closeCaptureModal() {
   if (m) m.classList.remove("active");
 }
 
-// ⭐ v1.5.7 — manual capture uses unique salt (never dedup)
 function saveCapturedQ() {
   const q = (document.getElementById("captureQ").value || "").trim();
   const chosen = (document.getElementById("captureChosen").value || "").trim();
@@ -1359,11 +1838,11 @@ function saveCapturedQ() {
   closeCaptureModal();
 }
 
-// HOOK QUIZ FRAME
 function hookQuizFrame() {
   try {
     if (wrongObserver) { try { wrongObserver.disconnect(); } catch (e) {} wrongObserver = null; }
     if (autoPollTimer) { clearInterval(autoPollTimer); autoPollTimer = null; }
+    if (currentViewMode === "notes" || currentViewMode === "downloaded_note") { hookNotesFrame(); return; }
     if (currentViewMode !== "quiz" && currentViewMode !== "downloaded_quiz") return;
     let attempts = 0;
     const tryHook = () => {
@@ -1391,6 +1870,8 @@ function hookQuizFrame() {
             if (d && d.body) scanWrong(d);
           } catch (e) {}
         }, 1500);
+        installClickTracker(doc);
+        setTimeout(function () { applyResume(doc); }, 400);
         setupCaptureListener();
       } catch (e) { console.error("Hook error:", e); }
     };
@@ -1425,11 +1906,22 @@ function debugQuizFrame() {
         if (box) info += "Container text: " + (box.innerText || "").slice(0, 120) + "\n";
       }
     }
-    alert(info);
+    var nb = findNextBtn(doc);
+    info += "\nNext button: " + (nb ? "FOUND (" + (nb.className || nb.id || nb.tagName) + ")" : "NOT FOUND");
+    info += "\nProgress clicks: " + _resumeClicks;
+    var prog = load("gs_quiz_progress", {}) || {};
+    var key = currentQuizTitle || activeQuizLabel;
+    info += "\nLS progress: " + (prog[key] ? "clicks=" + prog[key].clicks : "NONE");
+    idbGetProgress(key).then(function(idbp) {
+      info += "\nIDB progress: " + (idbp ? "clicks=" + idbp.clicks : "NONE");
+      alert(info);
+    }).catch(function() {
+      info += "\nIDB progress: ERROR";
+      alert(info);
+    });
   } catch (e) { alert("Debug error: " + e.message); }
 }
 
-// ⭐ v1.5.7 — Improved scanWrong with noise filtering & deep extraction
 function scanWrong(doc) {
   var count = 0;
   try {
@@ -1643,6 +2135,356 @@ function sendBridge(msg) {
   }
   return false;
 }
+// ---------- In-app HTML Notes viewer + offline copies ----------
+const NOTES_HOST = "silusahu360.github.io";
+let noteStack = [], currentNoteUrl = "", currentNoteHtml = "", noteBusy = false;
+function normNoteUrl(u) {
+  try { const x = new URL(u, currentNoteUrl || GITHUB_PAGES_BASE); x.hash = ""; x.search = ""; return x.href.replace(/index\.html?$/i, ""); }
+  catch (e) { return String(u); }
+}
+function noteId(u) { return "n_" + qid(normNoteUrl(u)); }
+function withBaseUrl(html, url) {
+  html = String(html || "").replace(/<base\b[^>]*>/ig, "");
+  const tag = '<base href="' + url + '">';
+  if (/<head(\s[^>]*)?>/i.test(html)) return html.replace(/<head(\s[^>]*)?>/i, m => m + tag);
+  if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, m => m + "<head>" + tag + "</head>");
+  return tag + html;
+}
+function attachPinch(d) {
+  let sd = 0, sz = 1, raf = 0;
+  const dist = t => { const dx = t[0].screenX - t[1].screenX, dy = t[0].screenY - t[1].screenY; return Math.sqrt(dx * dx + dy * dy); };
+  d.addEventListener("touchstart", e => { if (e.touches.length === 2) { sd = dist(e.touches); sz = noteZoom; } }, { passive: true });
+  d.addEventListener("touchmove", e => {
+    if (e.touches.length !== 2 || !sd) return;
+    e.preventDefault();
+    noteZoom = Math.max(0.5, Math.min(3, sz * dist(e.touches) / sd));
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; applyNoteZoom(); });
+  }, { passive: false });
+  d.addEventListener("touchend", e => { if (e.touches.length < 2 && sd) { sd = 0; noteZoom = Math.round(noteZoom * 100) / 100; lsSet("gs_note_zoom", String(noteZoom)); applyNoteZoom(); } }, { passive: true });
+}
+let noteZoom = 1;
+try { const z0 = parseFloat(lsGet("gs_note_zoom")); if (z0 >= 0.5 && z0 <= 3) noteZoom = z0; } catch (e) {}
+function applyNoteZoom() {
+  const f = $("quizFrame"); if (!f) return;
+  const on = currentViewMode === "notes" || currentViewMode === "downloaded_note";
+  const z = on ? noteZoom : 1;
+  if (z === 1) { f.style.flex = ""; f.style.width = ""; f.style.height = ""; f.style.transform = ""; f.style.transformOrigin = ""; }
+  else { f.style.flex = "none"; f.style.width = (100 / z) + "%"; f.style.height = (100 / z) + "%"; f.style.transform = "scale(" + z + ")"; f.style.transformOrigin = "0 0"; }
+}
+function setupNotesToolbar(showSave) {
+  applyNoteZoom();
+  ["quizSaveBtn", "captureBtn", "manualWrongBtn", "debugBtn"].forEach(function (i) { var b = $(i); if (b) b.style.display = "none"; });
+  $("noteActionToolbar").style.display = "flex";
+  $("noteSaveBtn").style.display = showSave ? "block" : "none";
+  $("noteSaveAllBtn").style.display = showSave ? "block" : "none";
+}
+const NOTES_OWNER = "silusahu360", NOTES_REPO = "oavs-html-notes";
+let noteFolder = "";
+function notesDirUrl(folder) { return "https://" + NOTES_HOST + "/" + NOTES_REPO + "/NOTES/" + encodeURIComponent(folder) + "/"; }
+function openHtmlNotes() {
+  const key = oavsDriveFolders[currentSubject] ? currentSubject : CA;
+  noteFolder = key.replace(/ /g, "_");
+  cleanViewerFrame();
+  currentViewMode = "notes"; noteStack = ["gs-list:" + noteFolder];
+  setupNotesToolbar(true);
+  $("viewerBackButton").textContent = "← Back";
+  showScreen("quizScreen");
+  showNotesList();
+}
+async function getNotesList(folder) {
+  const cid = "nl_" + qid(folder);
+  const getJson = async (u) => {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 7000);
+    try { const r = await fetch(u, { signal: ctl.signal }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+    finally { clearTimeout(t); }
+  };
+  const isNote = n => /\.html?$/i.test(n) && n.toLowerCase() !== "index.html";
+  let names = null, from = "net", netDown = false;
+  const down = e => { if (!/^HTTP/.test(String(e && e.message))) netDown = true; };
+  if (navigator.onLine !== false) {
+    try {
+      const j = await getJson("https://api.github.com/repos/" + NOTES_OWNER + "/" + NOTES_REPO + "/contents/NOTES/" + encodeURIComponent(folder));
+      names = j.filter(i => i.type === "file" && isNote(i.name)).map(i => i.name);
+    } catch (e) { names = null; down(e); }
+    if (!names && !netDown) {
+      const pre = "/NOTES/" + folder + "/";
+      for (const br of ["main", "master"]) {
+        try {
+          const j = await getJson("https://data.jsdelivr.com/v1/packages/gh/" + NOTES_OWNER + "/" + NOTES_REPO + "@" + br + "?structure=flat");
+          const arr = (j.files || []).map(f => f.name).filter(n => n.toLowerCase().indexOf(pre.toLowerCase()) === 0).map(n => n.slice(pre.length)).filter(n => n.indexOf("/") < 0 && isNote(n));
+          if (arr.length) { names = arr; break; }
+        } catch (e) { down(e); if (netDown) break; }
+      }
+    }
+  }
+  if (names) {
+    names.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    try {
+      const db = await openIDB();
+      await new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, "readwrite"); tx.objectStore(IDB_STORE).put({ id: cid, title: folder, content: "", size: 0, kind: "notelist", names: names, date: new Date().toLocaleDateString("or-IN") }); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    } catch (e) {}
+  } else {
+    const c = await loadQuizFromStorage(cid);
+    if (c && c.names) { names = c.names; from = "cache"; }
+  }
+  return { names: names, from: from };
+}
+async function showNotesList() {
+  const frame = $("quizFrame");
+  const dir = notesDirUrl(noteFolder);
+  currentNoteUrl = dir; currentNoteHtml = "";
+  const css = "body{margin:0;font-family:'Noto Sans Oriya',system-ui,sans-serif;background:#fffaf5;color:#291408;padding:0 0 24px}@media(prefers-color-scheme:dark){body{background:#180c06;color:#fff1e6}.note{background:#26140c!important;border-color:#422618!important}}header{background:linear-gradient(135deg,#5a1d0c,#9a3412 55%,#d97706);color:#fff;padding:22px 18px 32px;border-bottom:5px solid #fbbf24;border-radius:0 0 28px 28px}h1{margin:0;font-size:26px}main{max-width:720px;margin:0 auto;padding:16px 14px 0}.c{margin:0 4px 10px;color:#7c5e4c;font-size:14px;font-weight:600}.note{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #f5e1d3;border-left:5px solid #d97706;border-radius:14px;padding:14px;margin-bottom:10px;text-decoration:none;color:inherit;font-weight:600;word-break:break-word}.note small{display:block;font-weight:600;color:#16a34a;font-size:12px}.msg{border:1px dashed #d9b9a3;border-radius:14px;padding:22px 16px;text-align:center;color:#7c5e4c}";
+  const head = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&display=swap" rel="stylesheet"><style>' + css + '</style></head><body><header><h1>' + esc(currentSubject || "OAVS Notes") + '</h1></header><main>';
+  frame.srcdoc = gsTheme(head) + '<div class="msg">Notes ଲୋଡ୍ ହେଉଛି…</div></main></body></html>';
+  const L = await getNotesList(noteFolder);
+  let saved = new Set();
+  try { (await idbList()).forEach(x => { if (x.kind === "note") saved.add(x.id); }); } catch (e) {}
+  let body;
+  if (!L.names) body = '<div class="msg">Notes List ଲୋଡ୍ ହେଲା ନାହିଁ।<br>Internet ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</div>';
+  else if (!L.names.length) body = '<div class="msg">ଏହି ବିଷୟରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି note ନାହିଁ।</div>';
+  else {
+    body = '<div class="c">' + L.names.length + ' notes' + (L.from === "cache" ? ' · 📴 saved list' : '') + '</div>';
+    L.names.forEach(n => {
+      const u = dir + encodeURIComponent(n);
+      const ok = saved.has(noteId(u));
+      body += '<a class="note" href="' + encodeURIComponent(n) + '"><span style="font-size:22px">📜</span><div>' + esc(n.replace(/\.html?$/i, "").replace(/[_-]+/g, " ").trim()) + (ok ? '<small>📴 Offline saved</small>' : '') + '</div></a>';
+    });
+  }
+  if (noteStack[noteStack.length - 1] === "gs-list:" + noteFolder && currentViewMode === "notes")
+    frame.srcdoc = gsTheme(head) + body + '</main></body></html>';
+}
+async function loadNote(url, push) {
+  if (String(url).indexOf("gs-list:") === 0) { showNotesList(); return; }
+  url = normNoteUrl(url);
+  const frame = $("quizFrame");
+  const preferCache = currentViewMode === "downloaded_note" || navigator.onLine === false;
+  const fromSaved = async () => { const sv = await loadQuizFromStorage(noteId(url)); return (sv && sv.content) ? sv.content : null; };
+  let html = null, fromCache = false;
+  if (preferCache) { html = await fromSaved(); fromCache = html !== null; }
+  if (html === null) {
+    try {
+      const r = await fetchT(url, 12000);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      html = await r.text();
+    } catch (e) {
+      html = await fromSaved(); fromCache = html !== null;
+    }
+  }
+  currentNoteUrl = url; currentNoteHtml = html || "";
+  if (html !== null) revRecord(url);
+  if (push && noteStack[noteStack.length - 1] !== url) noteStack.push(url);
+  if (html === null) {
+    frame.srcdoc = "<div style='padding:24px;text-align:center;font-family:sans-serif;'>ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ନାହିଁ ଏବଂ ଏହି Page Offline Save ହୋଇନାହିଁ।<br><br>📴 Internet ଥିବା ବେଳେ 📥 Save All ଦବାନ୍ତୁ।</div>";
+    return;
+  }
+  frame.srcdoc = withBaseUrl(html, url);
+  if (fromCache) toast("📴 Offline copy");
+}
+function hookNotesFrame() {
+  let n = 0;
+  const t = () => {
+    n++;
+    try {
+      const f = $("quizFrame"), d = f.contentDocument, w = f.contentWindow;
+      if (!d || !d.body) { if (n < 20) setTimeout(t, 250); return; }
+      if (d.__gsHooked) return; d.__gsHooked = true;
+      d.addEventListener("click", noteClick, true);
+      attachPinch(d);
+      try { w.open = function (u) { if (u) openNoteLink(String(u)); return null; }; } catch (e) {}
+    } catch (e) {}
+  };
+  t();
+}
+function noteClick(e) {
+  const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+  if (!a) return;
+  const href = a.getAttribute("href");
+  if (!href || /^(javascript:|mailto:|tel:)/i.test(href)) return;
+  e.preventDefault(); e.stopPropagation();
+  if (href.charAt(0) === "#") {
+    const id = decodeURIComponent(href.slice(1)), d = a.ownerDocument;
+    const el = id ? (d.getElementById(id) || d.getElementsByName(id)[0]) : d.body;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+    return;
+  }
+  openNoteLink(href);
+}
+function openNoteLink(href) {
+  let u;
+  try { u = new URL(href, currentNoteUrl || GITHUB_PAGES_BASE); } catch (e) { return; }
+  const isFile = /\.(pdf|zip|apk|docx?|xlsx?|pptx?|png|jpe?g|gif|webp|mp4|mp3)$/i.test(u.pathname);
+  if (u.host === NOTES_HOST && !isFile) {
+    if (normNoteUrl(u.href) === currentNoteUrl && u.hash) {
+      try { const d = $("quizFrame").contentDocument; const el = d.getElementById(decodeURIComponent(u.hash.slice(1))); if (el) el.scrollIntoView(); } catch (e) {}
+      return;
+    }
+    loadNote(u.href, true);
+  } else {
+    if (sendBridge("OPEN_URL~" + u.href)) return;
+    window.open(u.href, "_blank");
+  }
+}
+async function fetchT(url, ms) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms || 12000);
+  try { return await fetch(url, { signal: ctl.signal }); } finally { clearTimeout(t); }
+}
+async function toDataUrl(url) {
+  const r = await fetchT(url, 10000); if (!r.ok) throw new Error("x");
+  const b = await r.blob(); if (b.size > 4000000) throw new Error("big");
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(b); });
+}
+async function inlineNoteAssets(html, url) {
+  let doc; try { doc = new DOMParser().parseFromString(html, "text/html"); } catch (e) { return html; }
+  const abs = x => { try { return new URL(x, url).href; } catch (e) { return null; } };
+  const jobs = [];
+  doc.querySelectorAll("img[src]").forEach(img => {
+    const sv = img.getAttribute("src"); if (!sv || /^data:/i.test(sv)) return;
+    const a = abs(sv); if (!a) return;
+    jobs.push(toDataUrl(a).then(d => { img.setAttribute("src", d); img.removeAttribute("srcset"); }).catch(() => {}));
+  });
+  doc.querySelectorAll('link[rel~="stylesheet"][href]').forEach(l => {
+    const a = abs(l.getAttribute("href")); if (!a || /fonts\.googleapis\.com/i.test(a)) return;
+    jobs.push(fetchT(a, 10000).then(async r => { if (!r.ok) return; const st = doc.createElement("style"); st.textContent = await r.text(); l.replaceWith(st); }).catch(() => {}));
+  });
+  doc.querySelectorAll("script[src]").forEach(sc => {
+    const a = abs(sc.getAttribute("src")); if (!a) return;
+    jobs.push(fetchT(a, 10000).then(async r => { if (!r.ok) return; const txt = await r.text(); sc.removeAttribute("src"); sc.textContent = txt.replace(/<\/script/gi, "<\\/script"); }).catch(() => {}));
+  });
+  await Promise.all(jobs);
+  return "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+}
+async function saveNotePage(url, html) {
+  url = normNoteUrl(url);
+  const full = await inlineNoteAssets(html, url);
+  let title = ""; try { title = (new DOMParser().parseFromString(full, "text/html").title || "").trim(); } catch (e) {}
+  if (!title) title = decodeURIComponent(url.replace(/\/$/, "").split("/").pop() || "Notes");
+  const rec = { id: noteId(url), title: (currentSubject ? currentSubject + " · " : "") + title, content: full, size: full.length, date: new Date().toLocaleDateString("or-IN"), kind: "note", url: url };
+  const db = await openIDB();
+  await new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, "readwrite"); tx.objectStore(IDB_STORE).put(rec); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error("aborted")); });
+  return rec.size;
+}
+async function saveCurrentNote() {
+  if (!currentNoteUrl) { alert("❌ Page ଲୋଡ୍ ହୋଇନାହିଁ।"); return; }
+  if (String(noteStack[noteStack.length - 1]).indexOf("gs-list:") === 0) { saveAllNotes(); return; }
+  if (noteBusy) return; noteBusy = true;
+  try { toast("💾 Saving...", 15000);
+    let h = currentNoteHtml;
+    if (!h) { const r = await fetchT(currentNoteUrl, 15000); if (!r.ok) throw new Error("HTTP " + r.status); h = await r.text(); }
+    const sz = await saveNotePage(currentNoteUrl, h); hideToast(); alert("✅ Page Offline Save ହୋଇଗଲା!\n\nSize: " + fmtBytes(sz)); }
+  catch (e) { hideToast(); alert("❌ Save ବିଫଳ: " + (e.message || e)); }
+  noteBusy = false;
+}
+async function saveAllNotes() {
+  if (noteBusy) return;
+  if (!noteFolder) { alert("❌ ପ୍ରଥମେ Notes ଖୋଲନ୍ତୁ।"); return; }
+  noteBusy = true;
+  try {
+    toast("📥 List ଆଣୁଛି...", 15000);
+    const L = await getNotesList(noteFolder);
+    if (!L.names || !L.names.length) throw new Error("Notes List ମିଳିଲା ନାହିଁ (Internet ଯାଞ୍ଚ କରନ୍ତୁ)");
+    const dir = notesDirUrl(noteFolder);
+    let done = 0, fail = 0, bytes = 0, idx = 0;
+    const total = L.names.length;
+    const worker = async () => {
+      while (idx < total) {
+        const n = L.names[idx++];
+        try {
+          const u = dir + encodeURIComponent(n);
+          const r = await fetchT(u, 15000); if (!r.ok) throw new Error("HTTP");
+          bytes += await saveNotePage(u, await r.text()); done++;
+        } catch (e) { fail++; }
+        toast("📥 " + (done + fail) + "/" + total + " saved...", 8000);
+      }
+    };
+    toast("📥 0/" + total + " saved...", 8000);
+    await Promise.all([worker(), worker(), worker()]);
+    hideToast();
+    alert("✅ Notes Offline Save ହୋଇଗଲା!\n\nNotes: " + done + "/" + L.names.length + (fail ? "\nFailed: " + fail : "") + "\nSize: " + fmtBytes(bytes));
+  } catch (e) { hideToast(); alert("❌ Save ବିଫଳ: " + (e.message || e)); }
+  noteBusy = false;
+  if (currentViewMode === "notes" && String(noteStack[noteStack.length - 1]).indexOf("gs-list:") === 0) showNotesList();
+  if ($("offlineQuizMenuScreen").classList.contains("active")) renderDownloadedNotesList();
+}
+const _dlOpen = {};
+function dlFolderOf(it) {
+  const m = /\/NOTES\/([^\/]+)\//.exec(String(it.url || ""));
+  if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+  return "Other";
+}
+function dlDeleteFolder(name, ids) {
+  askConfirm("\"" + name.replace(/_/g, " ") + "\" ର " + ids.length + " ଟି Notes କାଢ଼ିବେ?", async function () {
+    for (const id of ids) { try { await deleteQuizFromStorage(id); } catch (e) {} }
+    renderDownloadedNotesList();
+  });
+}
+async function renderDownloadedNotesList() {
+  const c = $("downloadedNotesList"); if (!c) return;
+  try {
+    let all = (await idbList()).filter(x => x.kind === "note");
+    if (dlFilter) all = all.filter(x => dlFolderOf(x).toLowerCase() === dlFilter.toLowerCase());
+    if (!all.length) { c.innerHTML = '<div style="text-align:center;padding:18px;color:var(--muted);">' + (dlFilter ? "ଏହି ବିଷୟର କୌଣସି Notes Download ହୋଇନାହିଁ।" : "କୌଣସି Notes Download ହୋଇନାହିଁ।") + '</div>'; return; }
+    const groups = {};
+    all.forEach(it => { const f = dlFolderOf(it); (groups[f] = groups[f] || []).push(it); });
+    const isCA = n => /CURRENT[ _]AFFAIRS/i.test(n);
+    const names = Object.keys(groups).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const subj = names.filter(n => !isCA(n)), ca = names.filter(isCA);
+    c.innerHTML = "";
+    let total = 0; all.forEach(it => total += it.size || 0);
+    const head = document.createElement("div"); head.className = "muted";
+    head.style.cssText = "text-align:center;padding:4px 0 10px;font-size:13px;";
+    head.textContent = "Total: " + fmtBytes(total) + " · " + all.length + " pages · " + names.length + " folders";
+    c.appendChild(head);
+
+    const addSection = (label, list) => {
+      if (!list.length) return;
+      const h = document.createElement("div"); h.className = "section-title"; h.style.margin = "10px 0 8px"; h.textContent = label; c.appendChild(h);
+      list.forEach(fname => {
+        const items = groups[fname].sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
+        const disp = fname.replace(/_/g, " ");
+        let sz = 0; items.forEach(x => sz += x.size || 0);
+        if (dlFilter && _dlOpen[fname] === undefined) _dlOpen[fname] = true;
+        const box = document.createElement("div"); box.className = "wrong-folder" + (isCA(fname) ? " ca-folder" : "");
+        const hd = document.createElement("div"); hd.className = "wrong-folder-header";
+        const left = document.createElement("div"); left.style.cssText = "min-width:0;flex:1;";
+        const t = document.createElement("b"); t.style.cssText = "display:block;word-break:break-word;"; t.textContent = (isCA(fname) ? "📰 " : "📂 ") + disp;
+        const sm = document.createElement("small"); sm.className = "muted"; sm.textContent = items.length + " pages · " + fmtBytes(sz);
+        left.append(t, sm);
+        const right = document.createElement("div"); right.style.cssText = "display:flex;align-items:center;gap:8px;flex-shrink:0;";
+        const del = document.createElement("button"); del.type = "button"; del.className = "btn red"; del.style.cssText = "padding:5px 9px;font-size:12px;"; del.textContent = "🗑";
+        del.onclick = ev => { ev.stopPropagation(); dlDeleteFolder(fname, items.map(x => x.id)); };
+        const arrow = document.createElement("span"); arrow.textContent = _dlOpen[fname] ? "▾" : "▸"; arrow.style.cssText = "font-size:18px;font-weight:900;";
+        right.append(del, arrow); hd.append(left, right);
+        const body = document.createElement("div"); body.className = "wrong-folder-body"; body.style.display = _dlOpen[fname] ? "block" : "none";
+        items.forEach(it => {
+          let title = String(it.title || it.url);
+          [disp + " · ", fname + " · "].forEach(pre => { if (title.indexOf(pre) === 0) title = title.slice(pre.length); });
+          body.appendChild(makeRow("📄 " + title, it.date, "Open", () => openDownloadedNote(it.id), () => deleteDownloadedNote(it.id), fmtBytes(it.size || 0)));
+        });
+        hd.onclick = () => { _dlOpen[fname] = !_dlOpen[fname]; body.style.display = _dlOpen[fname] ? "block" : "none"; arrow.textContent = _dlOpen[fname] ? "▾" : "▸"; };
+        box.append(hd, body); c.appendChild(box);
+      });
+    };
+    addSection("📂 Subject Notes", subj);
+    addSection("📰 Current Affairs", ca);
+  } catch (e) { c.innerHTML = '<div class="card" style="color:var(--bad);">Storage error: ' + esc(e.message) + '</div>'; }
+}
+async function openDownloadedNote(id) {
+  const item = await loadQuizFromStorage(id);
+  if (!item || !item.content) { alert("❌ Downloaded Note ମିଳିଲା ନାହିଁ।"); return; }
+  cleanViewerFrame();
+  currentViewMode = "downloaded_note";
+  noteStack = [item.url]; currentNoteUrl = item.url; currentNoteHtml = item.content;
+  setupNotesToolbar(false);
+  $("viewerBackButton").textContent = "← Back";
+  showScreen("quizScreen");
+  $("quizFrame").srcdoc = withBaseUrl(item.content, item.url);
+}
+function deleteDownloadedNote(id) {
+  askConfirm("ଏହି Note କାଢ଼ିବେ?", async function () {
+    const ok = await deleteQuizFromStorage(id);
+    if (ok) renderDownloadedNotesList(); else alert("❌ Delete ବିଫଳ।");
+  });
+}
 function openDrive() {
   if (!currentFolder) { alert("📂 ଏହି Notes ର Drive link ଯୋଡ଼ାଯାଇନାହିଁ।"); return; }
   if (sendBridge("OPEN_URL~" + currentFolder)) return;
@@ -1753,6 +2595,19 @@ function startQuiz() {
   const fullUrl = new URL(fileName, GITHUB_PAGES_BASE).href;
   currentQuizUrl = fullUrl;
   currentQuizTitle = $("mcqClass").value + " · " + mcqSubjectKey() + " · " + $("mcqTopic").selectedOptions[0].text;
+  // If this exact Topic is already loaded in the still-live iframe, simply
+  // show it again. Do not fetch/rebuild the quiz: that resets it to Question 1.
+  if (currentQuizUrl === fullUrl && currentQuizTitle === activeQuizLabel) {
+    try {
+      var liveDoc = $("quizFrame") && $("quizFrame").contentDocument;
+      if (liveDoc && liveDoc.body && liveDoc.body.children.length) {
+        currentViewMode = "quiz";
+        $("viewerBackButton").textContent = "← Back to Topics";
+        showScreen("quizScreen");
+        return;
+      }
+    } catch (e) {}
+  }
   currentQuizHtml = ""; activeQuizLabel = currentQuizTitle;
   $("noteActionToolbar").style.display = "flex";
   $("quizSaveBtn").style.display = "block";
@@ -1761,29 +2616,356 @@ function startQuiz() {
   $("debugBtn").style.display = "block";
   $("viewerBackButton").textContent = "← Back to Topics";
   showScreen("quizScreen");
-  $("quizFrame").srcdoc = "<div style='display:flex;align-items:center;justify-content:center;height:60vh;font-family:sans-serif;color:#6d28d9;font-size:18px;'><b>Loading Quiz...</b></div>";
-  fetch(fullUrl + "?t=" + Date.now())
-    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-    .then(html => { currentQuizHtml = html; $("quizFrame").srcdoc = withBase(html); })
-    .catch(async err => {
-      const saved = await loadQuizFromStorage(qid(currentQuizTitle));
-      if (saved && saved.content) { currentQuizHtml = saved.content; $("quizFrame").srcdoc = withBase(saved.content); }
-      else $("quizFrame").srcdoc = "<div style='padding:20px;text-align:center;font-family:sans-serif;'>ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ନାହିଁ।</div>";
-    });
+  askResume(currentQuizTitle, function () {
+    fetch(fullUrl + "?t=" + Date.now())
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(html => { currentQuizHtml = html; $("quizFrame").srcdoc = withBase(html); })
+      .catch(async err => {
+        const saved = await loadQuizFromStorage(qid(currentQuizTitle));
+        if (saved && saved.content) { currentQuizHtml = saved.content; $("quizFrame").srcdoc = withBase(saved.content); }
+        else $("quizFrame").srcdoc = "<div style='padding:20px;text-align:center;font-family:sans-serif;'>ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ନାହିଁ।</div>";
+      });
+  });
 }
 function startStudy() { if (studyInterval) return; studyInterval = setInterval(() => { studySeconds++; renderStudyClock(); }, 1000); }
 function pauseStudy() { clearInterval(studyInterval); studyInterval = null; }
 function resetStudy() { pauseStudy(); studySeconds = 0; renderStudyClock(); }
+// ==========================================
+// TIME TABLE / ROUTINE
+// ==========================================
+const TT_KEY = "gs_timetable";
+const TT_DAY_NAMES = ["ରବି", "ସୋମ", "ମଙ୍ଗଳ", "ବୁଧ", "ଗୁରୁ", "ଶୁକ୍ର", "ଶନି"];
+const TT_ORDER = [1, 2, 3, 4, 5, 6, 0];
+let ttSel = new Date().getDay();
+let ttEditId = null;
+let ttFormDays = [];
+function ttGet() { const v = load(TT_KEY, []); return Array.isArray(v) ? v : []; }
+function ttSave(a) { store(TT_KEY, a); }
+function ttPad(n) { return String(n).padStart(2, "0"); }
+function ttDateKey() { const d = new Date(); return d.getFullYear() + "-" + ttPad(d.getMonth() + 1) + "-" + ttPad(d.getDate()); }
+function ttMin(t) { const p = String(t).split(":"); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); }
+function ttFmt(t) { const m = ttMin(t), h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + ":" + ttPad(mm) + (h >= 12 ? " PM" : " AM"); }
+function ttNewId() { return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function ttDayItems(day) { return ttGet().filter(e => e.day === day).sort((a, b) => ttMin(a.start) - ttMin(b.start)); }
+
+function renderTimetable() {
+  const today = new Date().getDay();
+  const all = ttGet();
+  $("ttDays").innerHTML = TT_ORDER.map(d => {
+    const n = all.filter(e => e.day === d).length;
+    return '<button type="button" class="tt-day' + (d === ttSel ? " sel" : "") + (d === today ? " today" : "") + '" onclick="ttPickDay(' + d + ')">' + TT_DAY_NAMES[d] + '<small>' + (n || "–") + '</small></button>';
+  }).join("");
+
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes(), dk = ttDateKey();
+  const items = ttDayItems(ttSel);
+  const isToday = ttSel === today;
+  $("ttList").innerHTML = items.length ? items.map(e => {
+    const live = isToday && nowMin >= ttMin(e.start) && nowMin < ttMin(e.end);
+    const done = isToday && e.doneDate === dk;
+    return '<div class="tt-item' + (live ? " now" : "") + (done ? " done" : "") + '">' +
+      '<div class="tt-time">' + ttFmt(e.start) + '<span>→ ' + ttFmt(e.end) + '</span></div>' +
+      '<div class="tt-main"><div class="tt-sub">' + esc(e.sub) + (live ? " 🟢" : "") + '</div>' + (e.note ? '<div class="tt-note">' + esc(e.note) + '</div>' : "") + '</div>' +
+      '<div class="tt-act">' + (isToday ? '<button type="button" class="tt-chk" onclick="ttToggleDone(\'' + e.id + '\')">✓</button>' : "") +
+      '<button type="button" onclick="ttEdit(\'' + e.id + '\')">✏️</button><button type="button" onclick="ttDelete(\'' + e.id + '\')">🗑</button></div></div>';
+  }).join("") : '<div class="card muted" style="text-align:center">ଏହି ଦିନ ପାଇଁ କିଛି ଯୋଡ଼ାଯାଇ ନାହିଁ। ତଳେ "➕ ନୂଆ ସମୟ ଯୋଡ଼" ଦବାନ୍ତୁ।</div>';
+
+  const t = ttDayItems(today);
+  const cur = t.find(e => nowMin >= ttMin(e.start) && nowMin < ttMin(e.end));
+  const nxt = t.find(e => ttMin(e.start) > nowMin);
+  const doneN = t.filter(e => e.doneDate === dk).length;
+  let h = '<div class="tt-lbl">ଆଜି · ' + TT_DAY_NAMES[today] + 'ବାର</div>';
+  if (!t.length) h += '<div style="font-size:16px;font-weight:800;margin-top:4px">ଆଜି ପାଇଁ routine ସେଟ୍ କରାଯାଇ ନାହିଁ</div>';
+  else {
+    if (cur) h += '<div style="font-size:17px;font-weight:850;margin-top:4px">🟢 ଏବେ: ' + esc(cur.sub) + '</div><div class="muted">' + (cur.note ? esc(cur.note) + " · " : "") + ttFmt(cur.end) + ' ପର୍ଯ୍ୟନ୍ତ</div>';
+    else if (nxt) h += '<div style="font-size:17px;font-weight:850;margin-top:4px">⏭ ପରବର୍ତ୍ତୀ: ' + esc(nxt.sub) + '</div><div class="muted">' + ttFmt(nxt.start) + (nxt.note ? " · " + esc(nxt.note) : "") + '</div>';
+    else h += '<div style="font-size:17px;font-weight:850;margin-top:4px">🎉 ଆଜିର ସବୁ ସମୟ ସରିଲା</div>';
+    h += '<div class="muted" style="margin-top:4px">ସମ୍ପୂର୍ଣ୍ଣ: ' + doneN + ' / ' + t.length + '</div>';
+  }
+  $("ttNow").innerHTML = h;
+  if ($("ttForm").style.display !== "none") ttRenderFormDays();
+}
+function ttPickDay(d) { ttSel = d; renderTimetable(); }
+function ttRenderFormDays() {
+  $("ttFormDays").innerHTML = TT_ORDER.map(d => '<button type="button" class="tt-chip' + (ttFormDays.indexOf(d) >= 0 ? " on" : "") + '" onclick="ttToggleFormDay(' + d + ')">' + TT_DAY_NAMES[d] + '</button>').join("") +
+    (ttEditId ? "" : '<button type="button" class="tt-chip" onclick="ttFormDays=[0,1,2,3,4,5,6];ttRenderFormDays()">ସବୁ ଦିନ</button>');
+}
+function ttToggleFormDay(d) {
+  if (ttEditId) { ttFormDays = [d]; }
+  else { const i = ttFormDays.indexOf(d); if (i >= 0) ttFormDays.splice(i, 1); else ttFormDays.push(d); }
+  ttRenderFormDays();
+}
+function ttSubChange() { $("ttSubOther").style.display = $("ttSub").value === "__other" ? "block" : "none"; }
+function ttOpenForm() {
+  ttEditId = null; ttFormDays = [ttSel];
+  $("ttStart").value = ""; $("ttEnd").value = ""; $("ttNote").value = ""; $("ttSubOther").value = "";
+  $("ttSub").selectedIndex = 0; ttSubChange();
+  $("ttSaveBtn").textContent = "✅ Save";
+  $("ttForm").style.display = "block"; ttRenderFormDays();
+  $("ttForm").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function ttCloseForm() { $("ttForm").style.display = "none"; ttEditId = null; }
+function ttEdit(id) {
+  const e = ttGet().find(x => x.id === id); if (!e) return;
+  ttEditId = id; ttFormDays = [e.day];
+  $("ttStart").value = e.start; $("ttEnd").value = e.end; $("ttNote").value = e.note || "";
+  const sel = $("ttSub"); let found = false;
+  for (let i = 0; i < sel.options.length; i++) { if (sel.options[i].value === e.sub) { sel.selectedIndex = i; found = true; break; } }
+  if (!found) { sel.value = "__other"; $("ttSubOther").value = e.sub; }
+  ttSubChange();
+  $("ttSaveBtn").textContent = "✅ Update";
+  $("ttForm").style.display = "block"; ttRenderFormDays();
+  $("ttForm").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function ttSaveForm() {
+  const start = $("ttStart").value, end = $("ttEnd").value;
+  let sub = $("ttSub").value === "__other" ? $("ttSubOther").value.trim() : $("ttSub").value;
+  const note = $("ttNote").value.trim();
+  if (!ttFormDays.length) { toast("⚠ ଅତି କମରେ ଗୋଟିଏ ଦିନ ବାଛ"); return; }
+  if (!start || !end) { toast("⚠ ଆରମ୍ଭ ଓ ଶେଷ ସମୟ ଦିଅ"); return; }
+  if (ttMin(end) <= ttMin(start)) { toast("⚠ ଶେଷ ସମୟ ଆରମ୍ଭ ପରେ ହେବା ଦରକାର"); return; }
+  if (!sub) { toast("⚠ ବିଷୟର ନାମ ଲେଖ"); return; }
+  let a = ttGet();
+  if (ttEditId) {
+    a = a.map(e => e.id === ttEditId ? Object.assign({}, e, { day: ttFormDays[0], start: start, end: end, sub: sub, note: note }) : e);
+    ttSel = ttFormDays[0];
+  } else {
+    ttFormDays.forEach(d => a.push({ id: ttNewId(), day: d, start: start, end: end, sub: sub, note: note, doneDate: "" }));
+    ttSel = ttFormDays[0];
+  }
+  ttSave(a); ttCloseForm(); renderTimetable(); toast("✅ Save ହେଲା");
+}
+function ttDelete(id) {
+  askConfirm("ଏହି ସମୟ ହଟାଇବେ କି?", function () { ttSave(ttGet().filter(e => e.id !== id)); renderTimetable(); });
+}
+function ttToggleDone(id) {
+  const dk = ttDateKey();
+  ttSave(ttGet().map(e => e.id === id ? Object.assign({}, e, { doneDate: e.doneDate === dk ? "" : dk }) : e));
+  renderTimetable();
+}
+function ttClearDay() {
+  if (!ttDayItems(ttSel).length) { toast("ଏହି ଦିନ ଖାଲି ଅଛି"); return; }
+  askConfirm(TT_DAY_NAMES[ttSel] + "ବାରର ସବୁ ସମୟ ହଟାଇବେ କି?", function () { ttSave(ttGet().filter(e => e.day !== ttSel)); renderTimetable(); });
+}
+function ttLoadSample() {
+  askConfirm("ସବୁ ଦିନ ପାଇଁ Sample Routine ଯୋଡ଼ିବେ କି? (ଆପଣଙ୍କ ପୁରୁଣା routine ରହିବ)", function () {
+    const S = [
+      ["05:30", "06:30", "Revision", "ଗତକାଲିର ପଢ଼ା"],
+      ["07:00", "08:00", "ଗଣିତ (Math)", ""],
+      ["16:30", "17:30", "ଓଡ଼ିଆ", ""],
+      ["18:00", "19:00", "English", ""],
+      ["19:30", "20:30", "Reasoning", ""],
+      ["20:30", "21:00", "MCQ Practice", "App ରେ MCQ"]
+    ];
+    const a = ttGet();
+    for (let d = 0; d < 7; d++) S.forEach(s => a.push({ id: ttNewId(), day: d, start: s[0], end: s[1], sub: s[2], note: s[3], doneDate: "" }));
+    ttSave(a); renderTimetable(); toast("✅ Sample ଯୋଡ଼ାଗଲା, ନିଜ ଇଚ୍ଛା ଅନୁସାରେ ବଦଳାଅ");
+  });
+}
+setInterval(function () { const s = document.getElementById("timetable"); if (s && s.classList.contains("active")) renderTimetable(); }, 30000);
+
+// ==========================================
+// KEEP NOTE OPEN WHEN SCREEN ROTATES
+// ==========================================
+function gsSaveViewer() {
+  try {
+    const sc = document.getElementById("quizScreen");
+    if (!sc || !sc.classList.contains("active")) return;
+    if ((currentViewMode !== "notes" && currentViewMode !== "downloaded_note") || !noteStack.length) return;
+    let y = 0;
+    try { const w = $("quizFrame").contentWindow; y = Math.round(w.pageYOffset || (w.document.documentElement && w.document.documentElement.scrollTop) || 0); } catch (e) {}
+    const st = { mode: currentViewMode, stack: noteStack.slice(), folder: noteFolder, subject: currentSubject, cfolder: currentFolder, title: ($("folderTitle") || {}).textContent || "", scroll: y };
+    const j = JSON.stringify(st);
+    if (j === _gsViewerLast) return;
+    _gsViewerLast = j; store("gs_viewer", st);
+  } catch (e) {}
+}
+function gsRestoreViewer(v) {
+  try {
+    currentViewMode = v.mode; noteStack = v.stack.slice(); noteFolder = v.folder || "";
+    currentSubject = v.subject || ""; currentFolder = v.cfolder || "";
+    if (v.mode === "notes") {
+      showSubjects("OAVS");
+      if (v.title) $("folderTitle").textContent = v.title;
+      backStack = ["home", "subjects", "folder", "quizScreen"];
+    } else {
+      backStack = ["home", "offlineQuizMenuScreen", "quizScreen"];
+    }
+    setupNotesToolbar(v.mode === "notes");
+    $("viewerBackButton").textContent = "← Back";
+    showScreen("quizScreen", false);
+    history.replaceState({ screen: "quizScreen" }, "", "#quizScreen");
+    gsPendingScroll = v.scroll || 0;
+    loadNote(noteStack[noteStack.length - 1], false);
+  } catch (e) { showScreen("home", false); backStack = ["home"]; }
+}
+(function () {
+  const f = document.getElementById("quizFrame");
+  if (f) f.addEventListener("load", function () {
+    if (gsPendingScroll > 0) { const y = gsPendingScroll; gsPendingScroll = 0; setTimeout(function () { try { f.contentWindow.scrollTo(0, y); } catch (e) {} }, 200); }
+  });
+})();
+setInterval(gsSaveViewer, 1000);
+window.addEventListener("pagehide", gsSaveViewer);
+window.addEventListener("beforeunload", gsSaveViewer);
+window.addEventListener("orientationchange", gsSaveViewer);
+window.addEventListener("resize", gsSaveViewer);
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") gsSaveViewer(); });
+
+// ==========================================
+// REVISION REMINDER (notes not opened for 2+ days)
+// ==========================================
+function revOn() { return load("gs_rev_on", true) !== false; }
+function revDays() { const n = parseInt(load("gs_rev_days", 2), 10); return n >= 1 && n <= 30 ? n : 2; }
+function revSettingsSync() {
+  const c = document.getElementById("revOnChk"), v = document.getElementById("revDaysVal");
+  if (c) c.checked = revOn(); if (v) v.textContent = revDays();
+}
+function revSetOn(on) { store("gs_rev_on", !!on); renderRevision(); toast(on ? "🔔 Reminder ଚାଲୁ" : "🔕 Reminder ବନ୍ଦ"); }
+function revStep(d) {
+  const n = Math.max(1, Math.min(30, revDays() + d));
+  store("gs_rev_days", n); revSettingsSync(); renderRevision();
+}
+function revRecord(url) {
+  try {
+    const m = /\/NOTES\/([^\/]+)\/([^\/?#]+)/.exec(String(url)); if (!m) return;
+    const f = decodeURIComponent(m[1]), n = decodeURIComponent(m[2]).replace(/\.html?$/i, "").replace(/[_-]+/g, " ").trim();
+    const seen = load("gs_note_seen", {}) || {};
+    seen[url] = { t: Date.now(), f: f, n: n };
+    const keys = Object.keys(seen);
+    if (keys.length > 300) keys.sort((a, b) => seen[a].t - seen[b].t).slice(0, keys.length - 300).forEach(k => delete seen[k]);
+    store("gs_note_seen", seen);
+  } catch (e) {}
+}
+function revItems() {
+  const seen = load("gs_note_seen", {}) || {}, now = Date.now(), out = [];
+  Object.keys(seen).forEach(u => {
+    const d = Math.floor((now - seen[u].t) / 86400000);
+    if (d >= revDays()) out.push({ url: u, f: seen[u].f, n: seen[u].n, d: d });
+  });
+  return out.sort((a, b) => b.d - a.d);
+}
+function renderRevision() {
+  const el = document.getElementById("revCard"); if (!el) return;
+  if (!revOn()) { el.style.display = "none"; return; }
+  const it = revItems();
+  el.style.display = "block";
+  const gear = '<button type="button" class="rt-mini" onclick="showScreen(\'about\')">⚙</button>';
+  if (!it.length) {
+    const n = Object.keys(load("gs_note_seen", {}) || {}).length;
+    el.innerHTML = '<div class="rt-head"><span style="font-weight:850;font-size:15px">🔔 Revision</span>' + gear + '</div>' +
+      '<div class="rt-meta">' + (n ? "✅ ଏବେ କିଛି ବାକି ନାହିଁ" : "Notes ଖୋଲିଲେ ଏଠାରେ reminder ଆସିବ") + '</div>';
+    return;
+  }
+  let h = '<div class="rt-head"><span style="font-weight:850;font-size:15px">🔔 Revision ସମୟ (' + it.length + ')</span>' + gear + '</div>';
+  it.slice(0, 3).forEach((x, i) => {
+    h += '<div class="rv-row"><div style="min-width:0"><div class="t">' + esc(x.n) + '</div><div class="m">' + esc(x.f.replace(/_/g, " ")) + ' · ' + x.d + ' ଦିନ ହେଲା</div></div>' +
+      '<button type="button" class="rt-done" style="background:linear-gradient(135deg,#f59e0b,#ea580c)" onclick="revOpen(' + i + ')">ଖୋଲ</button></div>';
+  });
+  if (it.length > 3) h += '<div class="rt-meta" style="margin-top:4px">+ ' + (it.length - 3) + ' ଟି ବାକି</div>';
+  el.innerHTML = h;
+}
+function revOpen(i) {
+  const x = revItems()[i]; if (!x) return;
+  const subj = x.f.replace(/_/g, " ");
+  gsRestoreViewer({ mode: "notes", stack: ["gs-list:" + x.f, x.url], folder: x.f, subject: subj,
+    cfolder: (typeof oavsDriveFolders !== "undefined" && oavsDriveFolders[subj]) || OAVS_DEFAULT_FOLDER, title: "📂 " + subj, scroll: 0 });
+}
+setInterval(function () { const h = document.getElementById("home"); if (h && h.classList.contains("active")) renderRevision(); }, 60000);
+
+// ==========================================
+// HOME: TODAY'S ROUTINE CARD
+// ==========================================
+function rtLeft(mins) {
+  if (mins < 1) return "1 ମିନିଟ୍ରୁ କମ୍";
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return (h ? h + " ଘଣ୍ଟା " : "") + (m ? m + " ମିନିଟ୍" : "").trim();
+}
+function renderHomeRoutine() {
+  const el = document.getElementById("routineCard"); if (!el) return;
+  el.style.display = "block";
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes(), dk = ttDateKey();
+  const t = ttDayItems(now.getDay());
+  const head = '<div class="rt-head"><span class="rt-lbl">📅 ଆଜିର Routine</span><button type="button" class="rt-mini" onclick="showScreen(\'timetable\')">Time Table ›</button></div>';
+  el.style.borderLeft = "5px solid #8b5cf6";
+  if (!t.length) {
+    el.innerHTML = head + '<div class="rt-meta" style="margin-top:4px">ଆଜି ପାଇଁ ସମୟ ସେଟ୍ ହୋଇନାହିଁ। "Time Table" ଦବାଇ routine ବନାନ୍ତୁ।</div>';
+    return;
+  }
+  const cur = t.find(e => nowMin >= ttMin(e.start) && nowMin < ttMin(e.end));
+  const nxt = t.find(e => ttMin(e.start) > nowMin);
+  const range = e => ttFmt(e.start) + ' → ' + ttFmt(e.end);
+  let h = head;
+  if (cur) {
+    el.style.borderLeft = "5px solid #16a34a";
+    const done = cur.doneDate === dk;
+    h += '<div class="rt-main"><div class="rt-sub">🟢 ' + esc(cur.sub) + (done ? " ✅" : "") + '</div>' +
+      '<button type="button" class="rt-done' + (done ? " undo" : "") + '" onclick="ttToggleDone(\'' + cur.id + '\');renderHomeRoutine()">' + (done ? "↩ Undo" : "✓ ସରିଲା") + '</button></div>' +
+      '<div class="rt-meta">' + (cur.note ? '📖 ' + esc(cur.note) + ' · ' : '') + range(cur) + ' · <b>' + rtLeft(ttMin(cur.end) - nowMin) + ' ବାକି</b></div>';
+    if (nxt) h += '<div class="rt-next">⏭ ତା ପରେ: <b>' + esc(nxt.sub) + '</b> · ' + ttFmt(nxt.start) + '</div>';
+  } else if (nxt) {
+    el.style.borderLeft = "5px solid #f59e0b";
+    h += '<div class="rt-main"><div class="rt-sub">⏭ ' + esc(nxt.sub) + '</div></div>' +
+      '<div class="rt-meta">' + (nxt.note ? '📖 ' + esc(nxt.note) + ' · ' : '') + range(nxt) + ' · <b>' + rtLeft(ttMin(nxt.start) - nowMin) + ' ପରେ</b></div>';
+  } else {
+    const dn = t.filter(e => e.doneDate === dk).length;
+    h += '<div class="rt-main"><div class="rt-sub">🎉 ଆଜିର ସବୁ ସରିଲା</div></div><div class="rt-meta">ସମ୍ପୂର୍ଣ୍ଣ: ' + dn + ' / ' + t.length + '</div>';
+  }
+  el.innerHTML = h;
+}
+setInterval(function () { const hm = document.getElementById("home"); if (hm && hm.classList.contains("active")) renderHomeRoutine(); }, 30000);
+
 function renderStudyClock() {
   $("studyClock").textContent = [Math.floor(studySeconds / 3600), Math.floor(studySeconds / 60) % 60, studySeconds % 60].map(v => String(v).padStart(2, "0")).join(":");
 }
-function toggleTheme() {
-  document.body.classList.toggle("dark");
-  const isDark = document.body.classList.contains("dark");
-  store("gs_dark_theme", isDark ? "1" : "0");
-  const tb = document.getElementById("themeBtn");
-  if (tb) tb.textContent = isDark ? "☀️" : "🌙";
+// ==========================================
+// THEME: LIGHT / DARK / AUTO
+// ==========================================
+function themeMode() {
+  const m = load("gs_theme", null);
+  if (m === "light" || m === "dark" || m === "auto") return m;
+  return load("gs_dark_theme", "0") === "1" ? "dark" : "light";
 }
+function themeIsDark() {
+  const m = themeMode();
+  if (m === "dark") return true;
+  if (m === "auto") { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
+  return false;
+}
+function gsTheme(str) { return String(str).replace(/@media\s*\(prefers-color-scheme:\s*dark\)/g, themeIsDark() ? "@media all" : "@media not all"); }
+function applyNotesTheme() {
+  const f = document.getElementById("quizFrame"); if (!f) return;
+  const isNote = (currentViewMode === "notes" || currentViewMode === "downloaded_note") && noteStack.length && String(noteStack[noteStack.length - 1]).indexOf("gs-list:") !== 0;
+  const on = !!(isNote && themeIsDark() && load("gs_notes_dark", false) === true);
+  f.style.filter = on ? "invert(.9) hue-rotate(180deg)" : "";
+  try {
+    const d = f.contentDocument; if (!d || !d.head) return;
+    let st = d.getElementById("gs-dark-fix");
+    if (on && !st) { st = d.createElement("style"); st.id = "gs-dark-fix"; st.textContent = "img,video,canvas,svg image{filter:invert(1) hue-rotate(180deg)}"; d.head.appendChild(st); }
+    else if (!on && st) st.remove();
+  } catch (e) {}
+}
+function applyTheme() {
+  const dark = themeIsDark(), mode = themeMode();
+  document.body.classList.toggle("dark", dark);
+  const tb = document.getElementById("themeBtn"); if (tb) tb.textContent = dark ? "☀️" : "🌙";
+  document.querySelectorAll(".theme-seg button").forEach(b => b.classList.toggle("on", b.getAttribute("data-th") === mode));
+  const c = document.getElementById("notesDarkChk"); if (c) c.checked = load("gs_notes_dark", false) === true;
+  applyNotesTheme();
+}
+function setThemeMode(m) {
+  store("gs_theme", m); store("gs_dark_theme", m === "dark" ? "1" : "0");
+  applyTheme();
+  if (document.getElementById("quizScreen").classList.contains("active") && noteStack.length && String(noteStack[noteStack.length - 1]).indexOf("gs-list:") === 0) { try { showNotesList(); } catch (e) {} }
+}
+function setNotesDark(on) { store("gs_notes_dark", !!on); applyTheme(); }
+function toggleTheme() { setThemeMode(themeIsDark() ? "light" : "dark"); }
+try {
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const onChg = function () { if (themeMode() === "auto") applyTheme(); };
+  if (mq.addEventListener) mq.addEventListener("change", onChg); else if (mq.addListener) mq.addListener(onChg);
+} catch (e) {}
+(function () { const f = document.getElementById("quizFrame"); if (f) f.addEventListener("load", applyNotesTheme); })();
+try { document.body.classList.toggle("dark", themeIsDark()); } catch (e) {}
 function shareApp() {
   const message = "🎓 ଜ୍ଞାନସେତୁ ଓଡ଼ିଶା (GyanSetu Odisha)\nOAVS ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି ପାଇଁ ଶିକ୍ଷଣ ଆପ୍।\n📚 ନୋଟ୍ସ, 📝 MCQ ଅଭ୍ୟାସ ଓ 📂 ଅଧ୍ୟୟନ ସାମଗ୍ରୀ ଏକ ସ୍ଥାନରେ।\n\n📲 ଡାଉନଲୋଡ୍ ଲିଙ୍କ:\n" + APP_DOWNLOAD_LINK;
   if (sendBridge("SHARE~" + message)) return;
