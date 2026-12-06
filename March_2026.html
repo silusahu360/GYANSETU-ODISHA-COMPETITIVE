@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>March 2026 Current Affairs — Interactive Quiz</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-text: #7f1d1d;
+      --odia-bg: #fffbeb;
+      --odia-border: #f59e0b;
+      --border: #e2e8f0;
+      --shadow: 0 20px 45px rgba(2, 6, 23, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans Oriya', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    /* Top Bar */
+    .top-header {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .top-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #c7d2fe, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .top-header p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Filter & Stats Strip */
+    .toolbar {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    select {
+      background: rgba(15, 23, 42, 0.75);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+    select:focus { border-color: #818cf8; }
+
+    .score-pills {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .pill.ok { background: rgba(22, 163, 74, 0.28); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.35); }
+    .pill.bad { background: rgba(220, 38, 38, 0.28); color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.35); }
+
+    /* Progress Bar */
+    .progress-container {
+      background: rgba(255, 255, 255, 0.14);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #38bdf8, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Main Question Card */
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.28s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .q-counter {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag.extra {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .jump-wrap {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .jump-wrap input {
+      width: 58px;
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Options Grid */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(3px);
+    }
+    .opt-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .opt-btn:hover .opt-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green-text);
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-badge {
+      background: var(--green);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red-text);
+      font-weight: 700;
+    }
+    .opt-btn.wrong .opt-badge {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Solution Panel */
+    .solution-panel {
+      display: none;
+      margin-top: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      animation: fadeSlide 0.25s ease;
+    }
+    .solution-panel.show { display: block; }
+
+    .sol-header {
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sol-header.right { background: #dcfce7; color: #14532d; }
+    .sol-header.wrong { background: #fee2e2; color: #7f1d1d; }
+    .sol-header.neutral { background: #e0e7ff; color: #1e3a8a; }
+
+    .sol-body {
+      padding: 15px 18px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    .odia-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: var(--odia-bg);
+      border-left: 4px solid var(--odia-border);
+      border-radius: 8px;
+      color: #451a03;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Bottom Navigation */
+    .nav-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-group { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--accent);
+      text-decoration: underline;
+      padding: 8px 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-card { padding: 20px 16px; }
+      .question-text { font-size: 1.08rem; }
+      .jump-wrap { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <h1>March 2026 Current Affairs — Practice Quiz</h1>
+      <p>One-by-One Interactive Mode • Click an option for instant Solution &amp; Important Odia Notes</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <select id="type-filter" title="Filter by Type">
+          <option value="ALL">All MCQs (117)</option>
+          <option value="Main MCQ">Main MCQs (108)</option>
+          <option value="Extra Fact MCQ">Extra Fact MCQs (9)</option>
+        </select>
+        <select id="cat-filter" title="Filter by Category">
+          <option value="ALL">All Categories</option>
+          <option value="Sports">Sports</option>
+          <option value="Index & Economy">Index &amp; Economy</option>
+          <option value="National & State">National &amp; State</option>
+          <option value="Polity & Governance">Polity &amp; Governance</option>
+          <option value="International & Summits">International &amp; Summits</option>
+          <option value="Defence & Science">Defence &amp; Science</option>
+          <option value="Awards & Days">Awards &amp; Days</option>
+        </select>
+      </div>
+
+      <div class="score-pills">
+        <span class="pill" id="pill-prog">0 / 117</span>
+        <span class="pill ok" id="pill-correct">✓ 0</span>
+        <span class="pill bad" id="pill-wrong">✗ 0</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="card-mount"></div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 2,
+    "q_en": "What Is The Rank Of India In 'World Happiness Report 2026'?",
+    "options": {
+      "A": "110",
+      "B": "116",
+      "C": "120",
+      "D": "130"
+    },
+    "ans": "B",
+    "sol_en": "India ranked 116th in the World Happiness Report 2026, published by UN Sustainable Development Solutions Network. Top countries: 1. Finland, 2. Iceland, 3. Denmark. Last: Afghanistan. Neighbours: Nepal (99th), Pakistan (104th), Bangladesh (127th).",
+    "sol_or": "UN Sustainable Development Solutions Network ଦ୍ୱାରା ପ୍ରକାଶିତ ବିଶ୍ୱ ସୁଖ ସୂଚକାଙ୍କ ୨୦୨୬ରେ ଭାରତ ୧୧୬ତମ ସ୍ଥାନରେ ଅଛି। ଫିନଲ୍ୟାଣ୍ଡ ୧ମ ଏବଂ ଆଫଗାନିସ୍ତାନ ସର୍ବଶେଷ ସ୍ଥାନରେ ଅଛି।"
+  },
+  {
+    "id": 2,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 3,
+    "q_en": "Who Won The Stockholm Water Prize 2026?",
+    "options": {
+      "A": "Günter Blöschl",
+      "B": "Roger Falconer",
+      "C": "Sunita Narain",
+      "D": "Kaveh Madani"
+    },
+    "ans": "D",
+    "sol_en": "Iranian scientist Prof. Kaveh Madani became the youngest winner of the Stockholm Water Prize 2026 (known as the 'Nobel Prize of Water', established in 1991 by Stockholm Water Foundation).",
+    "sol_or": "'ଜଳର ନୋବେଲ୍ ପୁରସ୍କାର' କୁହାଯାଉଥିବା ଷ୍ଟକହୋମ୍ ୱାଟର ପ୍ରାଇଜ୍ ୨୦୨୬ ଇରାନୀୟ ବୈଜ୍ଞାନିକ କାଭେହ ମଦାନୀ (ସର୍ବକନିଷ୍ଠ ବିଜେତା) ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 3,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 4,
+    "q_en": "Who Has Been Awarded The 60th Jnanpith Award For 2025?",
+    "options": {
+      "A": "R. Vairamuthu",
+      "B": "Naresh Mehta",
+      "C": "Liladhar Mandloi",
+      "D": "Nagarjun"
+    },
+    "ans": "A",
+    "sol_en": "Renowned Tamil poet and lyricist R. Vairamuthu received the 60th Jnanpith Award (2025). Jnanpith is India's oldest & highest literary award (First winner: G. Sankara Kurup in 1965; Cash prize: ₹11 Lakhs; 59th winner: Vinod Kumar Shukla).",
+    "sol_or": "ପ୍ରସିଦ୍ଧ ତାମିଲ କବି ଓ ଗୀତିକାର ଆର୍. ବୈରାମୁଥୁଙ୍କୁ ୬୦ତମ ଜ୍ଞାନପୀଠ ପୁରସ୍କାର (୨୦୨୫) ପ୍ରଦାନ କରାଯାଇଛି। ପ୍ରଥମ ବିଜେତା: ଜି. ଶଙ୍କର କୁରୁପ୍ (୧୯୬୫); ପୁରସ୍କାର ରାଶି: ₹୧୧ ଲକ୍ଷ।"
+  },
+  {
+    "id": 4,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 5,
+    "q_en": "Which Film Won The Best Film Award At Oscars 2026?",
+    "options": {
+      "A": "Hamnet",
+      "B": "Sinners",
+      "C": "One Battle After Another",
+      "D": "Frankenstein"
+    },
+    "ans": "C",
+    "sol_en": "At the 98th Academy Awards (Oscars 2026): Best Film = 'One Battle After Another' (Director: Paul Thomas Anderson); Best Actor = Michael B. Jordan (Sinners); Best Actress = Jessie Buckley (Hamnet); Best Animated = KPop Demon Hunters; Best Documentary = Mr. Nobody Against Putin.",
+    "sol_or": "୯୮ତମ ଓସ୍କାର ପୁରସ୍କାର ୨୦୨୬ରେ 'One Battle After Another' ଶ୍ରେଷ୍ଠ ଚଳଚ୍ଚିତ୍ର, ମାଇକେଲ ବି. ଜୋର୍ଡାନ ଶ୍ରେଷ୍ଠ ଅଭିନେତା ଏବଂ ଜେସି ବକଲି (Hamnet) ଶ୍ରେଷ୍ଠ ଅଭିନେତ୍ରୀ ପୁରସ୍କାର ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 5,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 6,
+    "q_en": "Who has been awarded with the 'Abel Prize 2026'?",
+    "options": {
+      "A": "Dennis P. Sullivan",
+      "B": "Gerd Faltings",
+      "C": "Luis Caffarelli",
+      "D": "Masaki Kashiwara"
+    },
+    "ans": "B",
+    "sol_en": "German mathematician Gerd Faltings won the Abel Prize 2026 (in Mathematics), awarded by the Norwegian Academy of Science and Letters.",
+    "sol_or": "ଜର୍ମାନ ଗଣିତଜ୍ଞ ଗର୍ଡ ଫାଲଟିଙ୍ଗସ୍ (Gerd Faltings) ୨୦୨୬ ପାଇଁ ଗଣିତର ସମ୍ମାନଜନକ 'ଆବେଲ୍ ପୁରସ୍କାର' ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 6,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 7,
+    "q_en": "Which Country Won The Title Of '2026 ICC Men's T20 World Cup'?",
+    "options": {
+      "A": "Australia",
+      "B": "India",
+      "C": "S Africa",
+      "D": "Bangladesh"
+    },
+    "ans": "B",
+    "sol_en": "India won the 10th ICC Men's T20 World Cup 2026 (3rd title overall), defeating New Zealand in the final at Narendra Modi Stadium, Ahmedabad. Co-hosts: India & Sri Lanka (20 teams).",
+    "sol_or": "ଅହମ୍ମଦାବାଦର ନରେନ୍ଦ୍ର ମୋଦୀ ଷ୍ଟାଡିୟମରେ ଅନୁଷ୍ଠିତ ଫାଇନାଲରେ ଭାରତ ନ୍ୟୁଜିଲ୍ୟାଣ୍ଡକୁ ହରାଇ ୩ୟ ଥର ପାଇଁ ICC ପୁରୁଷ T20 ବିଶ୍ୱକପ୍ ଜିତିଛି।"
+  },
+  {
+    "id": 7,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 8,
+    "q_en": "Who Was Named Player Of The Series In The 2026 ICC Men's T20 World Cup?",
+    "options": {
+      "A": "Virat Kohli",
+      "B": "Sanju Samson",
+      "C": "Surya Kumar Yadav",
+      "D": "Joe Root"
+    },
+    "ans": "B",
+    "sol_en": "Sanju Samson was named Player of the Tournament in the 2026 Men's T20 World Cup (321 runs, average 80.25, strike rate 199.37, 3 fifties, highest score 97*).",
+    "sol_or": "୨୦୨୬ ପୁରୁଷ T20 ବିଶ୍ୱକପରେ ସଞ୍ଜୁ ସାମସନ୍ (୩୨୧ ରନ୍, ସର୍ବୋଚ୍ଚ ୯୭*) ପ୍ଲେୟାର ଅଫ୍ ଦି ଟୁର୍ଣ୍ଣାମେଣ୍ଟ ବିବେଚିତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 8,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 9,
+    "q_en": "Who Took The Most Wickets In The 2026 ICC Men's T20 World Cup?",
+    "options": {
+      "A": "Shaheen Afridi",
+      "B": "Jasprit Bumrah & Varun Chakravarthy",
+      "C": "Trent Boult",
+      "D": "Adam Zampa"
+    },
+    "ans": "B",
+    "sol_en": "Jasprit Bumrah and Varun Chakravarthy finished as joint highest wicket-takers with 14 wickets each. Most runs: Sahibzada Farhan (Pakistan).",
+    "sol_or": "ଯଶପ୍ରୀତ ବୁମରା ଓ ବରୁଣ ଚକ୍ରବର୍ତ୍ତୀ ୧୪ଟି ଲେଖାଏଁ ୱିକେଟ୍ ନେଇ ୨୦୨୬ T20 ବିଶ୍ୱକପରେ ସର୍ବାଧିକ ୱିକେଟ୍ ହାସଲକାରୀ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 9,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 10,
+    "q_en": "Who launched the 'Fiscal Health Index'?",
+    "options": {
+      "A": "Finance Ministry",
+      "B": "Reserve Bank of India",
+      "C": "NITI Aayog",
+      "D": "SEBI"
+    },
+    "ans": "C",
+    "sol_en": "NITI Aayog launched the Fiscal Health Index evaluating states across 5 factors (Spending Quality, Revenue Collection, Financial Discipline, Debt Level, Debt Sustainability). Top states: 1. Odisha, 2. Goa, 3. Jharkhand.",
+    "sol_or": "NITI ଆୟୋଗ ଦ୍ୱାରା ପ୍ରକାଶିତ ରାଜକୋଷୀୟ ସ୍ୱାସ୍ଥ୍ୟ ସୂଚକାଙ୍କରେ ଓଡ଼ିଶା ୧ମ, ଗୋଆ ୨ୟ ଏବଂ ଝାଡ଼ଖଣ୍ଡ ୩ୟ ସ୍ଥାନରେ ରହିଛି।"
+  },
+  {
+    "id": 10,
+    "type": "Main MCQ",
+    "category": "Polity & Governance",
+    "page": 11,
+    "q_en": "Which State Became Second State To Pass UCC Bill?",
+    "options": {
+      "A": "Gujarat",
+      "B": "Madhya Pradesh",
+      "C": "Rajasthan",
+      "D": "Haryana"
+    },
+    "ans": "A",
+    "sol_en": "Gujarat became the second state to pass a Uniform Civil Code (UCC) Bill after Uttarakhand (1st post-independence state to implement UCC; Goa had Portuguese Civil Code pre-independence). UCC falls under Article 44 (Part IV - DPSP).",
+    "sol_or": "ଉତ୍ତରାଖଣ୍ଡ ପରେ ଗୁଜରାଟ ହେଉଛି ସମାନ ନାଗରିକ ସଂହିତା (UCC) ବିଲ୍ ପାସ୍ କରିବାରେ ଦ୍ୱିତୀୟ ରାଜ୍ୟ। ସମ୍ବିଧାନର ଧାରା ୪୪ରେ UCC ବିଷୟରେ ଉଲ୍ଲେଖ ଅଛି।"
+  },
+  {
+    "id": 11,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 12,
+    "q_en": "INS Taragiri Has Been Commissioned At Which Place?",
+    "options": {
+      "A": "Visakhapatnam",
+      "B": "Mumbai",
+      "C": "Kochi",
+      "D": "Chennai"
+    },
+    "ans": "A",
+    "sol_en": "INS Taragiri—a Nilgiri-class stealth frigate under Project 17A built by Mazagon Dock Shipbuilders Limited—was commissioned into the Indian Navy at Visakhapatnam. (Project 17A comprises 7 frigates: Nilgiri, Udaygiri, Himgiri, Taragiri, Dunagiri, Vindhyagiri, Mahendragiri).",
+    "sol_or": "ମାଜାଗନ୍ ଡକ୍ ସିପ୍‌ବିଲ୍ଡର୍ସ ଦ୍ୱାରା ନିର୍ମିତ ପ୍ରୋଜେକ୍ଟ-17A ଅନ୍ତର୍ଗତ ଷ୍ଟିଲ୍‌ଥ ଯୁଦ୍ଧଜାହାଜ 'INS ତାରାଗିରି' ବିଶାଖାପାଟଣାଠାରେ ଭାରତୀୟ ନୌସେନାରେ ସାମିଲ ହୋଇଛି।"
+  },
+  {
+    "id": 12,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 13,
+    "q_en": "Balen Shah Became The Youngest Prime-Minister Of Which Country?",
+    "options": {
+      "A": "Nepal",
+      "B": "Maldives",
+      "C": "Bangladesh",
+      "D": "Sri Lanka"
+    },
+    "ans": "A",
+    "sol_en": "Balen Shah (Rastriya Swatantra Party) became the youngest Prime Minister of Nepal (Capital: Kathmandu).",
+    "sol_or": "ରାଷ୍ଟ୍ରୀୟ ସ୍ୱତନ୍ତ୍ର ପାର୍ଟିର ନେତା ବାଲେନ୍ ଶାହ ନେପାଳର (ରାଜଧାନୀ: କାଠମାଣ୍ଡୁ) ସର୍ବକନିଷ୍ଠ ପ୍ରଧାନମନ୍ତ୍ରୀ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 13,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 14,
+    "q_en": "Which African Country Supplied 9 Cheetahs To India Under Project Cheetah On 28th Feb 2026?",
+    "options": {
+      "A": "Botswana",
+      "B": "Uganda",
+      "C": "Mali",
+      "D": "Kenya"
+    },
+    "ans": "A",
+    "sol_en": "India received 9 more cheetahs from Botswana on 28 Feb 2026 for Kuno National Park (MP), bringing India's total cheetah population to 48 (including cubs). Earlier batches came from Namibia (8) and South Africa (12).",
+    "sol_or": "ପ୍ରୋଜେକ୍ଟ ଚିତା ଅଧୀନରେ ୨୮ ଫେବୃଆରୀ ୨୦୨୬ରେ ବୋତସ୍ୱାନାରୁ ୯ଟି ଚିତା ମଧ୍ୟପ୍ରଦେଶର କୁନୋ ଜାତୀୟ ଉଦ୍ୟାନକୁ ଅଣାଯାଇଛି। ବର୍ତ୍ତମାନ ଭାରତରେ ମୋଟ ୪୮ଟି ଚିତା ଅଛନ୍ତି।"
+  },
+  {
+    "id": 14,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 15,
+    "q_en": "Sea Dragon Exercise 2026 Has Been Conducted In Which Country?",
+    "options": {
+      "A": "USA",
+      "B": "France",
+      "C": "UK",
+      "D": "India"
+    },
+    "ans": "A",
+    "sol_en": "Multi-lateral anti-submarine warfare exercise 'Sea Dragon 2026' was conducted at Guam (US Island in the Pacific Ocean) with participation from India, Japan, Australia, US (QUAD) & New Zealand.",
+    "sol_or": "ପ୍ରଶାନ୍ତ ମହାସାଗରସ୍ଥିତ ଆମେରିକୀୟ ଦ୍ୱୀପ ଗୁଆମ୍ (Guam) ଠାରେ QUAD ଦେଶଗୁଡ଼ିକ (ଭାରତ, ଜାପାନ, ଅଷ୍ଟ୍ରେଲିଆ, USA) ଓ ନ୍ୟୁଜିଲ୍ୟାଣ୍ଡ ମଧ୍ୟରେ 'Sea Dragon 2026' ନୌସେନା ଅଭ୍ୟାସ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 15,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 16,
+    "q_en": "India Conducted Exercise 'LAMITIYE-2026' With Which Country?",
+    "options": {
+      "A": "Iran",
+      "B": "Indonesia",
+      "C": "Seychelles",
+      "D": "Sri Lanka"
+    },
+    "ans": "C",
+    "sol_en": "The 11th edition of joint military exercise LAMITIYE-2026 between India and Seychelles was conducted in Seychelles (Capital: Victoria).",
+    "sol_or": "ଭାରତ ଏବଂ ସେସେଲ୍ସ (ରାଜଧାନୀ: ଭିକ୍ଟୋରିଆ) ମଧ୍ୟରେ ୧୧ତମ ଯୁଗ୍ମ ସାମରିକ ଅଭ୍ୟାସ 'LAMITIYE-2026' ସେସେଲ୍ସଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 16,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 17,
+    "q_en": "Which Country Was The Largest Arms Importer During 2021–25?",
+    "options": {
+      "A": "India",
+      "B": "China",
+      "C": "Saudi Arabia",
+      "D": "Ukraine"
+    },
+    "ans": "D",
+    "sol_en": "According to SIPRI (Stockholm International Peace Research Institute), Ukraine was the world's largest arms importer during 2021–25, followed by India (2nd) and Saudi Arabia (3rd). Largest supplier to India: Russia.",
+    "sol_or": "SIPRI ରିପୋର୍ଟ ଅନୁଯାୟୀ ୨୦୨୧–୨୫ ମଧ୍ୟରେ ୟୁକ୍ରେନ୍ ବିଶ୍ୱର ସର୍ବବୃହତ ଅସ୍ତ୍ରଶସ୍ତ୍ର ଆମଦାନୀକାରୀ ଦେଶ ହୋଇଥିବାବେଳେ ଭାରତ ୨ୟ ସ୍ଥାନରେ ରହିଛି।"
+  },
+  {
+    "id": 17,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 18,
+    "q_en": "When is World Tuberculosis Day observed?",
+    "options": {
+      "A": "22 March",
+      "B": "23 March",
+      "C": "24 March",
+      "D": "25 March"
+    },
+    "ans": "C",
+    "sol_en": "World TB Day is observed on 24 March (commemorating Robert Koch's discovery of TB bacterium on 24 March 1882). 2026 Theme: 'Yes! We Can End TB: Led by countries. Powered by people'.",
+    "sol_or": "୧୮୮୨ ମସିହା ମାର୍ଚ୍ଚ ୨୪ରେ ରବର୍ଟ କଚ୍ TB ଜୀବାଣୁ ଆବିଷ୍କାର କରିଥିବାରୁ ପ୍ରତିବର୍ଷ ୨୪ ମାର୍ଚ୍ଚରେ ବିଶ୍ୱ ଯକ୍ଷ୍ମା ଦିବସ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 18,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 19,
+    "q_en": "When is Shaheed Diwas observed every year in India (to honour Bhagat Singh, Sukhdev & Rajguru)?",
+    "options": {
+      "A": "21 March",
+      "B": "22 March",
+      "C": "23 March",
+      "D": "24 March"
+    },
+    "ans": "C",
+    "sol_en": "Shaheed Diwas is observed on 23 March remembering Bhagat Singh, Sukhdev Thapar, and Shivaram Rajguru who were hanged in Lahore Jail on 23 March 1931. (30 January is also observed as Shaheed Diwas on Mahatma Gandhi's death anniversary).",
+    "sol_or": "୨୩ ମାର୍ଚ୍ଚ ୧୯୩୧ରେ ଲାହୋର ଜେଲରେ ଭଗତ ସିଂହ, ସୁଖଦେବ ଓ ରାଜଗୁରୁଙ୍କୁ ଫାଶୀ ଦିଆଯାଇଥିବାରୁ ପ୍ରତିବର୍ଷ ୨୩ ମାର୍ଚ୍ଚକୁ ଶହୀଦ ଦିବସ ଭାବେ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 19,
+    "type": "Main MCQ",
+    "category": "Polity & Governance",
+    "page": 20,
+    "q_en": "Who Has Been Recently Appointed As Governor Of Bihar?",
+    "options": {
+      "A": "Syed Ata Hasnain",
+      "B": "Rajendra Arlekar",
+      "C": "Phagu Chauhan",
+      "D": "Anandiben Patel"
+    },
+    "ans": "A",
+    "sol_en": "President Droupadi Murmu appointed Syed Ata Hasnain as Governor of Bihar. Other March 2026 appointments: R.N. Ravi (West Bengal), Shiv Pratap Shukla (Telangana), Jishnu Dev Varma (Maharashtra), Nand Kishore Yadav (Nagaland), Kavinder Gupta (Himachal Pradesh), Vinai Kumar Saxena (LG Ladakh), Taranjit Singh Sandhu (LG Delhi).",
+    "sol_or": "ରାଷ୍ଟ୍ରପତି ଦ୍ରୌପଦୀ ମୁର୍ମୁ ସୟଦ ଅତା ହସନୈନଙ୍କୁ ବିହାରର ନୂଆ ରାଜ୍ୟପାଳ ଭାବେ ନିଯୁକ୍ତ କରିଛନ୍ତି। (ପଶ୍ଚିମବଙ୍ଗ: ଆର୍.ଏନ୍. ରବି, ମହାରାଷ୍ଟ୍ର: ଜିଷ୍ଣୁ ଦେବ ବର୍ମା)।"
+  },
+  {
+    "id": 20,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 22,
+    "q_en": "11th Edition of Raisina Dialogue 2026 Held In Which City?",
+    "options": {
+      "A": "New Delhi",
+      "B": "Surat",
+      "C": "Noida",
+      "D": "Mumbai"
+    },
+    "ans": "A",
+    "sol_en": "The 11th Raisina Dialogue 2026 was held in New Delhi, inaugurated by PM Modi with Finland President Alexander Stubb as Chief Guest. Organised by MEA & ORF. 2026 Theme: 'Saṁskāra – Assertion, Accommodation, Advancement'.",
+    "sol_or": "ନୂଆଦିଲ୍ଲୀଠାରେ ଆୟୋଜିତ ୧୧ତମ ରାଇସିନା ଡାଏଲଗ୍ ୨୦୨୬ରେ ଫିନଲ୍ୟାଣ୍ଡ ରାଷ୍ଟ୍ରପତି ଆଲେକ୍ସଜାଣ୍ଡାର ଷ୍ଟବ୍ ମୁଖ୍ୟ ଅତିଥି ଥିଲେ।"
+  },
+  {
+    "id": 21,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 23,
+    "q_en": "How Many Airports Will Be Developed Under UDAN 2.0?",
+    "options": {
+      "A": "100",
+      "B": "50",
+      "C": "200",
+      "D": "75"
+    },
+    "ans": "A",
+    "sol_en": "Union Cabinet approved UDAN 2.0 with a total outlay of ₹28,840 crore to develop 100 new airports and 200 helipads. Original UDAN (Ude Desh ka Aam Nagrik) scheme was launched in 2016 under the Civil Aviation Ministry.",
+    "sol_or": "କେନ୍ଦ୍ର କ୍ୟାବିନେଟ୍ ₹୨୮,୮୪୦ କୋଟି ବ୍ୟୟବରାଦରେ 'UDAN 2.0' କୁ ମଞ୍ଜୁରୀ ଦେଇଛନ୍ତି, ଯାହା ଅଧୀନରେ ୧୦୦ଟି ନୂଆ ବିମାନବନ୍ଦର ଓ ୨୦୦ଟି ହେଲିପ୍ୟାଡ୍ ବିକଶିତ ହେବ।"
+  },
+  {
+    "id": 22,
+    "type": "Main MCQ",
+    "category": "Polity & Governance",
+    "page": 24,
+    "q_en": "Which Bill Was Passed By Lok Sabha In 2026 For Transgender Rights?",
+    "options": {
+      "A": "Transgender Persons (Protection of Rights) Amendment Bill, 2026",
+      "B": "Women Reservation Bill",
+      "C": "Right to Education Bill",
+      "D": "Social Security Bill"
+    },
+    "ans": "A",
+    "sol_en": "Lok Sabha passed the Transgender Persons (Protection of Rights) Amendment Bill, 2026 amending the 2019 Act, removing mandatory medical certification in favour of self-identification of gender (recognized in NALSA Case 2014) under Articles 14 & 21.",
+    "sol_or": "ଲୋକସଭାରେ ପାରିତ ଏହି ବିଲ୍ ଅନୁଯାୟୀ ଲିଙ୍ଗ ପରିଚୟ ପାଇଁ ମେଡିକାଲ ସାର୍ଟିଫିକେଟ୍ ବାଧ୍ୟତାମୂଳକ ବ୍ୟବସ୍ଥା ହଟାଯାଇ ଆତ୍ମ-ପରିଚୟ (Self-identification) ଅଧିକାର ଦିଆଯାଇଛି।"
+  },
+  {
+    "id": 23,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 25,
+    "q_en": "Which Country Became First In The Americas To Eliminate Leprosy (WHO Verified)?",
+    "options": {
+      "A": "Chile",
+      "B": "Brazil",
+      "C": "Cuba",
+      "D": "Mexico"
+    },
+    "ans": "A",
+    "sol_en": "Chile became the first country in the Americas verified by WHO to eliminate leprosy (Jordan was the 1st country in the world). Leprosy is a bacterial disease caused by Mycobacterium leprae.",
+    "sol_or": "WHO ଦ୍ୱାରା କୁଷ୍ଠରୋଗ (Mycobacterium leprae ଜନିତ) ମୁକ୍ତ ଘୋଷିତ ହେବାରେ ଚିଲି ଆମେରିକା ମହାଦେଶର ପ୍ରଥମ ଦେଶ ହୋଇଛି (ବିଶ୍ୱରେ ପ୍ରଥମ ଦେଶ: ଜୋର୍ଡାନ)।"
+  },
+  {
+    "id": 24,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 26,
+    "q_en": "GoI Launched PRARAMBH 2026 Nationwide Campaign To Educate Citizens About Which Act?",
+    "options": {
+      "A": "GST Act",
+      "B": "Income Tax Act, 2025",
+      "C": "Companies Act",
+      "D": "Banking Regulation Act"
+    },
+    "ans": "B",
+    "sol_en": "Finance Minister Nirmala Sitharaman launched PRARAMBH 2026 (along with 'Kar Saathi' chatbot) to educate citizens about the Income Tax Act, 2025 (which replaced the Income Tax Act, 1961).",
+    "sol_or": "ଆୟକର ଅଧିନିୟମ, ୨୦୨୫ (ଯାହା ୧୯୬୧ ଅଧିନିୟମର ସ୍ଥାନ ନେଇଛି) ବିଷୟରେ ସଚେତନତା ପାଇଁ ଅର୍ଥମନ୍ତ୍ରୀ ନିର୍ମଳା ସୀତାରମଣ 'PRARAMBH 2026' ଓ 'Kar Saathi' ଚାଟବଟ୍ ଲଞ୍ଚ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 25,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 27,
+    "q_en": "Prambanan Temple Complex Is Located In Which Country?",
+    "options": {
+      "A": "Indonesia",
+      "B": "India",
+      "C": "Thailand",
+      "D": "Cambodia"
+    },
+    "ans": "A",
+    "sol_en": "Prambanan Temple Complex (9th-century UNESCO World Heritage Hindu temple dedicated to Shiva, Vishnu, Brahma) is located in Java, Indonesia. India and Indonesia recently collaborated to restore it using AI.",
+    "sol_or": "ଇଣ୍ଡୋନେସିଆର ଜାଭାସ୍ଥିତ ୯ମ ଶତାବ୍ଦୀର UNESCO ବିଶ୍ୱ ଐତିହ୍ୟ ସ୍ଥଳ 'ପ୍ରମ୍ବାନନ୍ ମନ୍ଦିର'ର AI ମାଧ୍ୟମରେ ପୁନରୁଦ୍ଧାର ପାଇଁ ଭାରତ ଓ ଇଣ୍ଡୋନେସିଆ ହାତ ମିଳାଇଛନ୍ତି।"
+  },
+  {
+    "id": 26,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 28,
+    "q_en": "The BHAVYA Scheme Has Been Approved With An Outlay Of ____?",
+    "options": {
+      "A": "₹33,660 Crore",
+      "B": "₹23,500 Crore",
+      "C": "₹45,000 Crore",
+      "D": "₹12,000 Crore"
+    },
+    "ans": "A",
+    "sol_en": "Union Cabinet approved Bharat Audyogik Vikas Yojana (BHAVYA) with an outlay of ₹33,660 crore to develop 100 world-class industrial parks.",
+    "sol_or": "୧୦୦ଟି ବିଶ୍ୱସ୍ତରୀୟ ଶିଳ୍ପ ପାର୍କ ବିକଶିତ କରିବା ପାଇଁ ₹୩୩,୬୬୦ କୋଟି ବ୍ୟୟବରାଦରେ 'ଭାରତ ଔଦ୍ୟୋଗିକ ବିକାଶ ଯୋଜନା (BHAVYA)' କୁ ଅନୁମୋଦନ ମିଳିଛି।"
+  },
+  {
+    "id": 27,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 29,
+    "q_en": "Who Won The Sahitya Akademi Award 2025 In English Language?",
+    "options": {
+      "A": "Navtej Sarna",
+      "B": "Amitav Ghosh",
+      "C": "Salman Rushdie",
+      "D": "Arundhati Roy"
+    },
+    "ans": "A",
+    "sol_en": "Navtej Sarna won the Sahitya Akademi Award 2025 in English for his novel 'Crimson Spring'. Hindi winner: Mamta Kalia for 'Jeete Jee Allahabad' (Memoir). Cash prize: ₹1 Lakh across 24 languages.",
+    "sol_or": "ନବତେଜ୍ ସର୍ଣ୍ଣା ତାଙ୍କର ଉପନ୍ୟାସ 'Crimson Spring' ପାଇଁ ଇଂରାଜୀ ଭାଷାରେ ସାହିତ୍ୟ ଏକାଡେମୀ ପୁରସ୍କାର ୨୦୨୫ ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 28,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 32,
+    "q_en": "World Down Syndrome Day Is Observed On Which Date?",
+    "options": {
+      "A": "20 March",
+      "B": "5 June",
+      "C": "21 March",
+      "D": "10 October"
+    },
+    "ans": "C",
+    "sol_en": "World Down Syndrome Day is observed on 21 March (2026 Theme: 'Together Against Loneliness'). Down Syndrome (Trisomy 21) is caused by an extra copy of Chromosome 21 (total 47 chromosomes instead of 46).",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୨୧ ମାର୍ଚ୍ଚରେ ବିଶ୍ୱ ଡାଉନ୍ ସିଣ୍ଡ୍ରୋମ୍ ଦିବସ ପାଳନ କରାଯାଏ (୨୦୨୬ ଥିମ୍: 'Together Against Loneliness')। ଏଥିରେ ୪୬ ବଦଳରେ ୪୭ଟି କ୍ରୋମୋଜୋମ୍ ଥାଏ।"
+  },
+  {
+    "id": 29,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 33,
+    "q_en": "When is International Women's Day celebrated every year?",
+    "options": {
+      "A": "6 March",
+      "B": "7 March",
+      "C": "8 March",
+      "D": "9 March"
+    },
+    "ans": "C",
+    "sol_en": "International Women's Day is celebrated every year on 8 March. 2026 Theme: 'Rights. Justice. Action. For ALL Women and Girls'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୮ ମାର୍ଚ୍ଚରେ ଅନ୍ତର୍ଜାତୀୟ ମହିଳା ଦିବସ ପାଳନ କରାଯାଏ। ୨୦୨୬ ଥିମ୍: 'Rights. Justice. Action. For ALL Women and Girls'।"
+  },
+  {
+    "id": 30,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 34,
+    "q_en": "When Is 'World Wildlife Day' Celebrated Every Year?",
+    "options": {
+      "A": "20 Oct",
+      "B": "10 March",
+      "C": "3rd March",
+      "D": "2nd March"
+    },
+    "ans": "C",
+    "sol_en": "World Wildlife Day is celebrated every year on 3rd March. 2026 Theme: 'Medicinal and Aromatic Plants: Conserving Health, Heritage and Livelihoods'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୩ ମାର୍ଚ୍ଚରେ ବିଶ୍ୱ ବନ୍ୟପ୍ରାଣୀ ଦିବସ ପାଳିତ ହୁଏ (୨୦୨୬ ଥିମ୍: 'Medicinal and Aromatic Plants: Conserving Health, Heritage and Livelihoods')।"
+  },
+  {
+    "id": 31,
+    "type": "Main MCQ",
+    "category": "Polity & Governance",
+    "page": 35,
+    "q_en": "Under Which Article Did The Supreme Court Allow Passive Euthanasia In The Harish Rana vs Union of India (2026) Case?",
+    "options": {
+      "A": "Article 32",
+      "B": "Article 21",
+      "C": "Article 14",
+      "D": "Article 19"
+    },
+    "ans": "B",
+    "sol_en": "In Harish Rana vs Union of India (2026), the Supreme Court permitted passive euthanasia (withdrawal of life-sustaining treatment) under Article 21 (Right to Life and Personal Liberty, recognizing Right to Die with Dignity).",
+    "sol_or": "ହରିଶ ରାଣା ବନାମ ଭାରତ ସଂଘ (୨୦୨୬) ମାମଲାରେ ସୁପ୍ରିମକୋର୍ଟ ସମ୍ବିଧାନର ଧାରା ୨୧ (ସମ୍ମାନର ସହ ମୃତ୍ୟୁ ଅଧିକାର) ଅଧୀନରେ ନିଷ୍କ୍ରିୟ ଇଚ୍ଛାମୃତ୍ୟୁ (Passive Euthanasia) କୁ ଅନୁମତି ଦେଇଛନ୍ତି।"
+  },
+  {
+    "id": 32,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 36,
+    "q_en": "Jal Jeevan Mission (JJM 2.0) Has Been Extended Till Which Year?",
+    "options": {
+      "A": "2026",
+      "B": "2030",
+      "C": "2028",
+      "D": "2025"
+    },
+    "ans": "C",
+    "sol_en": "Jal Jeevan Mission (JJM 2.0) has been extended till 2028 to achieve 'Har Ghar Jal' status across all Gram Panchayats. Originally launched on 15 August 2019 under Ministry of Jal Shakti.",
+    "sol_or": "ସମସ୍ତ ଗ୍ରାମ ପଞ୍ଚାୟତରେ 'ହର୍ ଘର୍ ଜଲ୍' ଲକ୍ଷ୍ୟ ହାସଲ କରିବା ପାଇଁ ଜଳ ଜୀବନ ମିଶନ୍ (JJM 2.0) କୁ ୨୦୨୮ ପର୍ଯ୍ୟନ୍ତ ବୃଦ୍ଧି କରାଯାଇଛି।"
+  },
+  {
+    "id": 33,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 37,
+    "q_en": "Which Country Has Agreed To Purchase BrahMos Missiles From India In 2026?",
+    "options": {
+      "A": "Indonesia",
+      "B": "Vietnam",
+      "C": "Philippines",
+      "D": "Malaysia"
+    },
+    "ans": "A",
+    "sol_en": "Indonesia agreed to purchase BrahMos supersonic cruise missiles from India in 2026. (Philippines was the first country to sign a deal for BrahMos, an India–Russia joint venture).",
+    "sol_or": "ଇଣ୍ଡୋନେସିଆ ୨୦୨୬ରେ ଭାରତଠାରୁ ବ୍ରହ୍ମୋସ୍ ସୁପରସୋନିକ୍ କ୍ରୁଜ୍ କ୍ଷେପଣାସ୍ତ୍ର କିଣିବାକୁ ରାଜି ହୋଇଛି। (ପ୍ରଥମ କ୍ରେତା ଦେଶ: ଫିଲିପାଇନ୍ସ)।"
+  },
+  {
+    "id": 34,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 38,
+    "q_en": "Who Is The Author Of The Book 'Mahatma: A Great Communicator'?",
+    "options": {
+      "A": "Shashi Tharoor",
+      "B": "Dr Dhiraj Kakadia",
+      "C": "Ramachandra Guha",
+      "D": "Arundhati Roy"
+    },
+    "ans": "B",
+    "sol_en": "Dr. Dhiraj Kakadia authored the book 'Mahatma: A Great Communicator'.",
+    "sol_or": "ଡକ୍ଟର ଧୀରଜ କାକଡିଆ 'Mahatma: A Great Communicator' ପୁସ୍ତକଟି ରଚନା କରିଛନ୍ତି।"
+  },
+  {
+    "id": 35,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 39,
+    "q_en": "Which Country Became The 1st In EU To Eliminate Mother-To-Child Transmission Of HIV And Syphilis?",
+    "options": {
+      "A": "Sri Lanka",
+      "B": "Maldives",
+      "C": "Denmark",
+      "D": "Bhutan"
+    },
+    "ans": "C",
+    "sol_en": "WHO declared Denmark the 1st country in the EU to eliminate mother-to-child transmission of HIV and Syphilis. (Cuba was 1st in the world for HIV & Syphilis; Maldives was 1st for triple elimination including Hepatitis B).",
+    "sol_or": "ମାଆଠାରୁ ଶିଶୁକୁ HIV ଓ ସିଫିଲିସ୍ ସଂକ୍ରମଣ ରୋକିବାରେ ଡେନମାର୍କ ୟୁରୋପୀୟ ସଂଘ (EU)ର ପ୍ରଥମ ଦେଶ ହୋଇଛି। (ବିଶ୍ୱରେ ପ୍ରଥମ: କ୍ୟୁବା)।"
+  },
+  {
+    "id": 36,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 40,
+    "q_en": "India's First Port of Refuge Mechanism Operates Through Which Ports?",
+    "options": {
+      "A": "Dighi And Gopalpur",
+      "B": "Mundra And Pipavav",
+      "C": "Chennai And Vizag",
+      "D": "Kandla And Paradip"
+    },
+    "ans": "A",
+    "sol_en": "Established by Adani Ports & SEZ Ltd, India's first Port of Refuge (PoR) mechanism—providing safe harbour for ships in distress—operates at Dighi Port (Maharashtra) and Gopalpur Port (Odisha).",
+    "sol_or": "ବିପଦରେ ଥିବା ଜାହାଜକୁ ସୁରକ୍ଷିତ ଆଶ୍ରୟ ଦେବା ପାଇଁ ଭାରତର ପ୍ରଥମ 'Port of Refuge' ବ୍ୟବସ୍ଥା ଓଡ଼ିଶାର ଗୋପାଳପୁର ବନ୍ଦର ଏବଂ ମହାରାଷ୍ଟ୍ରର ଦିଘି ବନ୍ଦରରେ ଆରମ୍ଭ ହୋଇଛି।"
+  },
+  {
+    "id": 37,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 41,
+    "q_en": "Musi River Rejuvenation Project Is Launched In Which State?",
+    "options": {
+      "A": "Karnataka",
+      "B": "Maharashtra",
+      "C": "Andhra Pradesh",
+      "D": "Telangana"
+    },
+    "ans": "D",
+    "sol_en": "The Musi River Rejuvenation Project is a flagship initiative of the Telangana Government to clean and restore the Musi River flowing through Hyderabad.",
+    "sol_or": "ହାଇଦ୍ରାବାଦ ଦେଇ ପ୍ରବାହିତ ମୁସୀ ନଦୀର ସଫେଇ ଓ ପୁନରୁଦ୍ଧାର ପାଇଁ ତେଲେଙ୍ଗାନା ସରକାର 'ମୁସୀ ନଦୀ କାୟାକଳ୍ପ ପ୍ରକଳ୍ପ' ଆରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 38,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 42,
+    "q_en": "Terafab Project Is Related To Which Sector?",
+    "options": {
+      "A": "Agriculture",
+      "B": "Healthcare",
+      "C": "AI Chip Manufacturing",
+      "D": "Defense"
+    },
+    "ans": "C",
+    "sol_en": "Announced by Elon Musk, the Terafab Project is a massive AI chip manufacturing joint venture involving Tesla, SpaceX, xAI, and Intel.",
+    "sol_or": "ଏଲନ୍ ମସ୍କଙ୍କ ଦ୍ୱାରା ଘୋଷିତ 'Terafab ପ୍ରକଳ୍ପ' ହେଉଛି Tesla, SpaceX, xAI ଓ Intel ର ଏକ ମିଳିତ AI ଚିପ୍ ନିର୍ମାଣ ଉଦ୍ୟୋଗ।"
+  },
+  {
+    "id": 39,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 43,
+    "q_en": "Sarhul Festival 2026 Has Been Celebrated In Which State?",
+    "options": {
+      "A": "Odisha",
+      "B": "Jharkhand",
+      "C": "Chhattisgarh",
+      "D": "West Bengal"
+    },
+    "ans": "B",
+    "sol_en": "Sarhul (meaning worship of the Sal tree, Festival of Flowers) is a major tribal festival celebrated in Jharkhand alongside Karma, Bhagta Parab, Jawa, and Sohrai.",
+    "sol_or": "ଶାଳ ବୃକ୍ଷର ପୂଜା ସହ ଜଡ଼ିତ ଆଦିବାସୀ ପର୍ବ 'ସରହୁଲ ମହୋତ୍ସବ ୨୦୨୬' ଝାଡ଼ଖଣ୍ଡରେ ପାଳନ କରାଯାଇଛି।"
+  },
+  {
+    "id": 40,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 44,
+    "q_en": "Lipulekh Pass Is Located In Which State?",
+    "options": {
+      "A": "Uttarakhand",
+      "B": "Himachal Pradesh",
+      "C": "Sikkim",
+      "D": "Arunachal Pradesh"
+    },
+    "ans": "A",
+    "sol_en": "Lipulekh Pass is located in Pithoragarh district, Uttarakhand, connecting India with the Tibet region of China; border trade through it is set to restart after 7 years.",
+    "sol_or": "ଉତ୍ତରାଖଣ୍ଡର ପିଥୋରାଗଡ଼ ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ ଲିପୁଲେଖ ଗିରିପଥ ଦେଇ ୭ ବର୍ଷ ପରେ ଭାରତ ଓ ଚୀନ୍ ମଧ୍ୟରେ ସୀମା ବାଣିଜ୍ୟ ପୁନଃଆରମ୍ଭ ହେବାକୁ ଯାଉଛି।"
+  },
+  {
+    "id": 41,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 45,
+    "q_en": "Who Has Been Appointed As India's Ambassador To China (2026)?",
+    "options": {
+      "A": "Vinay Kwatra",
+      "B": "Taranjit Singh Sandhu",
+      "C": "Harsh Vardhan Shringla",
+      "D": "Vikram Doraiswami"
+    },
+    "ans": "D",
+    "sol_en": "Vikram Doraiswami was appointed as India's Ambassador to China in 2026.",
+    "sol_or": "ବିକ୍ରମ ଦୋରାଇସ୍ୱାମୀ ୨୦୨୬ରେ ଚୀନରେ ଭାରତର ନୂଆ ରାଷ୍ଟ୍ରଦୂତ ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 42,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 46,
+    "q_en": "José Antonio Kast Became The President Of Which Country?",
+    "options": {
+      "A": "Syria",
+      "B": "Peru",
+      "C": "Brazil",
+      "D": "Chile"
+    },
+    "ans": "D",
+    "sol_en": "José Antonio Kast became the President of Chile (Capital: Santiago).",
+    "sol_or": "ଜୋସ୍ ଆଣ୍ଟୋନିଓ କାଷ୍ଟ ଦକ୍ଷିଣ ଆମେରିକୀୟ ଦେଶ ଚିଲିର (ରାଜଧାନୀ: ସାଣ୍ଟିଆଗୋ) ରାଷ୍ଟ୍ରପତି ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 43,
+    "type": "Main MCQ",
+    "category": "Polity & Governance",
+    "page": 47,
+    "q_en": "Which State Passed Freedom Of Religion Bill, 2026?",
+    "options": {
+      "A": "Gujarat",
+      "B": "Maharashtra",
+      "C": "Rajasthan",
+      "D": "Karnataka"
+    },
+    "ans": "B",
+    "sol_en": "Maharashtra passed the Freedom of Religion Bill, 2026 to prevent unlawful religious conversions through force or fraud (penalties: 3 to 5 years jail & fine up to ₹1 lakh). Related Fundamental Right: Article 25.",
+    "sol_or": "ଜବରଦସ୍ତି ବା ପ୍ରତାରଣାପୂର୍ଣ୍ଣ ଧର୍ମାନ୍ତରୀକରଣ ରୋକିବା ପାଇଁ ମହାରାଷ୍ଟ୍ର ବିଧାନସଭାରେ 'ଧାର୍ମିକ ସ୍ୱାଧୀନତା ବିଲ୍, ୨୦୨୬' ପାରିତ ହୋଇଛି।"
+  },
+  {
+    "id": 44,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 48,
+    "q_en": "Who Won Best International Cricketer (Men) At BCCI Naman Awards 2026?",
+    "options": {
+      "A": "Shubman Gill",
+      "B": "Rohit Sharma",
+      "C": "Virat Kohli",
+      "D": "KL Rahul"
+    },
+    "ans": "A",
+    "sol_en": "At BCCI Naman Awards 2026: Polly Umrigar Award (Best Men's Cricketer) = Shubman Gill; Best Women's Cricketer = Smriti Mandhana; Lifetime Achievement = Rahul Dravid, Roger Binny & Mithali Raj.",
+    "sol_or": "BCCI ନମନ ଆୱାର୍ଡସ୍ ୨୦୨୬ରେ ଶୁଭମନ ଗିଲ୍ ଶ୍ରେଷ୍ଠ ପୁରୁଷ କ୍ରିକେଟର୍ (ପଲି ଉମ୍ରିଗର ପୁରସ୍କାର) ଏବଂ ସ୍ମୃତି ମନ୍ଧାନା ଶ୍ରେଷ୍ଠ ମହିଳା କ୍ରିକେଟର୍ ପୁରସ୍କାର ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 45,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 49,
+    "q_en": "India's First Microalgae Air Tower Has Been Installed In Which City To Tackle Air Pollution?",
+    "options": {
+      "A": "New Delhi",
+      "B": "Mumbai",
+      "C": "Bengaluru",
+      "D": "Hyderabad"
+    },
+    "ans": "A",
+    "sol_en": "Developed by IIT Madras, India's first microalgae-based 'PureAir Tower' was installed in New Delhi; it uses photosynthetic microalgae to absorb CO₂, NOx, and PM.",
+    "sol_or": "IIT ମାଡ୍ରାସ ଦ୍ୱାରା ବିକଶିତ ଭାରତର ପ୍ରଥମ ମାଇକ୍ରୋଆଲଗି ଆଧାରିତ 'PureAir Tower' ବାୟୁ ପ୍ରଦୂଷଣ ରୋକିବା ପାଇଁ ନୂଆଦିଲ୍ଲୀଠାରେ ସ୍ଥାପିତ ହୋଇଛି।"
+  },
+  {
+    "id": 46,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 50,
+    "q_en": "Kharg Island Is Located In Which Water Body?",
+    "options": {
+      "A": "Arabian Sea",
+      "B": "Red Sea",
+      "C": "Mediterranean Sea",
+      "D": "Persian Gulf"
+    },
+    "ans": "D",
+    "sol_en": "Kharg Island is located in the Persian Gulf (Iran), handling around 90% of Iran's crude oil exports.",
+    "sol_or": "ଇରାନର ଖାର୍ଗ ଦ୍ୱୀପ (Kharg Island) ପାର୍ସୀୟ ଉପସାଗର (Persian Gulf) ରେ ଅବସ୍ଥିତ, ଯେଉଁଠାରୁ ଇରାନର ୯୦% ଅଶୋଧିତ ତୈଳ ରପ୍ତାନି ହୁଏ।"
+  },
+  {
+    "id": 47,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 51,
+    "q_en": "Project GANGA Has Been Launched By Which State?",
+    "options": {
+      "A": "Uttar Pradesh",
+      "B": "Bihar",
+      "C": "Madhya Pradesh",
+      "D": "Rajasthan"
+    },
+    "ans": "A",
+    "sol_en": "Uttar Pradesh Government launched Project GANGA (Government Assisted Network For Growth And Advancement) in partnership with Hinduja Group to provide high-speed internet to ~20 lakh rural households.",
+    "sol_or": "ଉତ୍ତରପ୍ରଦେଶ ସରକାର ହିନ୍ଦୁଜା ଗ୍ରୁପ୍ ସହ ମିଶି ପ୍ରାୟ ୨୦ ଲକ୍ଷ ଗ୍ରାମୀଣ ପରିବାରକୁ ହାଇ-ସ୍ପିଡ୍ ଇଣ୍ଟରନେଟ୍ ଯୋଗାଇବା ପାଇଁ 'Project GANGA' ଆରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 48,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 52,
+    "q_en": "What Are The Names Of The Mascots For Census 2027?",
+    "options": {
+      "A": "Pragati And Vikas",
+      "B": "Shakti And Veer",
+      "C": "Ganga And Yamuna",
+      "D": "Bharat And India"
+    },
+    "ans": "A",
+    "sol_en": "Union Home Minister Amit Shah unveiled 'Pragati' (Female) and 'Vikas' (Male) as the official mascots for Census 2027.",
+    "sol_or": "କେନ୍ଦ୍ର ଗୃହମନ୍ତ୍ରୀ ଅମିତ ଶାହ ଜନଗଣନା ୨୦୨୭ ପାଇଁ 'ପ୍ରଗତି' (ମହିଳା) ଏବଂ 'ବିକାଶ' (ପୁରୁଷ) ନାମକ ଦୁଇଟି ଆନୁଷ୍ଠାନିକ ମାସ୍କଟ୍ ଉନ୍ମୋଚନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 49,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 53,
+    "q_en": "India's First Riverine Lighthouses Will Be Built On Which River?",
+    "options": {
+      "A": "Ganga",
+      "B": "Yamuna",
+      "C": "Brahmaputra",
+      "D": "Godavari"
+    },
+    "ans": "C",
+    "sol_en": "India's first riverine lighthouses for river navigation safety will be built on the Brahmaputra River (National Waterway-2) in Assam.",
+    "sol_or": "ଆସାମର ବ୍ରହ୍ମପୁତ୍ର ନଦୀ (ଜାତୀୟ ଜଳପଥ-୨) ଉପରେ ନଦୀ ନୌଚାଳନା ସୁରକ୍ଷା ପାଇଁ ଭାରତର ପ୍ରଥମ ନଦୀ ବତୀଘର (Riverine Lighthouses) ନିର୍ମାଣ କରାଯିବ।"
+  },
+  {
+    "id": 50,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 54,
+    "q_en": "Project HANUMAN Was Launched In Which State?",
+    "options": {
+      "A": "Andhra Pradesh",
+      "B": "Telangana",
+      "C": "Karnataka",
+      "D": "Tamil Nadu"
+    },
+    "ans": "A",
+    "sol_en": "Andhra Pradesh Deputy CM Pawan Kalyan launched Project HANUMAN (Healing and Nurturing Units for Monitoring, Aid and Nursing of Wildlife) to mitigate human–wildlife conflict.",
+    "sol_or": "ମଣିଷ-ବନ୍ୟପ୍ରାଣୀ ସଂଘର୍ଷ ରୋକିବା ପାଇଁ ଆନ୍ଧ୍ରପ୍ରଦେଶ ଉପମୁଖ୍ୟମନ୍ତ୍ରୀ ପୱନ କଲ୍ୟାଣ 'Project HANUMAN' ଆରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 51,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 56,
+    "q_en": "Who Won The Chinese Grand Prix 2026?",
+    "options": {
+      "A": "Max Verstappen",
+      "B": "Lewis Hamilton",
+      "C": "Andrea Kimi Antonelli",
+      "D": "Charles Leclerc"
+    },
+    "ans": "C",
+    "sol_en": "19-year-old Italian driver Andrea Kimi Antonelli won the Chinese Grand Prix 2026, becoming the 2nd youngest race winner in Formula 1 history.",
+    "sol_or": "ଇଟାଲୀର ୧୯ ବର୍ଷୀୟ ଡ୍ରାଇଭର ଆଣ୍ଡ୍ରେଆ କିମି ଆଣ୍ଟୋନେଲି ଚାଇନିଜ୍ ଗ୍ରାଣ୍ଡ ପ୍ରିକ୍ସ ୨୦୨୬ ଜିତି ଫର୍ମୁଲା-୧ ଇତିହାସରେ ଦ୍ୱିତୀୟ ସର୍ବକନିଷ୍ଠ ବିଜେତା ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 52,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 57,
+    "q_en": "The National Conference On Ancient Indian Science And Technology Was Held At Which Institution?",
+    "options": {
+      "A": "IIT Dhanbad",
+      "B": "IIT Delhi",
+      "C": "IIT Bombay",
+      "D": "IIT Madras"
+    },
+    "ans": "A",
+    "sol_en": "Held at IIT (ISM) Dhanbad covering themes of Astronomy, Engineering, Sustainability, and Philosophy of Science.",
+    "sol_or": "ପ୍ରାଚୀନ ଭାରତୀୟ ବିଜ୍ଞାନ ଓ ପ୍ରଯୁକ୍ତିବିଦ୍ୟା ଉପରେ ଜାତୀୟ ସମ୍ମିଳନୀ IIT ଧାନବାଦଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଥିଲା।"
+  },
+  {
+    "id": 53,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 58,
+    "q_en": "Which State Launched Indiramma Family Life Insurance Scheme?",
+    "options": {
+      "A": "Telangana",
+      "B": "Karnataka",
+      "C": "Andhra Pradesh",
+      "D": "Tamil Nadu"
+    },
+    "ans": "A",
+    "sol_en": "Telangana launched the Indiramma Family Life Insurance Scheme providing a ₹5 lakh life insurance cover per family.",
+    "sol_or": "ତେଲେଙ୍ଗାନା ସରକାର ପ୍ରତି ପରିବାରକୁ ₹୫ ଲକ୍ଷର ଜୀବନ ବୀମା ସୁରକ୍ଷା ଦେବା ପାଇଁ 'ଇନ୍ଦିରାମ୍ମା ପରିବାର ଜୀବନ ବୀମା ଯୋଜନା' ଆରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 54,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 59,
+    "q_en": "Kalinjar Fort Has Been Declared A National Geo-Heritage Site, Is Located In Which State?",
+    "options": {
+      "A": "Madhya Pradesh",
+      "B": "Rajasthan",
+      "C": "Bihar",
+      "D": "Uttar Pradesh"
+    },
+    "ans": "D",
+    "sol_en": "Declared by the Geological Survey of India (GSI), Kalinjar Fort (built by Chandela kings in the Vindhya range) is located in Banda district, Uttar Pradesh.",
+    "sol_or": "ଭାରତୀୟ ଭୂତାତ୍ତ୍ୱିକ ସର୍ବେକ୍ଷଣ ସଂସ୍ଥା (GSI) ଦ୍ୱାରା ଜାତୀୟ ଭୂ-ଐତିହ୍ୟ ସ୍ଥଳ ଘୋଷିତ କାଳିଞ୍ଜର ଦୁର୍ଗ ଉତ୍ତରପ୍ରଦେଶର ବାନ୍ଦା ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ।"
+  },
+  {
+    "id": 55,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 60,
+    "q_en": "Which State Launched The Fifth Edition Of The herSTART Program To Support Women Entrepreneurs?",
+    "options": {
+      "A": "Maharashtra",
+      "B": "Karnataka",
+      "C": "Tamil Nadu",
+      "D": "Gujarat"
+    },
+    "ans": "D",
+    "sol_en": "Gujarat launched the 5th edition of the 'herSTART 5.0' program to support women entrepreneurs.",
+    "sol_or": "ମହିଳା ଉଦ୍ୟୋଗୀମାନଙ୍କୁ ପ୍ରୋତ୍ସାହିତ କରିବା ପାଇଁ ଗୁଜରାଟ ସରକାର 'herSTART 5.0' କାର୍ଯ୍ୟକ୍ରମର ଶୁଭାରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 56,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 61,
+    "q_en": "IONS Maritime Exercise (IMEX) 2026 Has Been Hosted By Which Country?",
+    "options": {
+      "A": "India",
+      "B": "USA",
+      "C": "Australia",
+      "D": "Japan"
+    },
+    "ans": "A",
+    "sol_en": "Hosted by the Indian Navy at Kochi, Kerala. IONS (Indian Ocean Naval Symposium) was launched by India in 2008 and has 25 member countries.",
+    "sol_or": "କେରଳର କୋଚିଠାରେ ଭାରତୀୟ ନୌସେନା ଦ୍ୱାରା IONS ସାମୁଦ୍ରିକ ଅଭ୍ୟାସ (IMEX 2026) ଆୟୋଜିତ ହୋଇଛି। IONSରେ ୨୫ଟି ସଦସ୍ୟ ରାଷ୍ଟ୍ର ଅଛନ୍ତି।"
+  },
+  {
+    "id": 57,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 62,
+    "q_en": "Who Won Para Archer Of The Year 2025 By World Archery?",
+    "options": {
+      "A": "Deepika Kumari",
+      "B": "Sheetal Devi",
+      "C": "Jyothi Surekha",
+      "D": "Aditi Swami"
+    },
+    "ans": "B",
+    "sol_en": "Paralympic archer Sheetal Devi (from Jammu & Kashmir; Paris 2024 Paralympic Bronze medallist & 2024 Arjuna Awardee) won Para Archer of the Year 2025 by World Archery.",
+    "sol_or": "ଜାମ୍ମୁ ଓ କାଶ୍ମୀରର ପାରାଲିମ୍ପିକ୍ ତୀରନ୍ଦାଜ ଶୀତଳ ଦେବୀ ବିଶ୍ୱ ତୀରନ୍ଦାଜୀ ଦ୍ୱାରା 'Para Archer of the Year 2025' ସମ୍ମାନ ପାଇଛନ୍ତି।"
+  },
+  {
+    "id": 58,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 63,
+    "q_en": "Who Delivered 2000 Prahar LMGs (Light Machine Guns) To The Indian Army In 2026?",
+    "options": {
+      "A": "DRDO",
+      "B": "Bharat Electronics",
+      "C": "HAL",
+      "D": "Adani Defence and Aerospace"
+    },
+    "ans": "D",
+    "sol_en": "Adani Defence and Aerospace delivered 2,000 Prahar Light Machine Guns (LMGs) to the Indian Army in 2026.",
+    "sol_or": "ଆଦାନୀ ଡିଫେନ୍ସ ଆଣ୍ଡ ଏରୋସ୍ପେସ୍ ୨୦୨୬ରେ ଭାରତୀୟ ସେନାକୁ ୨,୦୦୦ 'ପ୍ରହାର' ଲାଇଟ୍ ମେସିନ୍ ଗନ୍ (LMG) ହସ୍ତାନ୍ତର କରିଛି।"
+  },
+  {
+    "id": 59,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 64,
+    "q_en": "Who Inaugurated Noida International Airport (Jewar) In 2026?",
+    "options": {
+      "A": "Yogi Adityanath",
+      "B": "Amit Shah",
+      "C": "Narendra Modi",
+      "D": "Rajnath Singh"
+    },
+    "ans": "C",
+    "sol_en": "PM Narendra Modi inaugurated the Noida International Airport (greenfield airport at Jewar, Gautam Buddha Nagar, Uttar Pradesh) in 2026.",
+    "sol_or": "ପ୍ରଧାନମନ୍ତ୍ରୀ ନରେନ୍ଦ୍ର ମୋଦୀ ଉତ୍ତରପ୍ରଦେଶର ଜେୱାର (ଗୌତମ ବୁଦ୍ଧ ନଗର) ଠାରେ ନୋଏଡା ଅନ୍ତର୍ଜାତୀୟ ବିମାନବନ୍ଦରର ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 60,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 65,
+    "q_en": "India's 1st Hydrogen-Powered Train Trial Was Conducted In Which State?",
+    "options": {
+      "A": "West Bengal",
+      "B": "Haryana",
+      "C": "Kerala",
+      "D": "Maharashtra"
+    },
+    "ans": "B",
+    "sol_en": "India's 1st hydrogen-powered train trial (using hydrogen fuel-cell technology emitting only water vapour) was conducted on the Jind–Sonipat route in Haryana.",
+    "sol_or": "ହରିୟାଣାର ଜିନ୍ଦ–ସୋନିପତ ରୁଟରେ ଭାରତର ପ୍ରଥମ ହାଇଡ୍ରୋଜେନ୍ ଚାଳିତ ଟ୍ରେନର ସଫଳ ପରୀକ୍ଷଣ କରାଯାଇଛି, ଯାହା କେବଳ ଜଳୀୟବାଷ୍ପ ନିର୍ଗତ କରେ।"
+  },
+  {
+    "id": 61,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 66,
+    "q_en": "Ramnath Goenka Awards Are Related To Which Field?",
+    "options": {
+      "A": "Journalism",
+      "B": "Sports",
+      "C": "Science",
+      "D": "Literature"
+    },
+    "ans": "A",
+    "sol_en": "Presented by the Indian Express Group, Ramnath Goenka Awards honour excellence in Journalism (2026 winners include Sandip Dighe for Civic Journalism and Praveen Jain for Photojournalism).",
+    "sol_or": "ଇଣ୍ଡିଆନ୍ ଏକ୍ସପ୍ରେସ୍ ଗ୍ରୁପ୍ ଦ୍ୱାରା ପ୍ରଦାନ କରାଯାଉଥିବା 'ରାମନାଥ ଗୋଏଙ୍କା ପୁରସ୍କାର' ସାମ୍ବାଦିକତା (Journalism) କ୍ଷେତ୍ର ସହ ଜଡ଼ିତ।"
+  },
+  {
+    "id": 62,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 67,
+    "q_en": "Who Has Been Selected To Represent India At World Youth Parliament 2026?",
+    "options": {
+      "A": "Anjali Sharma",
+      "B": "Riya Gupta",
+      "C": "Stuti Pradhan",
+      "D": "Neha Verma"
+    },
+    "ans": "C",
+    "sol_en": "Stuti Pradhan from Sikkim was selected to represent India at the World Youth Parliament 2026.",
+    "sol_or": "ସିକ୍କିମର ସ୍ତୁତି ପ୍ରଧାନ ବିଶ୍ୱ ଯୁବ ସଂସଦ ୨୦୨୬ରେ ଭାରତର ପ୍ରତିନିଧିତ୍ୱ କରିବାକୁ ମନୋନୀତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 63,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 68,
+    "q_en": "Who Has Been Appointed As SEBI Whole-Time Member For 3 Years?",
+    "options": {
+      "A": "K V Ramana Murty",
+      "B": "Madhabi Puri Buch",
+      "C": "Ajay Tyagi",
+      "D": "Uday Kotak"
+    },
+    "ans": "A",
+    "sol_en": "K V Ramana Murty was appointed as a Whole-Time Member of SEBI (HQ: Mumbai, Chairman: Tuhin Kanta Pandey) for 3 years.",
+    "sol_or": "କେ.ଭି. ରମଣା ମୂର୍ତ୍ତି ୩ ବର୍ଷ ପାଇଁ SEBIର ପୂର୍ଣ୍ଣକାଳୀନ ସଦସ୍ୟ ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି। (SEBI ଅଧ୍ୟକ୍ଷ: ତୁହିନ କାନ୍ତ ପାଣ୍ଡେ)।"
+  },
+  {
+    "id": 64,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 69,
+    "q_en": "Who Received The Women Empowerment Trailblazer Award 2026 At BRICS CCI WE Annual Women Summit 2026 (New Delhi)?",
+    "options": {
+      "A": "Kalpana Soren",
+      "B": "Smriti Irani",
+      "C": "Nirmala Sitharaman",
+      "D": "Droupadi Murmu"
+    },
+    "ans": "A",
+    "sol_en": "Jharkhand MLA Kalpana Soren received the Women Empowerment Trailblazer Award 2026 at the BRICS CCI WE Annual Women Summit 2026 in New Delhi.",
+    "sol_or": "ଝାଡ଼ଖଣ୍ଡ ବିଧାୟିକା କଳ୍ପନା ସୋରେନଙ୍କୁ ନୂଆଦିଲ୍ଲୀଠାରେ 'Women Empowerment Trailblazer Award 2026' ପ୍ରଦାନ କରାଯାଇଛି।"
+  },
+  {
+    "id": 65,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 70,
+    "q_en": "Which Bank Won National Award For SHG–Bank Linkage 2024–25?",
+    "options": {
+      "A": "SBI",
+      "B": "Karnataka Grameena Bank",
+      "C": "PNB",
+      "D": "Canara Bank"
+    },
+    "ans": "B",
+    "sol_en": "Karnataka Grameena Bank won the National Award for SHG–Bank Linkage 2024–25.",
+    "sol_or": "କର୍ଣ୍ଣାଟକ ଗ୍ରାମୀଣ ବ୍ୟାଙ୍କ SHG–ବ୍ୟାଙ୍କ ଲିଙ୍କେଜ୍ ୨୦୨୪–୨୫ ପାଇଁ ଜାତୀୟ ପୁରସ୍କାର ଜିତିଛି।"
+  },
+  {
+    "id": 66,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 71,
+    "q_en": "Who Became The Youngest Player To Score A Century In Women's T20 International Cricket?",
+    "options": {
+      "A": "Fanny Utagushimaninde",
+      "B": "Smriti Mandhana",
+      "C": "Meg Lanning",
+      "D": "Harmanpreet Kaur"
+    },
+    "ans": "A",
+    "sol_en": "15-year-old Fanny Utagushimaninde from Rwanda became the youngest player to score a century in Women's T20 International cricket.",
+    "sol_or": "ରୱାଣ୍ଡାର ୧୫ ବର୍ଷୀୟା ଖେଳାଳି ଫ୍ୟାନି ଉଟାଗୁଶିମାନିନ୍ଦେ ମହିଳା T20 ଆନ୍ତର୍ଜାତୀୟ କ୍ରିକେଟରେ ଶତକ ହାସଲ କରିବାରେ ସର୍ବକନିଷ୍ଠ ଖେଳାଳି ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 67,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 72,
+    "q_en": "Chapchar Kut Festival Has Been Celebrated In Which State?",
+    "options": {
+      "A": "Odisha",
+      "B": "Manipur",
+      "C": "Goa",
+      "D": "Mizoram"
+    },
+    "ans": "D",
+    "sol_en": "Chapchar Kut is a traditional spring festival and Mizo New Year celebrated by the Mizo people in Mizoram.",
+    "sol_or": "ମିଜୋରାମର ମିଜୋ ଜନଜାତିଙ୍କ ଦ୍ୱାରା ବସନ୍ତ ଋତୁ ଓ ନବବର୍ଷ ଉପଲକ୍ଷେ 'ଚପଚାର କୁଟ୍' ମହୋତ୍ସବ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 68,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 73,
+    "q_en": "International Day Of Forests Is Observed On Which Date?",
+    "options": {
+      "A": "21 March",
+      "B": "22 April",
+      "C": "5 June",
+      "D": "16 September"
+    },
+    "ans": "A",
+    "sol_en": "International Day of Forests is observed every year on 21 March. 2026 Theme: 'Forests and Economies'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୨୧ ମାର୍ଚ୍ଚରେ ଅନ୍ତର୍ଜାତୀୟ ବନ ଦିବସ ପାଳନ କରାଯାଏ (୨୦୨୬ ଥିମ୍: 'Forests and Economies')।"
+  },
+  {
+    "id": 69,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 74,
+    "q_en": "Recently India Held Ministerial Meeting With Which Country On Tribal Development?",
+    "options": {
+      "A": "Vietnam",
+      "B": "Thailand",
+      "C": "Indonesia",
+      "D": "Malaysia"
+    },
+    "ans": "A",
+    "sol_en": "India held a ministerial-level meeting with Vietnam focused on the development of tribal and ethnic communities.",
+    "sol_or": "ଆଦିବାସୀ ଓ ଜନଜାତି ସମ୍ପ୍ରଦାୟର ବିକାଶ ପାଇଁ ଭାରତ ଭିଏତନାମ ସହ ମନ୍ତ୍ରୀସ୍ତରୀୟ ବୈଠକ କରିଛି।"
+  },
+  {
+    "id": 70,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 75,
+    "q_en": "Which Country Will Host The World Indoor Athletics Championships 2028?",
+    "options": {
+      "A": "India",
+      "B": "France",
+      "C": "USA",
+      "D": "Saudi Arabia"
+    },
+    "ans": "A",
+    "sol_en": "India will host the World Indoor Athletics Championships 2028 in Bhubaneswar, Odisha.",
+    "sol_or": "ଓଡ଼ିଶାର ରାଜଧାନୀ ଭୁବନେଶ୍ୱରରେ ୨୦୨୮ ବିଶ୍ୱ ଇନଡୋର ଆଥଲେଟିକ୍ସ ଚାମ୍ପିଅନସିପ୍ ଆୟୋଜିତ ହେବ।"
+  },
+  {
+    "id": 71,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 76,
+    "q_en": "Who Received The KBE (Knight Commander Of The Order Of The British Empire) Honour Recently?",
+    "options": {
+      "A": "N. Chandrasekaran",
+      "B": "Ratan Tata",
+      "C": "Mukesh Ambani",
+      "D": "Sundar Pichai"
+    },
+    "ans": "A",
+    "sol_en": "Tata Group Chairman N. Chandrasekaran received the honorary KBE (Knight Commander of the Order of the British Empire).",
+    "sol_or": "ଟାଟା ଗ୍ରୁପ୍ ଅଧ୍ୟକ୍ଷ ଏନ୍. ଚନ୍ଦ୍ରଶେଖରନଙ୍କୁ ସମ୍ମାନଜନକ ବ୍ରିଟିଶ ସମ୍ମାନ 'KBE' ପ୍ରଦାନ କରାଯାଇଛି।"
+  },
+  {
+    "id": 72,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 77,
+    "q_en": "Who Became Nepal's First Transgender Woman MP?",
+    "options": {
+      "A": "Sunil Babu Pant",
+      "B": "Anjali Lama",
+      "C": "Bhumika Shrestha",
+      "D": "Bandana Rana"
+    },
+    "ans": "C",
+    "sol_en": "Bhumika Shrestha became Nepal's first transgender woman Member of Parliament.",
+    "sol_or": "ଭୂମିକା ଶ୍ରେଷ୍ଠା ନେପାଳର ପ୍ରଥମ ଟ୍ରାନ୍ସଜେଣ୍ଡର ମହିଳା ସାଂସଦ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 73,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 78,
+    "q_en": "Which IIT Developed Material For Hydrogen And Water Purification?",
+    "options": {
+      "A": "IIT Guwahati",
+      "B": "IIT Delhi",
+      "C": "IIT Bombay",
+      "D": "IIT Madras"
+    },
+    "ans": "A",
+    "sol_en": "IIT Guwahati developed a 2D MXene-based catalyst with high conductivity and large surface area for hydrogen fuel production and solar desalination (water purification).",
+    "sol_or": "IIT ଗୌହାଟୀର ଗବେଷକମାନେ ହାଇଡ୍ରୋଜେନ୍ ଇନ୍ଧନ ଓ ସୌର ଜଳ ବିଶୋଧନ ପାଇଁ 'MXene' ଆଧାରିତ ଉତ୍ପ୍ରେରକ ବିକଶିତ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 74,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 79,
+    "q_en": "Sri Guru Tegh Bahadur World-Class University Will Be Established In Which Place?",
+    "options": {
+      "A": "Amritsar",
+      "B": "Ludhiana",
+      "C": "Anandpur Sahib",
+      "D": "Patiala"
+    },
+    "ans": "C",
+    "sol_en": "Punjab Legislative Assembly passed the Sri Guru Tegh Bahadur World-Class University Bill, 2026 to establish a high-tech university at Anandpur Sahib, Punjab.",
+    "sol_or": "ପଞ୍ଜାବ ବିଧାନସଭାରେ ପାରିତ ବିଲ୍ ଅନୁଯାୟୀ ଆନନ୍ଦପୁର ସାହିବଠାରେ 'ଶ୍ରୀ ଗୁରୁ ତେଗ୍ ବାହାଦୁର ବିଶ୍ୱସ୍ତରୀୟ ବିଶ୍ୱବିଦ୍ୟାଳୟ' ପ୍ରତିଷ୍ଠା କରାଯିବ।"
+  },
+  {
+    "id": 75,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 80,
+    "q_en": "India Became The World's ____ Largest Metro Network?",
+    "options": {
+      "A": "3rd",
+      "B": "2nd",
+      "C": "4th",
+      "D": "5th"
+    },
+    "ans": "A",
+    "sol_en": "India became the world's 3rd largest metro network (1,143 km operational metro line, topped by Delhi), behind 1. China and 2. United States.",
+    "sol_or": "୧,୧୪୩ କି.ମି. ମେଟ୍ରୋ ଲାଇନ୍ ସହ ଭାରତ ଚୀନ୍ (୧ମ) ଓ ଆମେରିକା (୨ୟ) ପରେ ବିଶ୍ୱର ୩ୟ ବୃହତ୍ତମ ମେଟ୍ରୋ ନେଟୱାର୍କ ହୋଇଛି।"
+  },
+  {
+    "id": 76,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 81,
+    "q_en": "Where Has Bharat Tribes Fest 2026 Been Organized?",
+    "options": {
+      "A": "Mumbai",
+      "B": "Jaipur",
+      "C": "Bhopal",
+      "D": "New Delhi"
+    },
+    "ans": "D",
+    "sol_en": "Organised by TRIFED under the Ministry of Tribal Affairs, Bharat Tribes Fest 2026 ('Rooted • Resilient • Rising') was held at Sunder Nursery, New Delhi.",
+    "sol_or": "ଆଦିବାସୀ ବ୍ୟାପାର ମନ୍ତ୍ରଣାଳୟ ଅଧୀନସ୍ଥ TRIFED ଦ୍ୱାରା ନୂଆଦିଲ୍ଲୀର ସୁନ୍ଦର ନର୍ସରୀଠାରେ 'ଭାରତ ଟ୍ରାଇବ୍ସ ଫେଷ୍ଟ ୨୦୨୬' ଆୟୋଜିତ ହୋଇଛି।"
+  },
+  {
+    "id": 77,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 82,
+    "q_en": "Which Village Is Set To Become Odisha's First Smart Village?",
+    "options": {
+      "A": "Kusunpur",
+      "B": "Puri",
+      "C": "Cuttack",
+      "D": "Rourkela"
+    },
+    "ans": "A",
+    "sol_en": "Kusunpur village in Kendrapada district is set to become Odisha's first Smart Village.",
+    "sol_or": "କେନ୍ଦ୍ରାପଡ଼ା ଜିଲ୍ଲାର କୁସୁନପୁର ଗ୍ରାମ ଓଡ଼ିଶାର ପ୍ରଥମ 'ସ୍ମାର୍ଟ ଗ୍ରାମ' (Smart Village) ହେବାକୁ ଯାଉଛି।"
+  },
+  {
+    "id": 78,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 83,
+    "q_en": "Which Indian Animated Film Won Best Director Award At NYSAF (New York Short Animation Festival) 2026?",
+    "options": {
+      "A": "RRR",
+      "B": "Kantara",
+      "C": "The Elephant Whisperers",
+      "D": "CHYIMI"
+    },
+    "ans": "D",
+    "sol_en": "Indian animated film 'CHYIMI', directed by Dr. Partha Sarathi Mahanta, won the Best Director Award at the New York Short Animation Festival (NYSAF) 2026.",
+    "sol_or": "ଡକ୍ଟର ପାର୍ଥ ସାରଥୀ ମହାନ୍ତଙ୍କ ନିର୍ଦ୍ଦେଶିତ ଭାରତୀୟ ଆନିମେଟେଡ୍ ଫିଲ୍ମ 'CHYIMI' ନ୍ୟୁୟର୍କ ସର୍ଟ ଆନିମେସନ୍ ଫେଷ୍ଟିଭାଲ ୨୦୨୬ରେ ଶ୍ରେଷ୍ଠ ନିର୍ଦ୍ଦେଶକ ପୁରସ୍କାର ଜିତିଛି।"
+  },
+  {
+    "id": 79,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 84,
+    "q_en": "Asia's Largest Tulip Garden Has Been Inaugurated In Which City?",
+    "options": {
+      "A": "Srinagar",
+      "B": "Leh",
+      "C": "Jammu",
+      "D": "Shimla"
+    },
+    "ans": "A",
+    "sol_en": "Asia's largest Tulip Garden was inaugurated in Srinagar by Jammu & Kashmir CM Omar Abdullah.",
+    "sol_or": "ଜାମ୍ମୁ ଓ କାଶ୍ମୀର ମୁଖ୍ୟମନ୍ତ୍ରୀ ଓମାର ଅବଦୁଲ୍ଲା ଶ୍ରୀନଗରଠାରେ ଏସିଆର ବୃହତ୍ତମ ଟ୍ୟୁଲିପ୍ ଗାର୍ଡେନର ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 80,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 85,
+    "q_en": "SATHEE App Has Been Launched By Which Ministry?",
+    "options": {
+      "A": "Ministry Of Education",
+      "B": "Ministry Of IT",
+      "C": "Ministry Of Science",
+      "D": "Ministry Of Skill Development"
+    },
+    "ans": "A",
+    "sol_en": "SATHEE (Self Assessment Test And Help For Entrance Exams) App was launched by the Ministry of Education & IIT Kanpur to help students prepare for JEE, NEET, CUET, SSC, etc.",
+    "sol_or": "JEE, NEET, CUET ଓ SSC ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି ପାଇଁ ଶିକ୍ଷା ମନ୍ତ୍ରଣାଳୟ ଓ IIT କାନପୁର ମିଳିତ ଭାବେ 'SATHEE' ଆପ୍ ଲଞ୍ଚ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 81,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 86,
+    "q_en": "Osbeckia zubeengargiana, New Plant Species Has Been Discovered In Which National Park?",
+    "options": {
+      "A": "Kaziranga National Park",
+      "B": "Jim Corbett National Park",
+      "C": "Manas National Park",
+      "D": "Sundarbans National Park"
+    },
+    "ans": "C",
+    "sol_en": "'Osbeckia zubeengargiana', a new plant species named after Assamese singer Zubeen Garg, was discovered in Manas National Park (UNESCO World Heritage Site), Assam.",
+    "sol_or": "ଆସାମର ମାନସ ଜାତୀୟ ଉଦ୍ୟାନରେ ଆବିଷ୍କୃତ ନୂଆ ଉଦ୍ଭିଦ ପ୍ରଜାତିର ନାମ ଅସମୀୟ ଗାୟକ ଜୁବିନ୍ ଗର୍ଗଙ୍କ ନାମରେ 'Osbeckia zubeengargiana' ରଖାଯାଇଛି।"
+  },
+  {
+    "id": 82,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 87,
+    "q_en": "Which Initiative Was Launched To End Child Marriage In India?",
+    "options": {
+      "A": "Beti Bachao Beti Padhao",
+      "B": "Poshan Abhiyaan",
+      "C": "Bal Vivah Mukt Bharat",
+      "D": "Mission Shakti"
+    },
+    "ans": "C",
+    "sol_en": "Government of India launched the national campaign 'Bal Vivah Mukt Bharat' to eliminate child marriage across India (supported by Prohibition of Child Marriage Act, 2006).",
+    "sol_or": "ଦେଶରୁ ବାଲ୍ୟ ବିବାହ ସମ୍ପୂର୍ଣ୍ଣ ଦୂର କରିବା ପାଇଁ ଭାରତ ସରକାର 'ବାଲ ବିବାହ ମୁକ୍ତ ଭାରତ' ଅଭିଯାନ ଆରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 83,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 88,
+    "q_en": "Sujal Gaon ID Has Been Launched Under Which Mission?",
+    "options": {
+      "A": "Jal Jeevan Mission",
+      "B": "Swachh Bharat Mission",
+      "C": "AMRUT Mission",
+      "D": "Smart Cities Mission"
+    },
+    "ans": "A",
+    "sol_en": "Launched by Jal Shakti Minister C. R. Patil under Jal Jeevan Mission, Sujal Gaon ID provides a unique digital ID to every village for mapping water supply infrastructure.",
+    "sol_or": "ଜଳଶକ୍ତି ମନ୍ତ୍ରୀ ସି.ଆର୍. ପାଟିଲ ଜଳ ଜୀବନ ମିଶନ୍ ଅଧୀନରେ ପ୍ରତି ଗ୍ରାମର ଜଳ ଯୋଗାଣ ଭିତ୍ତିଭୂମି ମ୍ୟାପିଂ ପାଇଁ 'ସୁଜଳ ଗାଓଁ ID' ଲଞ୍ଚ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 84,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 89,
+    "q_en": "Freedom Shield Is A Joint Military Exercise Between Which Countries?",
+    "options": {
+      "A": "USA And Japan",
+      "B": "USA And South Korea",
+      "C": "India And USA",
+      "D": "China And Russia"
+    },
+    "ans": "B",
+    "sol_en": "Exercise Freedom Shield is an annual joint military exercise conducted between the USA and South Korea.",
+    "sol_or": "'ଫ୍ରିଡମ୍ ସିଲ୍ଡ' (Freedom Shield) ହେଉଛି ଆମେରିକା (USA) ଏବଂ ଦକ୍ଷିଣ କୋରିଆ ମଧ୍ୟରେ ଏକ ଯୁଗ୍ମ ସାମରିକ ଅଭ୍ୟାସ।"
+  },
+  {
+    "id": 85,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 90,
+    "q_en": "Which Indian-Origin Filmmaker Received Two Nominations At Oscar 2026?",
+    "options": {
+      "A": "Geeta Gandbhir",
+      "B": "SS Rajamouli",
+      "C": "Zoya Akhtar",
+      "D": "Anurag Kashyap"
+    },
+    "ans": "A",
+    "sol_en": "Indian-origin filmmaker Geeta Gandbhir received two nominations at Oscars 2026 for her documentaries 'The Perfect Neighbor' and 'The Devil is Busy'.",
+    "sol_or": "ଭାରତୀୟ ବଂଶୋଦ୍ଭବ ଚଳଚ୍ଚିତ୍ର ନିର୍ମାତା ଗୀତା ଗାନ୍ଧଭୀର ତାଙ୍କର ଦୁଇଟି ଡକ୍ୟୁମେଣ୍ଟାରୀ ପାଇଁ ଓସ୍କାର ୨୦୨୬ରେ ଦୁଇଟି ମନୋନୟନ ପାଇଥିଲେ।"
+  },
+  {
+    "id": 86,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 91,
+    "q_en": "Which Indian Actress Presented An Award At Oscar 2026?",
+    "options": {
+      "A": "Deepika Padukone",
+      "B": "Alia Bhatt",
+      "C": "Kangana Ranaut",
+      "D": "Priyanka Chopra"
+    },
+    "ans": "D",
+    "sol_en": "Priyanka Chopra presented an award at the 98th Academy Awards (Oscars 2026).",
+    "sol_or": "ଅଭିନେତ୍ରୀ ପ୍ରିୟଙ୍କା ଚୋପ୍ରା ୯୮ତମ ଓସ୍କାର ସମାରୋହ ୨୦୨୬ରେ ପୁରସ୍କାର ପ୍ରଦାନ କରିଥିଲେ।"
+  },
+  {
+    "id": 87,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 92,
+    "q_en": "Which Film Has Been Selected as India's Official Entry for the Oscars 2026?",
+    "options": {
+      "A": "Laapataa Ladies",
+      "B": "12th Fail",
+      "C": "Homebound",
+      "D": "Article 370"
+    },
+    "ans": "C",
+    "sol_en": "'Homebound' was selected as India's official entry for the Oscars 2026.",
+    "sol_or": "'Homebound' ଚଳଚ୍ଚିତ୍ରଟି ଓସ୍କାର ୨୦୨୬ ପାଇଁ ଭାରତର ଆନୁଷ୍ଠାନିକ ପ୍ରବେଶ (Official Entry) ଭାବେ ମନୋନୀତ ହୋଇଥିଲା।"
+  },
+  {
+    "id": 88,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 93,
+    "q_en": "India's First Digital Twin Platform Launched At Which Port?",
+    "options": {
+      "A": "V.O. Chidambaranar Port",
+      "B": "Mumbai Port",
+      "C": "Kandla Port",
+      "D": "Chennai Port"
+    },
+    "ans": "A",
+    "sol_en": "India's first Digital Twin platform (a virtual replica of physical port infrastructure for real-time monitoring) was launched at V.O. Chidambaranar Port, Tamil Nadu.",
+    "sol_or": "ତାମିଲନାଡୁର ଭି.ଓ. ଚିଦାମ୍ବରନାର ବନ୍ଦରରେ ରିଅଲ୍-ଟାଇମ୍ ମନିଟରିଂ ପାଇଁ ଭାରତର ପ୍ରଥମ 'ଡିଜିଟାଲ୍ ଟ୍ୱିନ୍' (Digital Twin) ପ୍ଲାଟଫର୍ମ ଲଞ୍ଚ ହୋଇଛି।"
+  },
+  {
+    "id": 89,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 94,
+    "q_en": "World Kidney Day 2026 Was Observed On Which Date?",
+    "options": {
+      "A": "12 March 2026",
+      "B": "10 March 2026",
+      "C": "15 March 2026",
+      "D": "8 March 2026"
+    },
+    "ans": "A",
+    "sol_en": "Observed on the 2nd Thursday of March (12 March in 2026). 2026 Theme: 'Kidney Health for All – Caring for People, Protecting the Planet'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ମାର୍ଚ୍ଚ ମାସର ଦ୍ୱିତୀୟ ଗୁରୁବାର (୨୦୨୬ରେ ୧୨ ମାର୍ଚ୍ଚ) ବିଶ୍ୱ କିଡନୀ ଦିବସ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 90,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 95,
+    "q_en": "Indian Orchid Festival 2026 Was Held In Which State?",
+    "options": {
+      "A": "Assam",
+      "B": "Meghalaya",
+      "C": "Arunachal Pradesh",
+      "D": "Sikkim"
+    },
+    "ans": "D",
+    "sol_en": "The Indian Orchid Festival 2026 was held in Sikkim with the theme 'Orchids for Beauty & Prosperity'.",
+    "sol_or": "'Orchids for Beauty & Prosperity' ଥିମ୍ ସହ ଭାରତୀୟ ଅର୍କିଡ୍ ମହୋତ୍ସବ ୨୦୨୬ ସିକ୍କିମଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 91,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 96,
+    "q_en": "SHINE App Is Launched By Which Of The Following?",
+    "options": {
+      "A": "DRDO",
+      "B": "ISRO",
+      "C": "Indian Railways",
+      "D": "NITI Aayog"
+    },
+    "ans": "C",
+    "sol_en": "Indian Railways launched the SHINE App as a digital safety shield to enhance workplace safety for women employees.",
+    "sol_or": "ମହିଳା କର୍ମଚାରୀଙ୍କ କର୍ମକ୍ଷେତ୍ର ସୁରକ୍ଷା ସୁନିଶ୍ଚିତ କରିବା ପାଇଁ ଭାରତୀୟ ରେଳବାଇ 'SHINE' ଆପ୍ ଲଞ୍ଚ କରିଛି।"
+  },
+  {
+    "id": 92,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 97,
+    "q_en": "India's First Ring Metro Has Been Launched In Which City?",
+    "options": {
+      "A": "Mumbai",
+      "B": "Kolkata",
+      "C": "Chennai",
+      "D": "New Delhi"
+    },
+    "ans": "D",
+    "sol_en": "PM Narendra Modi inaugurated India's first fully operational Ring Metro in New Delhi.",
+    "sol_or": "ପ୍ରଧାନମନ୍ତ୍ରୀ ନରେନ୍ଦ୍ର ମୋଦୀ ନୂଆଦିଲ୍ଲୀଠାରେ ଭାରତର ପ୍ରଥମ ସମ୍ପୂର୍ଣ୍ଣ କାର୍ଯ୍ୟକ୍ଷମ 'ରିଙ୍ଗ୍ ମେଟ୍ରୋ' (Ring Metro) ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 93,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 98,
+    "q_en": "FIFA World Cup 2026 Will Be Hosted By How Many Countries?",
+    "options": {
+      "A": "3",
+      "B": "1",
+      "C": "2",
+      "D": "4"
+    },
+    "ans": "A",
+    "sol_en": "FIFA World Cup 2026 will be co-hosted by 3 countries: United States, Canada, and Mexico.",
+    "sol_or": "୨୦୨୬ ଫିଫା (FIFA) ପୁରୁଷ ଫୁଟବଲ୍ ବିଶ୍ୱକପ୍ ୩ଟି ଦେଶ—ଆମେରିକା, କାନାଡା ଓ ମେକ୍ସିକୋରେ ମିଳିତ ଭାବେ ଆୟୋଜିତ ହେବ।"
+  },
+  {
+    "id": 94,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 99,
+    "q_en": "Who Won Men's Singles At All England Open 2026?",
+    "options": {
+      "A": "Lin Chun-yi",
+      "B": "Viktor Axelsen",
+      "C": "Lee Zii Jia",
+      "D": "Lakshya Sen"
+    },
+    "ans": "A",
+    "sol_en": "At All England Open 2026 (Badminton): Men's Singles = Lin Chun-yi (defeated India's Lakshya Sen in the final); Women's Singles = Wang Zhiyi.",
+    "sol_or": "ଅଲ୍ ଇଂଲଣ୍ଡ ଓପନ୍ ୨୦୨୬ ବ୍ୟାଡମିଣ୍ଟନ୍ ପୁରୁଷ ସିଙ୍ଗଲ୍ସ ଫାଇନାଲରେ ଲିନ୍ ଚୁନ୍-ୟି ଭାରତର ଲକ୍ଷ୍ୟ ସେନଙ୍କୁ ହରାଇ ଟାଇଟଲ୍ ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 95,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 100,
+    "q_en": "Which State Introduced The MeHEALTH App For Easy Access To Healthcare Services?",
+    "options": {
+      "A": "Bihar",
+      "B": "Gujarat",
+      "C": "Tamil Nadu",
+      "D": "Kerala"
+    },
+    "ans": "D",
+    "sol_en": "Kerala introduced the 'MeHEALTH' mobile app to provide citizens easy digital access to healthcare services.",
+    "sol_or": "ନାଗରିକମାନଙ୍କୁ ସହଜରେ ସ୍ୱାସ୍ଥ୍ୟସେବା ଯୋଗାଇବା ପାଇଁ କେରଳ ସରକାର 'MeHEALTH' ଆପ୍ ଆରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 96,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 101,
+    "q_en": "Which Country Launched The World's First Franchise-Based Road Cycling League?",
+    "options": {
+      "A": "India",
+      "B": "USA",
+      "C": "France",
+      "D": "Australia"
+    },
+    "ans": "A",
+    "sol_en": "India launched the world's first franchise-based road cycling league ('Cycling League of India'), with its logo unveiled by Union Sports Minister Mansukh Mandaviya.",
+    "sol_or": "କେନ୍ଦ୍ର କ୍ରୀଡ଼ାମନ୍ତ୍ରୀ ମନସୁଖ ମାଣ୍ଡଭିୟ ବିଶ୍ୱର ପ୍ରଥମ ଫ୍ରାଞ୍ଚାଇଜ୍ ଆଧାରିତ ରୋଡ୍ ସାଇକ୍ଲିଂ ଲିଗ୍ 'Cycling League of India' ର ଲୋଗୋ ଉନ୍ମୋଚନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 97,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 102,
+    "q_en": "Hatti Risala Festival Is Celebrated In Which State?",
+    "options": {
+      "A": "Gujarat",
+      "B": "Maharashtra",
+      "C": "Rajasthan",
+      "D": "Karnataka"
+    },
+    "ans": "B",
+    "sol_en": "Hatti Risala Festival is celebrated in Maharashtra on the occasion of Dhulivandan (after Holi).",
+    "sol_or": "ମହାରାଷ୍ଟ୍ରରେ ହୋଲି ପରଦିନ ଧୂଳିବନ୍ଦନ ଅବସରରେ 'ହାତ୍ତୀ ରିସାଲା' ପର୍ବ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 98,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 103,
+    "q_en": "Who Scored The Fastest Century In T20 World Cup History (2026)?",
+    "options": {
+      "A": "Glen Maxwell",
+      "B": "Jos Buttler",
+      "C": "Finn Allen",
+      "D": "Virat Kohli"
+    },
+    "ans": "C",
+    "sol_en": "New Zealand batter Finn Allen smashed a 33-ball century against South Africa in the 2026 T20 World Cup, recording the fastest century in T20 World Cup history.",
+    "sol_or": "ନ୍ୟୁଜିଲ୍ୟାଣ୍ଡ ବ୍ୟାଟର ଫିନ୍ ଆଲେନ୍ ଦକ୍ଷିଣ ଆଫ୍ରିକା ବିପକ୍ଷରେ ମାତ୍ର ୩୩ଟି ବଲରେ ଶତକ ହାସଲ କରି T20 ବିଶ୍ୱକପ୍ ଇତିହାସରେ ଦ୍ରୁତତମ ଶତକର ରେକର୍ଡ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 99,
+    "type": "Main MCQ",
+    "category": "Polity & Governance",
+    "page": 104,
+    "q_en": "Who Became The First Woman To Head Central Jail Srinagar?",
+    "options": {
+      "A": "Saba Shawl",
+      "B": "Meera Sharma",
+      "C": "Nidhi Singh",
+      "D": "Rukhsana Khan"
+    },
+    "ans": "A",
+    "sol_en": "Saba Shawl became the first woman officer to head Central Jail Srinagar.",
+    "sol_or": "ସବା ଶାୱଲ୍ (Saba Shawl) ଶ୍ରୀନଗର ସେଣ୍ଟ୍ରାଲ ଜେଲର ନେତୃତ୍ୱ ନେବାରେ ପ୍ରଥମ ମହିଳା ଅଧିକାରୀ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 100,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 105,
+    "q_en": "Tamil Nadu's First Dark Sky Park Is Located At Which Place?",
+    "options": {
+      "A": "Nilgiri Hills",
+      "B": "Ariyur Shola Forest",
+      "C": "Yercaud",
+      "D": "Ooty"
+    },
+    "ans": "B",
+    "sol_en": "Tamil Nadu launched its first Dark Sky Park (for clear night-sky astronomical observation) at Ariyur Shola Forest in the Kolli Hills.",
+    "sol_or": "ତାମିଲନାଡୁର କୋଲ୍ଲି ପାହାଡ଼ସ୍ଥିତ ଅରିୟୁର ଶୋଲା ଜଙ୍ଗଲରେ ରାଜ୍ୟର ପ୍ରଥମ 'ଡାର୍କ ସ୍କାଇ ପାର୍କ' (Dark Sky Park) ଆରମ୍ଭ ହୋଇଛି।"
+  },
+  {
+    "id": 101,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 106,
+    "q_en": "Bharat Steel Summit Will Be Held In Which City?",
+    "options": {
+      "A": "New Delhi",
+      "B": "Mumbai",
+      "C": "Kolkata",
+      "D": "Chennai"
+    },
+    "ans": "A",
+    "sol_en": "The Bharat Steel Summit, organised by the Ministry of Steel, will be held in New Delhi.",
+    "sol_or": "ଇସ୍ପାତ ମନ୍ତ୍ରଣାଳୟ ଦ୍ୱାରା ନୂଆଦିଲ୍ଲୀଠାରେ 'ଭାରତ ଷ୍ଟିଲ୍ ଶିଖର ସମ୍ମିଳନୀ' ଆୟୋଜିତ ହେବ।"
+  },
+  {
+    "id": 102,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 107,
+    "q_en": "World Sparrow Day Is Observed On Which Date?",
+    "options": {
+      "A": "20 March",
+      "B": "22 April",
+      "C": "5 June",
+      "D": "2 February"
+    },
+    "ans": "A",
+    "sol_en": "World Sparrow Day is observed every year on 20 March to raise awareness about the conservation of house sparrows.",
+    "sol_or": "ଘରଚଟିଆ ପକ୍ଷୀଙ୍କ ସଂରକ୍ଷଣ ପାଇଁ ପ୍ରତିବର୍ଷ ୨୦ ମାର୍ଚ୍ଚରେ ବିଶ୍ୱ ଘରଚଟିଆ ଦିବସ (World Sparrow Day) ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 103,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 108,
+    "q_en": "Who Has Been Appointed As CMD Of GAIL (Gas Authority of India Limited)?",
+    "options": {
+      "A": "Deepak Gupta",
+      "B": "Sanjiv Singh",
+      "C": "Alok Kumar",
+      "D": "Rakesh Singh"
+    },
+    "ans": "A",
+    "sol_en": "Deepak Gupta has been appointed as Chairman & Managing Director (CMD) of GAIL (India) Limited.",
+    "sol_or": "ଦୀପକ ଗୁପ୍ତା ଗେଲ୍ (GAIL) ଇଣ୍ଡିଆ ଲିମିଟେଡର ନୂଆ CMD ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 104,
+    "type": "Main MCQ",
+    "category": "Defence & Science",
+    "page": 109,
+    "q_en": "Micron's Semiconductor ATMP (Assembly, Test, Marking and Packaging) Facility Was Inaugurated In Which City?",
+    "options": {
+      "A": "Sanand",
+      "B": "Surat",
+      "C": "Vadodara",
+      "D": "Rajkot"
+    },
+    "ans": "A",
+    "sol_en": "PM Narendra Modi inaugurated Micron Technology's (USA) Semiconductor ATMP facility—featuring the world's largest semiconductor clean room—at Sanand, Gujarat.",
+    "sol_or": "ପ୍ରଧାନମନ୍ତ୍ରୀ ନରେନ୍ଦ୍ର ମୋଦୀ ଗୁଜରାଟର ସାନନ୍ଦଠାରେ ମାଇକ୍ରୋନ୍ ଟେକ୍ନୋଲୋଜିର ସେମିକଣ୍ଡକ୍ଟର ATMP ପ୍ଲାଣ୍ଟ ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି, ଯେଉଁଠାରେ ବିଶ୍ୱର ବୃହତ୍ତମ ସେମିକଣ୍ଡକ୍ଟର କ୍ଲିନ୍ ରୁମ୍ ରହିଛି।"
+  },
+  {
+    "id": 105,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 111,
+    "q_en": "Every Year, 'Jan Aushadhi Diwas' is Celebrated on Which Date?",
+    "options": {
+      "A": "April 5",
+      "B": "March 7",
+      "C": "February 10",
+      "D": "May 12"
+    },
+    "ans": "B",
+    "sol_en": "Jan Aushadhi Diwas is celebrated every year on March 7 to promote affordable generic medicines under Pradhan Mantri Bhartiya Janaushadhi Pariyojana (launched November 2008).",
+    "sol_or": "ସୁଲଭ ମୂଲ୍ୟରେ ଜେନେରିକ୍ ଔଷଧର ବ୍ୟବହାରକୁ ପ୍ରୋତ୍ସାହିତ କରିବା ପାଇଁ ପ୍ରତିବର୍ଷ ୭ ମାର୍ଚ୍ଚରେ 'ଜନ ଔଷଧି ଦିବସ' ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 106,
+    "type": "Main MCQ",
+    "category": "National & State",
+    "page": 112,
+    "q_en": "When is Bihar Diwas celebrated?",
+    "options": {
+      "A": "20 March",
+      "B": "21 March",
+      "C": "22 March",
+      "D": "23 March"
+    },
+    "ans": "C",
+    "sol_en": "Bihar Diwas is celebrated on 22 March (marking Bihar's separation from Bengal Province on 22 March 1912; Odisha separated in 1936, and Jharkhand on 15 Nov 2000).",
+    "sol_or": "୨୨ ମାର୍ଚ୍ଚ ୧୯୧୨ରେ ବଙ୍ଗଳା ପ୍ରଦେଶରୁ ବିହାର ଅଲଗା ହୋଇଥିବାରୁ ପ୍ରତିବର୍ଷ ୨୨ ମାର୍ଚ୍ଚରେ 'ବିହାର ଦିବସ' ପାଳିତ ହୁଏ (ଓଡ଼ିଶା ୧୯୩୬ରେ ଅଲଗା ହୋଇଥିଲା)।"
+  },
+  {
+    "id": 107,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 113,
+    "q_en": "When is the 'World Meteorological Day' celebrated?",
+    "options": {
+      "A": "21 March",
+      "B": "22 March",
+      "C": "23 March",
+      "D": "24 March"
+    },
+    "ans": "C",
+    "sol_en": "World Meteorological Day is celebrated every year on 23 March. 2026 Theme: 'Observing Today, Protecting Tomorrow'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୨୩ ମାର୍ଚ୍ଚରେ ବିଶ୍ୱ ପାଣିପାଗ ବିଜ୍ଞାନ ଦିବସ ପାଳନ କରାଯାଏ (୨୦୨୬ ଥିମ୍: 'Observing Today, Protecting Tomorrow')।"
+  },
+  {
+    "id": 108,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 114,
+    "q_en": "When Is World Water Day Celebrated Every Year?",
+    "options": {
+      "A": "22 March",
+      "B": "23 March",
+      "C": "24 March",
+      "D": "25 March"
+    },
+    "ans": "A",
+    "sol_en": "World Water Day is celebrated every year on 22 March. 2026 Theme: 'Water and Gender'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୨୨ ମାର୍ଚ୍ଚରେ ବିଶ୍ୱ ଜଳ ଦିବସ ପାଳନ କରାଯାଏ। ୨୦୨୬ ଥିମ୍: 'Water and Gender'।"
+  },
+  {
+    "id": 109,
+    "type": "Extra Fact MCQ",
+    "category": "Polity & Governance",
+    "page": 21,
+    "q_en": "Which Constitutional Articles deal with the State Executive (Governor, CM, CoM & Advocate General), and which Article grants the Governor Ordinance-making power?",
+    "options": {
+      "A": "Articles 153–167; Article 213",
+      "B": "Articles 124–147; Article 123",
+      "C": "Articles 153–167; Article 161",
+      "D": "Articles 52–78; Article 213"
+    },
+    "ans": "A",
+    "sol_en": "Articles 153 to 167 (Part VI) deal with the State Executive. Key articles: Art. 153 (Governor for each state), Art. 155 (Appointment by President), Art. 156 (5-year term), Art. 161 (Pardoning power), and Art. 213 (Ordinance-making power).",
+    "sol_or": "ସମ୍ବିଧାନର ଭାଗ-୬ ଅନ୍ତର୍ଗତ ଧାରା ୧୫୩ରୁ ୧୬୭ ରାଜ୍ୟ କାର୍ଯ୍ୟପାଳିକା ସହ ଜଡ଼ିତ। ଧାରା ୧୬୧ରେ ରାଜ୍ୟପାଳଙ୍କ କ୍ଷମାଦାନ କ୍ଷମତା ଏବଂ ଧାରା ୨୧୩ରେ ଅଧ୍ୟାଦେଶ (Ordinance) ଜାରି କ୍ଷମତା ରହିଛି।"
+  },
+  {
+    "id": 110,
+    "type": "Extra Fact MCQ",
+    "category": "Awards & Days",
+    "page": 31,
+    "q_en": "Who won the Sahitya Akademi Award 2025 in Odia language for the poetry collection 'Padapurana'?",
+    "options": {
+      "A": "Girija Kumar Baliarsingh",
+      "B": "Pratibha Ray",
+      "C": "Sitakant Mahapatra",
+      "D": "Manoj Das"
+    },
+    "ans": "A",
+    "sol_en": "In the Sahitya Akademi Award 2025 list (pages 30–31), Girija Kumar Baliarsingh won in Odia for his poetry work 'Padapurana'. (Other notable winners: Devabrata Das in Assamese, Prasun Bandyopadhyay in Bengali, Raju Baviskar in Marathi).",
+    "sol_or": "ସାହିତ୍ୟ ଏକାଡେମୀ ପୁରସ୍କାର ୨୦୨୫ ତାଲିକା ଅନୁଯାୟୀ ଓଡ଼ିଆ ଭାଷାରେ କବିତା ସଂକଳନ 'ପଦପୁରାଣ' (Padapurana) ପାଇଁ ଗିରିଜା କୁମାର ବଳିୟାରସିଂହ ପୁରସ୍କୃତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 111,
+    "type": "Extra Fact MCQ",
+    "category": "Awards & Days",
+    "page": 115,
+    "q_en": "What was the 2026 theme of Zero Discrimination Day (1 March) and National Safety Day (4 March)?",
+    "options": {
+      "A": "People First; Engage, Educate & Empower People to Enhance Safety",
+      "B": "Save Lives; Safety First",
+      "C": "Equality for All; Zero Harm",
+      "D": "People First; Safe India"
+    },
+    "ans": "A",
+    "sol_en": "Zero Discrimination Day (1 March) 2026 theme: 'People First'. National Safety Day (4 March) 2026 theme: 'Engage, Educate & Empower People to Enhance Safety'. Also: World Civil Defence Day = 1 March; World Obesity Day = 4 March.",
+    "sol_or": "ଶୂନ୍ୟ ଭେଦଭାବ ଦିବସ (୧ ମାର୍ଚ୍ଚ)ର ୨୦୨୬ ଥିମ୍ 'People First' ଏବଂ ଜାତୀୟ ସୁରକ୍ଷା ଦିବସ (୪ ମାର୍ଚ୍ଚ)ର ଥିମ୍ 'Engage, Educate & Empower People to Enhance Safety' ଥିଲା।"
+  },
+  {
+    "id": 112,
+    "type": "Extra Fact MCQ",
+    "category": "Awards & Days",
+    "page": 116,
+    "q_en": "On which dates in March are World Consumer Rights Day and National Vaccination Day observed respectively?",
+    "options": {
+      "A": "15 March & 16 March",
+      "B": "14 March & 15 March",
+      "C": "16 March & 21 March",
+      "D": "8 March & 15 March"
+    },
+    "ans": "A",
+    "sol_en": "World Consumer Rights Day is observed on 15 March, National Vaccination Day on 16 March, and International Day for the Elimination of Racial Discrimination on 21 March.",
+    "sol_or": "୧୫ ମାର୍ଚ୍ଚରେ ବିଶ୍ୱ ଉପଭୋକ୍ତା ଅଧିକାର ଦିବସ, ୧୬ ମାର୍ଚ୍ଚରେ ଜାତୀୟ ଟିକାକରଣ ଦିବସ ଏବଂ ୨୧ ମାର୍ଚ୍ଚରେ ଜାତିଗତ ଭେଦଭାବ ବିଲୋପ ପାଇଁ ଅନ୍ତର୍ଜାତୀୟ ଦିବସ ପାଳିତ ହୁଏ।"
+  },
+  {
+    "id": 113,
+    "type": "Extra Fact MCQ",
+    "category": "Awards & Days",
+    "page": 117,
+    "q_en": "Which renowned German historian and Indologist (Padma Shri 2010) and which former Raymond Chairman (Padma Bhushan 2006) are listed in the 'Passed Away' section?",
+    "options": {
+      "A": "Hermann Kulke & Vijaypat Singhania",
+      "B": "Max Müller & Ratan Tata",
+      "C": "Hermann Kulke & Gautam Singhania",
+      "D": "K. G. George & KP Unnikrishnan"
+    },
+    "ans": "A",
+    "sol_en": "Page 117 'Passed Away' notes: Hermann Kulke (German historian & Indologist, Padma Shri 2010), Vijaypat Singhania (Raymond's former Chairman, died at 87, Padma Bhushan 2006), KP Unnikrishnan (former Union Minister & 6-time MP), K.G. George (1965 war hero, died at 95), and veteran actress Madhu Malhotra.",
+    "sol_or": "ପୃଷ୍ଠା ୧୧୭ରେ ପ୍ରସିଦ୍ଧ ଜର୍ମାନ ଇତିହାସକାର ତଥା ଓଡ଼ିଶା ଇତିହାସ ଗବେଷକ ହରମାନ କୁଲକେ (ପଦ୍ମଶ୍ରୀ ୨୦୧୦) ଏବଂ ରେମଣ୍ଡର ପୂର୍ବତନ ଅଧ୍ୟକ୍ଷ ବିଜୟପତ ସିଙ୍ଘାନିଆଙ୍କ ପରଲୋକ ବିଷୟରେ ଉଲ୍ଲେଖ ଅଛି।"
+  },
+  {
+    "id": 114,
+    "type": "Extra Fact MCQ",
+    "category": "Sports",
+    "page": 118,
+    "q_en": "Which team was nominated for the 2026 Laureus World Team of the Year in the One-Liner questions?",
+    "options": {
+      "A": "Indian Men's Hockey Team",
+      "B": "Indian Women's Cricket Team",
+      "C": "Indian Men's Cricket Team",
+      "D": "Indian Chess Olympiad Team"
+    },
+    "ans": "B",
+    "sol_en": "The Indian Women's Cricket Team was nominated for the 2026 Laureus World Team of the Year. (Also on p.118: Scotland became 1st in UK to approve water cremation; IBM's 1st Infrastructure Innovation Centre in India is in Bengaluru; Karnataka proposed social media ban for children under 16 in 2026–27 budget).",
+    "sol_or": "ଭାରତୀୟ ମହିଳା କ୍ରିକେଟ୍ ଦଳ ୨୦୨୬ ଲରିଅସ୍ ୱାର୍ଲ୍ଡ ଟିମ୍ ଅଫ୍ ଦି ଇୟର ପାଇଁ ମନୋନୀତ ହୋଇଛି। ଏଥିସହ କର୍ଣ୍ଣାଟକ ୨୦୨୬-୨୭ ବଜେଟରେ ୧୬ ବର୍ଷରୁ କମ୍ ପିଲାଙ୍କ ପାଇଁ ସୋସିଆଲ ମିଡିଆ ନିଷିଦ୍ଧ କରିବାକୁ ପ୍ରସ୍ତାବ ଦେଇଛି।"
+  },
+  {
+    "id": 115,
+    "type": "Extra Fact MCQ",
+    "category": "Sports",
+    "page": 119,
+    "q_en": "Which state will host the Khelo India Tribal Games 2026, and how many medals did India win at the World Para Athletics Grand Prix 2026 in New Delhi?",
+    "options": {
+      "A": "Chhattisgarh; 208 medals",
+      "B": "Jharkhand; 180 medals",
+      "C": "Odisha; 208 medals",
+      "D": "Madhya Pradesh; 150 medals"
+    },
+    "ans": "A",
+    "sol_en": "Chhattisgarh will host the Khelo India Tribal Games 2026, and India won 208 medals at the World Para Athletics Grand Prix 2026 in New Delhi. (Also on p.119: Mojtaba Khamenei became new Supreme Leader of Iran; George Russell won Australian GP 2026; India overtook China as top cotton products exporter to US in 2025).",
+    "sol_or": "ଛତିଶଗଡ଼ 'ଖେଲୋ ଇଣ୍ଡିଆ ଟ୍ରାଇବାଲ୍ ଗେମ୍ସ ୨୦୨୬' ଆୟୋଜନ କରିବ ଏବଂ ନୂଆଦିଲ୍ଲୀଠାରେ ଅନୁଷ୍ଠିତ ବିଶ୍ୱ ପାରା ଆଥଲେଟିକ୍ସ ଗ୍ରାଣ୍ଡ ପ୍ରିକ୍ସ ୨୦୨୬ରେ ଭାରତ ୨୦୮ଟି ପଦକ ଜିତିଛି।"
+  },
+  {
+    "id": 116,
+    "type": "Extra Fact MCQ",
+    "category": "Defence & Science",
+    "page": 120,
+    "q_en": "What is the name of the operation launched by the Indian Navy to secure energy lifelines through the Strait of Hormuz?",
+    "options": {
+      "A": "Operation Urja Suraksha",
+      "B": "Operation Sankalp",
+      "C": "Operation Samudra Setu",
+      "D": "Operation Kaveri"
+    },
+    "ans": "A",
+    "sol_en": "The Indian Navy launched 'Operation Urja Suraksha' to secure energy lifelines through the Strait of Hormuz. (Also on p.120: ICC Players of the Month Feb 2026 = Arundhati Reddy & Sahibzada Farhan; France will host G7 Summit 2026; Japan first used bullet trains for high-speed cargo).",
+    "sol_or": "ହର୍ମୁଜ୍ ପ୍ରଣାଳୀ ଦେଇ ଭାରତର ଶକ୍ତି ଯୋଗାଣ (Energy Lifelines) ସୁରକ୍ଷିତ ରଖିବା ପାଇଁ ଭାରତୀୟ ନୌସେନା 'ଅପରେସନ୍ ଉର୍ଜା ସୁରକ୍ଷା' ଆରମ୍ଭ କରିଛି।"
+  },
+  {
+    "id": 117,
+    "type": "Extra Fact MCQ",
+    "category": "National & State",
+    "page": 121,
+    "q_en": "Who inaugurated Tribes Art Fest 2026 at Travancore Palace, New Delhi, and who inaugurated Samrat Samprati Museum in Gandhinagar?",
+    "options": {
+      "A": "Jual Oram & Narendra Modi",
+      "B": "Amit Shah & Bhupendra Patel",
+      "C": "Jual Oram & Droupadi Murmu",
+      "D": "Gajendra Singh Shekhawat & Narendra Modi"
+    },
+    "ans": "A",
+    "sol_en": "Minister of Tribal Affairs Jual Oram inaugurated Tribes Art Fest 2026 at Travancore Palace, New Delhi, while PM Narendra Modi inaugurated the Samrat Samprati Museum in Gandhinagar on Mahavir Jayanti 2026. (Also: Iran developed 'Shahed' drones).",
+    "sol_or": "କେନ୍ଦ୍ର ଆଦିବାସୀ ବ୍ୟାପାର ମନ୍ତ୍ରୀ ଜୁଏଲ ଓରାମ ନୂଆଦିଲ୍ଲୀଠାରେ 'ଟ୍ରାଇବ୍ସ ଆର୍ଟ ଫେଷ୍ଟ ୨୦୨୬' ଏବଂ ପ୍ରଧାନମନ୍ତ୍ରୀ ମୋଦୀ ଗାନ୍ଧୀନଗରଠାରେ 'ସମ୍ରାଟ ସମ୍ପ୍ରତି ସଂଗ୍ରହାଳୟ' ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  }
+];
+
+    const state = {
+      currentIndex: 0,
+      selected: {},   // id -> 'A'|'B'|'C'|'D'
+      solVisible: {}  // id -> boolean
+    };
+
+    const typeFilter = document.getElementById("type-filter");
+    const catFilter = document.getElementById("cat-filter");
+    const cardMount = document.getElementById("card-mount");
+
+    function getFiltered() {
+      const t = typeFilter.value;
+      const c = catFilter.value;
+      return QUESTIONS.filter(q => {
+        if (t !== "ALL" && q.type !== t) return false;
+        if (c !== "ALL" && q.category !== c) return false;
+        return true;
+      });
+    }
+
+    function updateHeaderStats(filteredList) {
+      const total = QUESTIONS.length;
+      const attemptedIds = Object.keys(state.selected);
+      let correct = 0;
+      attemptedIds.forEach(id => {
+        const q = QUESTIONS.find(x => x.id === Number(id));
+        if (q && state.selected[id] === q.ans) correct++;
+      });
+      const wrong = attemptedIds.length - correct;
+
+      document.getElementById("pill-prog").textContent = `${attemptedIds.length} / ${total}`;
+      document.getElementById("pill-correct").textContent = `✓ ${correct}`;
+      document.getElementById("pill-wrong").textContent = `✗ ${wrong}`;
+
+      const pct = filteredList.length > 0 ? (((state.currentIndex + 1) / filteredList.length) * 100) : 0;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function chooseOption(qId, key) {
+      state.selected[qId] = key;
+      state.solVisible[qId] = true;
+      renderCard();
+    }
+
+    function toggleSol(qId) {
+      state.solVisible[qId] = !state.solVisible[qId];
+      renderCard();
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCard();
+      }
+    }
+
+    function goNext() {
+      const list = getFiltered();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderCard();
+      }
+    }
+
+    function jumpTo(val, maxLen) {
+      const num = parseInt(val, 10);
+      if (!isNaN(num) && num >= 1 && num <= maxLen) {
+        state.currentIndex = num - 1;
+        renderCard();
+      }
+    }
+
+    function resetAll() {
+      state.selected = {};
+      state.solVisible = {};
+      state.currentIndex = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      const list = getFiltered();
+      if (list.length === 0) {
+        cardMount.innerHTML = `<div class="quiz-card"><p style="text-align:center;color:#64748b;">No questions available for this filter.</p></div>`;
+        updateHeaderStats(list);
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const chosen = state.selected[q.id];
+      const showSol = Boolean(state.solVisible[q.id]);
+      const isExtra = q.type === "Extra Fact MCQ";
+
+      const optionsHtml = ["A", "B", "C", "D"].map(k => {
+        let cls = "opt-btn";
+        if (chosen) {
+          if (k === q.ans) cls += " correct";
+          else if (k === chosen && chosen !== q.ans) cls += " wrong";
+        }
+        return `
+          <button type="button" class="${cls}" onclick="chooseOption(${q.id}, '${k}')">
+            <span class="opt-badge">${k}</span>
+            <span>${q.options[k]}</span>
+          </button>
+        `;
+      }).join("");
+
+      let headerClass = "neutral";
+      let statusTitle = `Correct Answer: ${q.ans} (${q.options[q.ans]})`;
+      if (chosen) {
+        if (chosen === q.ans) {
+          headerClass = "right";
+          statusTitle = `✓ Correct! Answer: ${q.ans} (${q.options[q.ans]})`;
+        } else {
+          headerClass = "wrong";
+          statusTitle = `✗ Wrong (You picked ${chosen}) • Correct Answer: ${q.ans} (${q.options[q.ans]})`;
+        }
+      }
+
+      const odiaHtml = q.sol_or
+        ? `<div class="odia-box"><strong>Important Fact (ଓଡ଼ିଆରେ):</strong> (${q.sol_or})</div>`
+        : "";
+
+      cardMount.innerHTML = `
+        <div class="quiz-card">
+          <div class="card-top">
+            <span class="q-counter">Question ${state.currentIndex + 1} of ${list.length}</span>
+            <span class="tag ${isExtra ? "extra" : ""}">${q.type}</span>
+            <span class="tag">${q.category}</span>
+            <div class="jump-wrap">
+              <span>Go to:</span>
+              <input type="number" min="1" max="${list.length}" value="${state.currentIndex + 1}" onchange="jumpTo(this.value, ${list.length})" />
+            </div>
+          </div>
+
+          <div class="question-text">${q.q_en}</div>
+
+          <div class="options-list">${optionsHtml}</div>
+
+          <div class="solution-panel ${showSol ? "show" : ""}">
+            <div class="sol-header ${headerClass}">
+              <span>${statusTitle}</span>
+            </div>
+            <div class="sol-body">
+              <div>${q.sol_en}</div>
+              ${odiaHtml}
+            </div>
+          </div>
+
+          <div class="nav-footer">
+            <div class="nav-group">
+              <button type="button" class="btn" onclick="goPrev()" ${state.currentIndex === 0 ? "disabled" : ""}>← Previous</button>
+              <button type="button" class="btn btn-primary" onclick="goNext()" ${state.currentIndex === list.length - 1 ? "disabled" : ""}>Next →</button>
+            </div>
+            <div class="nav-group">
+              <button type="button" class="btn btn-ghost" onclick="toggleSol(${q.id})">${showSol ? "Hide Solution" : "View Solution"}</button>
+              <button type="button" class="btn" onclick="resetAll()">Reset</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      updateHeaderStats(list);
+    }
+
+    typeFilter.addEventListener("change", () => { state.currentIndex = 0; renderCard(); });
+    catFilter.addEventListener("change", () => { state.currentIndex = 0; renderCard(); });
+
+    // Keyboard shortcuts: Left/Right arrows for Prev/Next, A/B/C/D to answer
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      const list = getFiltered();
+      if (!list.length) return;
+      const q = list[state.currentIndex];
+      if (e.key === "ArrowRight") goNext();
+      else if (e.key === "ArrowLeft") goPrev();
+      else if (["a", "b", "c", "d"].includes(e.key.toLowerCase())) {
+        chooseOption(q.id, e.key.toUpperCase());
+      }
+    });
+
+    renderCard();
+  </script>
+</body>
+</html>
