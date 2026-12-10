@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nov 2026 Current Affairs — Interactive Quiz</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-text: #7f1d1d;
+      --odia-bg: #fffbeb;
+      --odia-border: #f59e0b;
+      --border: #e2e8f0;
+      --shadow: 0 20px 45px rgba(2, 6, 23, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans Oriya', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    /* Top Bar */
+    .top-header {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .top-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #c7d2fe, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .top-header p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Filter & Stats Strip */
+    .toolbar {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    select {
+      background: rgba(15, 23, 42, 0.75);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+    select:focus { border-color: #818cf8; }
+
+    .score-pills {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .pill.ok { background: rgba(22, 163, 74, 0.28); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.35); }
+    .pill.bad { background: rgba(220, 38, 38, 0.28); color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.35); }
+
+    /* Progress Bar */
+    .progress-container {
+      background: rgba(255, 255, 255, 0.14);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #38bdf8, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Main Question Card */
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.28s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .q-counter {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag.extra {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .jump-wrap {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .jump-wrap input {
+      width: 58px;
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Options Grid */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(3px);
+    }
+    .opt-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .opt-btn:hover .opt-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green-text);
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-badge {
+      background: var(--green);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red-text);
+      font-weight: 700;
+    }
+    .opt-btn.wrong .opt-badge {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Solution Panel */
+    .solution-panel {
+      display: none;
+      margin-top: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      animation: fadeSlide 0.25s ease;
+    }
+    .solution-panel.show { display: block; }
+
+    .sol-header {
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sol-header.right { background: #dcfce7; color: #14532d; }
+    .sol-header.wrong { background: #fee2e2; color: #7f1d1d; }
+    .sol-header.neutral { background: #e0e7ff; color: #1e3a8a; }
+
+    .sol-body {
+      padding: 15px 18px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    .odia-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: var(--odia-bg);
+      border-left: 4px solid var(--odia-border);
+      border-radius: 8px;
+      color: #451a03;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Bottom Navigation */
+    .nav-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-group { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--accent);
+      text-decoration: underline;
+      padding: 8px 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-card { padding: 20px 16px; }
+      .question-text { font-size: 1.08rem; }
+      .jump-wrap { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <h1>Nov 2026 Current Affairs — Practice Quiz</h1>
+      <p>One-by-One Interactive Mode • Click an option for instant Solution &amp; Important Odia Notes</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <select id="type-filter" title="Filter by Type">
+          <option value="ALL">All MCQs (142)</option>
+          <option value="Main MCQ">Main MCQs (132)</option>
+          <option value="Extra Fact MCQ">Extra Fact MCQs (10)</option>
+        </select>
+        <select id="cat-filter" title="Filter by Category">
+          <option value="ALL">All Categories</option>
+          <option value="Sports">Sports</option>
+          <option value="Index & Economy">Index &amp; Economy</option>
+          <option value="National & Schemes">National &amp; Schemes</option>
+          <option value="International & Summits">International &amp; Summits</option>
+          <option value="Defence & Space">Defence &amp; Space</option>
+          <option value="Environment & Culture">Environment &amp; Culture</option>
+          <option value="Appointment">Appointment</option>
+          <option value="Awards & Days">Awards &amp; Days</option>
+        </select>
+      </div>
+
+      <div class="score-pills">
+        <span class="pill" id="pill-prog">0 / 142</span>
+        <span class="pill ok" id="pill-correct">✓ 0</span>
+        <span class="pill bad" id="pill-wrong">✗ 0</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="card-mount"></div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 2,
+    "q_en": "SAMAVESH & e-Anudaan Portals Were Launched By Which Ministry?",
+    "options": {
+      "A": "M/o Electronics And IT",
+      "B": "M/o Social Justice & Empowerment",
+      "C": "Ministry Of Education",
+      "D": "M/o Rural Development"
+    },
+    "ans": "B",
+    "sol_en": "Launched by Union Minister Dr. Virendra Kumar (Ministry of Social Justice & Empowerment). SAMAVESH features AI chatbot 'Samajik Sahayak' via BHASHINI in 22 languages; e-Anudaan simplifies grant-in-aid processes for NGOs.",
+    "sol_or": "ସାମାଜିକ ନ୍ୟାୟ ଓ ସଶକ୍ତିକରଣ ମନ୍ତ୍ରୀ ଡକ୍ଟର ବୀରେନ୍ଦ୍ର କୁମାର SAMAVESH ଓ e-Anudaan ପୋର୍ଟାଲ ଲଞ୍ଚ କରିଛନ୍ତି। SAMAVESH ପୋର୍ଟାଲରେ BHASHINI ମାଧ୍ୟମରେ ୨୨ଟି ଭାଷାରେ ସୂଚନା ଦେବା ପାଇଁ 'ସାମାଜିକ ସହାୟକ' AI ଚାଟବଟ୍ ରହିଛି।"
+  },
+  {
+    "id": 2,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 4,
+    "q_en": "India Conducted Exercise 'SURYAKIRAN 2026' With Which Country?",
+    "options": {
+      "A": "Australia",
+      "B": "Nepal",
+      "C": "USA",
+      "D": "Egypt"
+    },
+    "ans": "B",
+    "sol_en": "Joint military exercise SURYAKIRAN 2026 between India and Nepal was held at Nepal Army Battle School, Saljhandi, Nepal.",
+    "sol_or": "ଭାରତ ଓ ନେପାଳ ସେନା ମଧ୍ୟରେ ଯୁଗ୍ମ ସମରାଭ୍ୟାସ 'ସୂର୍ଯ୍ୟକିରଣ ୨୦୨୬' ନେପାଳର ସାଲଝଣ୍ଡିସ୍ଥିତ ନେପାଳ ଆର୍ମି ବ୍ୟାଟେଲ୍ ସ୍କୁଲଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 3,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 5,
+    "q_en": "Who Scored The Fastest Double Century In Men's List A Cricket In 2026?",
+    "options": {
+      "A": "Rinku Singh",
+      "B": "Vaibhav Sooryavanshi",
+      "C": "Yashasvi Jaiswal",
+      "D": "Abhishek Sharma"
+    },
+    "ans": "B",
+    "sol_en": "India's Vaibhav Sooryavanshi scored the fastest double century in Men's List A cricket in 2026, smashing 204 runs off 53 balls against UAE.",
+    "sol_or": "ଭାରତୀୟ ବ୍ୟାଟର ବୈଭବ ସୂର୍ଯ୍ୟବଂଶୀ UAE ବିପକ୍ଷରେ ମାତ୍ର ୫୩ଟି ବଲରେ ୨୦୪ ରନ୍ କରି ପୁରୁଷ ଲିଷ୍ଟ-ଏ କ୍ରିକେଟରେ ଦ୍ରୁତତମ ଦ୍ୱିଶତକ ହାସଲ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 4,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 6,
+    "q_en": "Which Birth Anniversary Of Guru Nanak Dev Ji Was Celebrated In 2026?",
+    "options": {
+      "A": "555th",
+      "B": "556th",
+      "C": "557th",
+      "D": "558th"
+    },
+    "ans": "C",
+    "sol_en": "The 557th birth anniversary (Prakash Parv / Gurpurab) of Guru Nanak Dev Ji (founder of Sikhism, born 1469 at Rai Bhoi Ki Talwandi) was celebrated in 2026.",
+    "sol_or": "ଶିଖ ଧର୍ମର ପ୍ରତିଷ୍ଠାତା ଗୁରୁ ନାନକ ଦେବ ଜୀଙ୍କ (ଜନ୍ମ: ୧୪୬୯) ୫୫୭ତମ ଜୟନ୍ତୀ (ପ୍ରକାଶ ପର୍ବ) ୨୦୨୬ରେ ପାଳନ କରାଯାଇଛି।"
+  },
+  {
+    "id": 5,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 7,
+    "q_en": "How Many Islands Will Be Connected Under The PANI Project In Andaman And Nicobar Islands?",
+    "options": {
+      "A": "6",
+      "B": "7",
+      "C": "8",
+      "D": "10"
+    },
+    "ans": "C",
+    "sol_en": "Under the Port Alternative Network for Islands (PANI) project, 8 islands of Andaman & Nicobar (Diglipur, Mayabunder, Shaheed Dweep, Chowra, Teressa, Katchal, Nancowry, Little Nicobar) will be connected via undersea optical fibre cable originating from Puri, Odisha.",
+    "sol_or": "PANI ପ୍ରକଳ୍ପ ଅଧୀନରେ ଓଡ଼ିଶାର ପୁରୀରୁ ସମୁଦ୍ରତଳ ଅପ୍ଟିକାଲ୍ ଫାଇବର କେବୁଲ୍ ମାଧ୍ୟମରେ ଆଣ୍ଡାମାନ ଓ ନିକୋବରର ୮ଟି ଦ୍ୱୀପକୁ ସଂଯୋଗ କରାଯିବ।"
+  },
+  {
+    "id": 6,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 9,
+    "q_en": "What Is India's Rank In The Asia Power Index 2026?",
+    "options": {
+      "A": "4th",
+      "B": "3rd",
+      "C": "5th",
+      "D": "6th"
+    },
+    "ans": "B",
+    "sol_en": "India ranked 3rd (Score: 40.5) in the Asia Power Index 2026 released by Lowy Institute (Australia), behind 1. USA and 2. China.",
+    "sol_or": "ଅଷ୍ଟ୍ରେଲିଆର Lowy Institute ଦ୍ୱାରା ପ୍ରକାଶିତ ଏସିଆ ପାୱାର ଇଣ୍ଡେକ୍ସ ୨୦୨୬ରେ ଭାରତ (ସ୍କୋର: ୪୦.୫) USA ଓ ଚୀନ୍ ପରେ ୩ୟ ସ୍ଥାନରେ ରହିଛି।"
+  },
+  {
+    "id": 7,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 10,
+    "q_en": "Who Received The Global Peace Honour For Philanthropic Work Through His Foundation?",
+    "options": {
+      "A": "Sachin Tendulkar",
+      "B": "Virat Kohli",
+      "C": "M. S. Dhoni",
+      "D": "Kapil Dev"
+    },
+    "ans": "A",
+    "sol_en": "At Global Peace Honours 2026 (Gateway of India, Mumbai), Sachin Tendulkar was honoured for philanthropic work through his foundation (Sadhguru also received Global Peace Honour; B. Prabhakaran received National Peace Excellence Award).",
+    "sol_or": "ମୁମ୍ବାଇର ଗେଟୱେ ଅଫ୍ ଇଣ୍ଡିଆଠାରେ ଆୟୋଜିତ ଗ୍ଲୋବାଲ୍ ପିସ୍ ଅନର୍ସ ୨୦୨୬ରେ ସଚିନ ତେନ୍ଦୁଲକରଙ୍କୁ ତାଙ୍କ ଫାଉଣ୍ଡେସନର ଜନକଲ୍ୟାଣକାରୀ କାର୍ଯ୍ୟ ପାଇଁ ସମ୍ମାନିତ କରାଯାଇଛି।"
+  },
+  {
+    "id": 8,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 11,
+    "q_en": "Nayi Chetna 5.0 Is Related To Which Of The Following?",
+    "options": {
+      "A": "Digital Education",
+      "B": "Women Empowerment",
+      "C": "Child Nutrition",
+      "D": "Rural Housing"
+    },
+    "ans": "B",
+    "sol_en": "Launched by Rural Development Minister Shivraj Singh Chouhan with the theme 'From Access To Agency', Nayi Chetna 5.0 promotes gender equality, women's safety, and women empowerment.",
+    "sol_or": "ଗ୍ରାମ୍ୟ ଉନ୍ନୟନ ମନ୍ତ୍ରୀ ଶିବରାଜ ସିଂହ ଚୌହାନ ମହିଳା ସଶକ୍ତିକରଣ ଓ ଲିଙ୍ଗଗତ ସମାନତା ପାଇଁ 'ନୟୀ ଚେତନା ୫.୦' ଅଭିଯାନ ଆରମ୍ଭ କରିଛନ୍ତି (ଥିମ୍: 'From Access To Agency')।"
+  },
+  {
+    "id": 9,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 12,
+    "q_en": "Which Country Hosted COP31 International Climate Conference?",
+    "options": {
+      "A": "Türkiye",
+      "B": "Germany",
+      "C": "Japan",
+      "D": "France"
+    },
+    "ans": "A",
+    "sol_en": "COP31 (2026 UN Climate Change Conference) was hosted in Antalya, Türkiye (9–20 Nov 2026) under President Murat Kurum. COP32 will be hosted by Ethiopia.",
+    "sol_or": "COP31 ଅନ୍ତର୍ଜାତୀୟ ଜଳବାୟୁ ସମ୍ମିଳନୀ ତୁର୍କୀର ଆଣ୍ଟାଲିଆ (Antalya, Türkiye) ଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି। ଆଗାମୀ COP32 ଇଥିଓପିଆରେ ଅନୁଷ୍ଠିତ ହେବ।"
+  },
+  {
+    "id": 10,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 14,
+    "q_en": "Lonar Lake, Recognised As A Geological Heritage Site Recently, Located In Which State?",
+    "options": {
+      "A": "Gujarat",
+      "B": "Tamil Nadu",
+      "C": "Assam",
+      "D": "Maharashtra"
+    },
+    "ans": "D",
+    "sol_en": "Lonar Lake impact crater (Buldhana district, Maharashtra; 1.88 km diameter) was included in the Third 100 List of IUGS Geological Heritage Sites. (Earlier Indian sites: Mawmluh Cave in Meghalaya & Deccan Traps in Maharashtra).",
+    "sol_or": "ମହାରାଷ୍ଟ୍ରର ବୁଲଢାଣା ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ ଉଲ୍କାପିଣ୍ଡ ସୃଷ୍ଟ 'ଲୋନାର ହ୍ରଦ' କୁ IUGSର ବିଶ୍ୱ ଭୂତାତ୍ତ୍ୱିକ ଐତିହ୍ୟ ସ୍ଥଳ ତାଲିକାରେ ସାମିଲ କରାଯାଇଛି।"
+  },
+  {
+    "id": 11,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 15,
+    "q_en": "Which Train Was Jointly Flagged Off By India & Nepal On Nov 2026?",
+    "options": {
+      "A": "Mithila Express",
+      "B": "Saryu-Kamala Express",
+      "C": "Maitri Express",
+      "D": "Janaki Express"
+    },
+    "ans": "B",
+    "sol_en": "Indian PM Narendra Modi and Nepal PM Balendra Shah jointly flagged off the 'Saryu-Kamala Express' connecting Ayodhya Cantt (UP, India) and Janakpur Dham (Nepal).",
+    "sol_or": "ପ୍ରଧାନମନ୍ତ୍ରୀ ନରେନ୍ଦ୍ର ମୋଦୀ ଓ ନେପାଳ ପ୍ରଧାନମନ୍ତ୍ରୀ ବାଲେନ୍ଦ୍ର ଶାହ ମିଳିତ ଭାବେ ଅଯୋଧ୍ୟା କ୍ୟାଣ୍ଟରୁ ଜନକପୁର ଧାମ ପର୍ଯ୍ୟନ୍ତ 'ସରୟୁ-କମଳା ଏକ୍ସପ୍ରେସ'ର ଶୁଭାରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 12,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 16,
+    "q_en": "Who Has Been Appointed To The UN 10-Member Group On Science And Technology For SDGs From India?",
+    "options": {
+      "A": "Ajay Kumar Sood",
+      "B": "K. VijayRaghavan",
+      "C": "Shekhar C. Mande",
+      "D": "Abhay Karandikar"
+    },
+    "ans": "C",
+    "sol_en": "UN Secretary-General António Guterres appointed Shekhar C. Mande from India to the 10-Member Group on Science, Technology and Innovation for SDGs (2026–2028 term).",
+    "sol_or": "ମିଳିତ ଜାତିସଂଘ ମହାସଚିବ ଆଣ୍ଟୋନିଓ ଗୁଟେରସ୍ ୨୦୨୬–୨୦୨୮ ଅବଧି ପାଇଁ ଭାରତର ଶେଖର ସି. ମାଣ୍ଡେଙ୍କୁ SDG ବିଜ୍ଞାନ ଓ ପ୍ରଯୁକ୍ତିବିଦ୍ୟା ଗୋଷ୍ଠୀରେ ନିଯୁକ୍ତ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 13,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 17,
+    "q_en": "Who Won The First Rank In The Best Dairy Farmer Category At National Gopal Ratna Award 2026?",
+    "options": {
+      "A": "Odedra Rajshibhai",
+      "B": "Muralidharan Nair",
+      "C": "Madan Mohan Yadav",
+      "D": "Sagar Singh Rawat"
+    },
+    "ans": "B",
+    "sol_en": "Muralidharan Nair (Kerala) won 1st rank (₹5 lakh prize) in Best Dairy Farmer at National Gopal Ratna Award 2026 in Patna under Rashtriya Gokul Mission. Best Dairy Cooperative: TND 93 Thatchur MPCS (Tamil Nadu); Best AIT: Subhankar Nandi (West Bengal).",
+    "sol_or": "ପାଟନାଠାରେ ପ୍ରଦାନ କରାଯାଇଥିବା ଜାତୀୟ ଗୋପାଳ ରତ୍ନ ପୁରସ୍କାର ୨୦୨୬ରେ କେରଳର ମୁରଲୀଧରନ ନାୟାର ଶ୍ରେଷ୍ଠ ଦୁଗ୍ଧ ଚାଷୀ ଭାବେ ପ୍ରଥମ ସ୍ଥାନ (₹୫ ଲକ୍ଷ ପୁରସ୍କାର) ପାଇଛନ୍ତି।"
+  },
+  {
+    "id": 14,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 18,
+    "q_en": "What Is The Name Of The Botswana-Born Female Cheetah That Gave Birth To Four Cubs In November 2026?",
+    "options": {
+      "A": "KOMG 2",
+      "B": "KOMG 3",
+      "C": "Aasha",
+      "D": "Gamini"
+    },
+    "ans": "B",
+    "sol_en": "Botswana-born female cheetah 'KOMG 3' gave birth to four cubs at Kuno National Park, Madhya Pradesh in November 2026.",
+    "sol_or": "ମଧ୍ୟପ୍ରଦେଶର କୁନୋ ଜାତୀୟ ଉଦ୍ୟାନରେ ବୋତସ୍ୱାନାରୁ ଆସିଥିବା ମାଈ ଚିତା 'KOMG 3' ନଭେମ୍ବର ୨୦୨୬ରେ ୪ଟି ଶାବକଙ୍କୁ ଜନ୍ମ ଦେଇଛି।"
+  },
+  {
+    "id": 15,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 19,
+    "q_en": "Which Institute Developed India's First Indigenous H5N1 Bird Flu Vaccine For Chickens?",
+    "options": {
+      "A": "ICAR-NIHSAD",
+      "B": "ICAR-IARI",
+      "C": "NCDC",
+      "D": "NIV Pune"
+    },
+    "ans": "A",
+    "sol_en": "Developed by ICAR-National Institute of High Security Animal Diseases (ICAR-NIHSAD), Bhopal and launched by Agriculture Minister Shivraj Singh Chouhan to protect poultry against Avian Influenza (H5N1).",
+    "sol_or": "ଭୋପାଳସ୍ଥିତ ICAR-NIHSAD କୁକୁଡ଼ାମାନଙ୍କୁ ବାର୍ଡ ଫ୍ଲୁ (H5N1) ରୁ ରକ୍ଷା କରିବା ପାଇଁ ଭାରତର ପ୍ରଥମ ସ୍ୱଦେଶୀ ଟିକା ବିକଶିତ କରିଛି।"
+  },
+  {
+    "id": 16,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 20,
+    "q_en": "Where Was The 1st SCO Civilisational Dialogue Forum Held In 2026?",
+    "options": {
+      "A": "Mumbai",
+      "B": "Pune",
+      "C": "New Delhi",
+      "D": "Varanasi"
+    },
+    "ans": "C",
+    "sol_en": "Inaugurated by PM Narendra Modi at Purana Qila, New Delhi, based on the principle 'Vasudhaiva Kutumbakam'. (2026 SCO Summit was hosted by Kyrgyzstan).",
+    "sol_or": "ନୂଆଦିଲ୍ଲୀର ପୁରୁଣା କିଲ୍ଲାଠାରେ ପ୍ରଧାନମନ୍ତ୍ରୀ ମୋଦୀ 'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ନୀତି ଆଧାରରେ ପ୍ରଥମ SCO ସଭ୍ୟତା ସଂବାଦ ମଞ୍ଚର ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 17,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 21,
+    "q_en": "Exercise Sahayata Setu 2026 Was Conducted At Which Air Force Station?",
+    "options": {
+      "A": "Jodhpur",
+      "B": "Gwalior",
+      "C": "Agra",
+      "D": "Jamnagar"
+    },
+    "ans": "D",
+    "sol_en": "Multinational HADR exercise 'Sahayata Setu 2026' was organised by the Indian Air Force (17–19 Nov) at Air Force Station, Jamnagar, Gujarat (Chief Guest: CDS Gen. N. S. Raja Subramani).",
+    "sol_or": "ଭାରତୀୟ ବାୟୁସେନା ଦ୍ୱାରା ଗୁଜରାଟର ଜାମନଗର ବାୟୁସେନା ଷ୍ଟେସନଠାରେ ବହୁରାଷ୍ଟ୍ରୀୟ ବିପର୍ଯ୍ୟୟ ସହାୟତା ଅଭ୍ୟାସ 'ସହାୟତା ସେତୁ ୨୦୨୬' ଆୟୋଜିତ ହୋଇଛି।"
+  },
+  {
+    "id": 18,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 22,
+    "q_en": "Which Assamese Film Won The Best Film Award At The Las Vegas Indie Awards 2026?",
+    "options": {
+      "A": "Bhaimon Da",
+      "B": "Adishakti",
+      "C": "Village Rockstars",
+      "D": "Bulbul Can Sing"
+    },
+    "ans": "B",
+    "sol_en": "Assamese film 'Adishakti', directed by Bitopan Kashyap, won Best Film at the Las Vegas Indie Awards 2026.",
+    "sol_or": "ବିତୋପନ୍ କାଶ୍ୟପଙ୍କ ନିର୍ଦ୍ଦେଶିତ ଅସମୀୟ ଚଳଚ୍ଚିତ୍ର 'ଆଦିଶକ୍ତି' (Adishakti) ଲାସ୍ ଭେଗାସ୍ ଇଣ୍ଡି ଆୱାର୍ଡସ୍ ୨୦୨୬ରେ ଶ୍ରେଷ୍ଠ ଚଳଚ୍ଚିତ୍ର ପୁରସ୍କାର ଜିତିଛି।"
+  },
+  {
+    "id": 19,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 23,
+    "q_en": "Which Film Won The Best Film Award At The Dadasaheb Phalke International Film Festival Awards (DIFFA) 2026?",
+    "options": {
+      "A": "Dhurandhar",
+      "B": "Saiyaara",
+      "C": "Kantara: Chapter 1",
+      "D": "Chhaava"
+    },
+    "ans": "A",
+    "sol_en": "At DIFFA 2026 (Mumbai): Best Film = 'Dhurandhar' (Director: Aditya Dhar; Best Actor: Ranveer Singh); Best Actress = Aneet Padda (Saiyaara); International Artist of the Year = Taylor Swift; Dadasaheb Phalke Award 2026 (for 2024) = Anant Nag.",
+    "sol_or": "DIFFA ୨୦୨୬ରେ 'ଧୁରନ୍ଧର' ଶ୍ରେଷ୍ଠ ଚଳଚ୍ଚିତ୍ର, ରଣବୀର ସିଂହ ଶ୍ରେଷ୍ଠ ଅଭିନେତା ଏବଂ ଅନୀତ୍ ପଡ୍ଡା ଶ୍ରେଷ୍ଠ ଅଭିନେତ୍ରୀ ପୁରସ୍କାର ଜିତିଛନ୍ତି। (ଦାଦାସାହେବ ଫାଲକେ ପୁରସ୍କାର: ଅନନ୍ତ ନାଗ)।"
+  },
+  {
+    "id": 20,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 24,
+    "q_en": "Where Did The Indian Air Force Organise Air Festival 2026?",
+    "options": {
+      "A": "Pune",
+      "B": "New Delhi",
+      "C": "Bengaluru",
+      "D": "Nagpur"
+    },
+    "ans": "D",
+    "sol_en": "Indian Air Force organised Air Festival 2026 at Vayusena Nagar, Nagpur, Maharashtra, featuring Su-30 MKI displays.",
+    "sol_or": "ମହାରାଷ୍ଟ୍ରର ନାଗପୁରସ୍ଥିତ ବାୟୁସେନା ନଗରଠାରେ ଭାରତୀୟ ବାୟୁସେନା 'ଏୟାର ଫେଷ୍ଟ ୨୦୨୬' ଆୟୋଜନ କରିଛି।"
+  },
+  {
+    "id": 21,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 25,
+    "q_en": "Who Has Been Awarded The Indira Gandhi Prize For Peace 2025?",
+    "options": {
+      "A": "Graça Machel",
+      "B": "Ellen Johnson Sirleaf",
+      "C": "Malala Yousafzai",
+      "D": "Michelle Bachelet"
+    },
+    "ans": "A",
+    "sol_en": "Mozambican human rights activist Graça Machel was awarded the Indira Gandhi Prize for Peace, Disarmament and Development 2025 (₹1 Crore prize by Indira Gandhi Memorial Trust).",
+    "sol_or": "ମୋଜାମ୍ବିକର ମାନବାଧିକାର କର୍ମୀ ଗ୍ରାସା ମାଶେଲଙ୍କୁ ଶାନ୍ତି, ନିରସ୍ତ୍ରୀକରଣ ଓ ବିକାଶ ପାଇଁ ୨୦୨୫ ଇନ୍ଦିରା ଗାନ୍ଧୀ ପୁରସ୍କାର (₹୧ କୋଟି) ପ୍ରଦାନ କରାଯାଇଛି।"
+  },
+  {
+    "id": 22,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 26,
+    "q_en": "Where Was The 4th India–Japan 2+2 Ministerial Meeting 2026 Held?",
+    "options": {
+      "A": "New Delhi",
+      "B": "Tokyo",
+      "C": "Osaka",
+      "D": "Mumbai"
+    },
+    "ans": "B",
+    "sol_en": "Held in Tokyo, Japan with Defence Minister Rajnath Singh & EAM Dr. S. Jaishankar. Outcomes: UNICORN antenna transfer agreement, Japan-India AI Cooperation Initiative (JAI), and celebrating 2027 as 'India–Japan Year of Shared Horizons' (75th anniversary).",
+    "sol_or": "ଜାପାନର ଟୋକିଓଠାରେ ୪ର୍ଥ ଭାରତ–ଜାପାନ ୨+୨ ମନ୍ତ୍ରୀସ୍ତରୀୟ ବୈଠକ ଅନୁଷ୍ଠିତ ହୋଇଛି, ଯେଉଁଥିରେ UNICORN ଆଣ୍ଟେନା ଚୁକ୍ତି ସ୍ୱାକ୍ଷରିତ ହୋଇଛି।"
+  },
+  {
+    "id": 23,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 27,
+    "q_en": "Who Has Been Appointed As The New President Of FICCI For 2026–27?",
+    "options": {
+      "A": "Anant Goenka",
+      "B": "Puneet Dalmia",
+      "C": "Shreevar Kheruka",
+      "D": "Vijay Sankar"
+    },
+    "ans": "D",
+    "sol_en": "Vijay Sankar was appointed as the President of FICCI (Federation of Indian Chambers of Commerce and Industry, founded 1927, HQ New Delhi) for 2026–27.",
+    "sol_or": "ବିଜୟ ଶଙ୍କର ୨୦୨୬–୨୭ ପାଇଁ FICCI (ମୁଖ୍ୟାଳୟ: ନୂଆଦିଲ୍ଲୀ) ର ନୂଆ ଅଧ୍ୟକ୍ଷ ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 24,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 28,
+    "q_en": "Which Country Hosted The 33rd Asia-Pacific Economic Cooperation (APEC) 2026 Summit?",
+    "options": {
+      "A": "Japan",
+      "B": "South Korea",
+      "C": "China",
+      "D": "Vietnam"
+    },
+    "ans": "C",
+    "sol_en": "The 33rd APEC Summit 2026 was hosted in Shenzhen, China (Theme: 'Building An Asia-Pacific Community To Prosper Together'), alongside the Shenzhen Trilateral Summit (Xi Jinping, Donald Trump, Vladimir Putin).",
+    "sol_or": "୩୩ତମ APEC ଶିଖର ସମ୍ମିଳନୀ ୨୦୨୬ ଚୀନର ଶେନଜେନଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି। (୨୦୨୭ ଆୟୋଜକ ଦେଶ: ଭିଏତନାମ; ଭାରତ APECର ସଦସ୍ୟ ନୁହେଁ)।"
+  },
+  {
+    "id": 25,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 30,
+    "q_en": "Swami Vivekananda Yuva Sashaktikaran Yojana Is Associated With Which State?",
+    "options": {
+      "A": "Bihar",
+      "B": "Uttar Pradesh",
+      "C": "Madhya Pradesh",
+      "D": "Rajasthan"
+    },
+    "ans": "B",
+    "sol_en": "Launched in 2021 by Uttar Pradesh to provide free digital devices to youth for education; in 2026–27, 25 lakh additional tablets are being provided.",
+    "sol_or": "ଯୁବପିଢ଼ିଙ୍କୁ ମାଗଣା ଡିଜିଟାଲ୍ ଡିଭାଇସ୍ ଯୋଗାଇବା ପାଇଁ ଉତ୍ତରପ୍ରଦେଶ ସରକାର 'ସ୍ୱାମୀ ବିବେକାନନ୍ଦ ଯୁବ ସଶକ୍ତିକରଣ ଯୋଜନା' ଚଳାଉଛନ୍ତି।"
+  },
+  {
+    "id": 26,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 31,
+    "q_en": "What Is India's Rank In The Global Climate Risk Index 2027?",
+    "options": {
+      "A": "12th",
+      "B": "15th",
+      "C": "18th",
+      "D": "21st"
+    },
+    "ans": "A",
+    "sol_en": "Released by Germanwatch during COP31: India ranked 12th (for 2025 data; Jamaica 1st, Sri Lanka 2nd) and 10th in the long-term ranking (1996–2025; Dominica 1st).",
+    "sol_or": "Germanwatch ଦ୍ୱାରା ପ୍ରକାଶିତ ବିଶ୍ୱ ଜଳବାୟୁ ବିପଦ ସୂଚକାଙ୍କ ୨୦୨୭ରେ ଭାରତ ୧୨ତମ ସ୍ଥାନରେ ଅଛି (ଜାମାଇକା ୧ମ)।"
+  },
+  {
+    "id": 27,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 32,
+    "q_en": "Which Country Suggested The Name 'Akvan' For The Cyclone?",
+    "options": {
+      "A": "India",
+      "B": "Bangladesh",
+      "C": "Iran",
+      "D": "Pakistan"
+    },
+    "ans": "C",
+    "sol_en": "Iran suggested the name 'Akvan' for the 2026 tropical cyclone formed over the Bay of Bengal affecting Andhra Pradesh and Odisha.",
+    "sol_or": "ବଙ୍ଗୋପସାଗରରେ ସୃଷ୍ଟି ହୋଇଥିବା ଘୂର୍ଣ୍ଣିବାତ୍ୟା 'ଅକୱାନ୍' (Akvan) ର ନାମକରଣ ଇରାନ କରିଛି।"
+  },
+  {
+    "id": 28,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 33,
+    "q_en": "Who Has Been Appointed As The Next Chief Economist Of The Asian Development Bank (ADB)?",
+    "options": {
+      "A": "Albert Park",
+      "B": "Karthik Muralidharan",
+      "C": "Masato Kanda",
+      "D": "Ajay Banga"
+    },
+    "ans": "B",
+    "sol_en": "Indian-origin economist Karthik Muralidharan was appointed as the next Chief Economist of ADB (HQ: Manila, Philippines; President: Masato Kanda), assuming office on 1 July 2027.",
+    "sol_or": "ଭାରତୀୟ ବଂଶୋଦ୍ଭବ ଅର୍ଥନୀତିଜ୍ଞ କାର୍ତ୍ତିକ ମୁରଲୀଧରନ ଏସୀୟ ବିକାଶ ବ୍ୟାଙ୍କ (ADB, ମୁଖ୍ୟାଳୟ: ମାନିଲା) ର ପରବର୍ତ୍ତୀ ମୁଖ୍ୟ ଅର୍ଥନୀତିଜ୍ଞ ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 29,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 34,
+    "q_en": "Who Won The 77th National Book Award 2026 For Fiction?",
+    "options": {
+      "A": "Hannah Lillith Assadi",
+      "B": "Brenda Hillman",
+      "C": "Abdelrahman ElGendy",
+      "D": "Samar Yazbek"
+    },
+    "ans": "A",
+    "sol_en": "American novelist Hannah Lillith Assadi won the 77th National Book Award 2026 for Fiction for her novel 'Paradiso 17' (awarded by National Book Foundation, USA).",
+    "sol_or": "ଆମେରିକୀୟ ଔପନ୍ୟାସିକା ହାନ୍ନା ଲିଲିଥ୍ ଆସାଦି ତାଙ୍କର ଉପନ୍ୟାସ 'Paradiso 17' ପାଇଁ ୭୭ତମ ନ୍ୟାସନାଲ ବୁକ୍ ଆୱାର୍ଡ ୨୦୨୬ ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 30,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 35,
+    "q_en": "What Is The Name Of India's First AI Cybersecurity Lab Dedicated To The Financial Sector?",
+    "options": {
+      "A": "AI Suraksha",
+      "B": "Cyber Rakshak",
+      "C": "Bharat AI Shield",
+      "D": "AI Kavach"
+    },
+    "ans": "D",
+    "sol_en": "Launched by IIT Kanpur and Bharat1.ai under the IndiaAI Mission, 'AI Kavach' is India's first AI cybersecurity lab dedicated to the BFSI sector.",
+    "sol_or": "IIT କାନପୁର ଓ Bharat1.ai ଦ୍ୱାରା ବ୍ୟାଙ୍କିଙ୍ଗ୍ ଓ ଆର୍ଥିକ କ୍ଷେତ୍ରର ସାଇବର ସୁରକ୍ଷା ପାଇଁ ଭାରତର ପ୍ରଥମ AI ସାଇବର ସିକ୍ୟୁରିଟି ଲ୍ୟାବ୍ 'AI Kavach' ଲଞ୍ଚ ହୋଇଛି।"
+  },
+  {
+    "id": 31,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 36,
+    "q_en": "Rani Lakshmibai's 198th Birth Anniversary Observed On Which Date?",
+    "options": {
+      "A": "17 November 2026",
+      "B": "18 November 2026",
+      "C": "19 November 2026",
+      "D": "20 November 2026"
+    },
+    "ans": "C",
+    "sol_en": "Rani Lakshmibai (Manikarnika Tambe, born 19 Nov 1828 in Varanasi) had her 198th birth anniversary observed on 19 November 2026.",
+    "sol_or": "୧୮୨୮ ମସିହା ନଭେମ୍ବର ୧୯ରେ ଜନ୍ମଗ୍ରହଣ କରିଥିବା ଝାନ୍ସୀ ରାଣୀ ଲକ୍ଷ୍ମୀବାଈଙ୍କ ୧୯୮ତମ ଜୟନ୍ତୀ ୧୯ ନଭେମ୍ବର ୨୦୨୬ରେ ପାଳିତ ହୋଇଛି।"
+  },
+  {
+    "id": 32,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 37,
+    "q_en": "Which Song Became The First Tamil Song To Receive A Grammy Nomination?",
+    "options": {
+      "A": "Varuvaaiy",
+      "B": "Enjoy Enjaami",
+      "C": "Why This Kolaveri Di",
+      "D": "Munbe Vaa"
+    },
+    "ans": "A",
+    "sol_en": "'Varuvaaiy' sung by Subhiksha Rangarajan (Susha) became the first Tamil song ever nominated for a Grammy (Best Global Music Performance category at the 69th Grammy Awards).",
+    "sol_or": "ସୁଭିକ୍ଷା ରଙ୍ଗରାଜନଙ୍କ ଦ୍ୱାରା ଗୀତ 'Varuvaaiy' ଗ୍ରାମୀ ପୁରସ୍କାର ପାଇଁ ମନୋନୀତ ହେବାରେ ପ୍ରଥମ ତାମିଲ ଗୀତ ହୋଇଛି।"
+  },
+  {
+    "id": 33,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 38,
+    "q_en": "Which Country's LineShine Supercomputer Retained The World No. 1 Position In November 2026?",
+    "options": {
+      "A": "India",
+      "B": "Japan",
+      "C": "China",
+      "D": "Germany"
+    },
+    "ans": "C",
+    "sol_en": "In TOP500 Supercomputer Rankings (Nov 2026): 1. LineShine (China), 2. El Capitan (USA), 3. Frontier (USA). Top from India: Shakti CLOUD (Mumbai, 35th), PARAM KAVERI (152nd), AIRAWAT-PSAI (226th).",
+    "sol_or": "TOP500 ସୁପରକମ୍ପ୍ୟୁଟର ରାଙ୍କିଙ୍ଗ୍ ୨୦୨୬ରେ ଚୀନର 'LineShine' ବିଶ୍ୱର ନଂ-୧ ସ୍ଥାନ ବଜାୟ ରଖିଛି। ଭାରତର 'Shakti CLOUD' ୩୫ତମ ସ୍ଥାନରେ ଅଛି।"
+  },
+  {
+    "id": 34,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 39,
+    "q_en": "Which City Became India's First MCR2030 Resilience Hub?",
+    "options": {
+      "A": "Ahmedabad",
+      "B": "Surat",
+      "C": "Vadodara",
+      "D": "GIFT City"
+    },
+    "ans": "D",
+    "sol_en": "Gujarat International Finance Tec-City (GIFT City, Gandhinagar) was recognised by UNDRR as India's first Making Cities Resilient 2030 (MCR2030) Resilience Hub.",
+    "sol_or": "ଗୁଜରାଟର ଗାନ୍ଧୀନଗରସ୍ଥିତ GIFT City କୁ UNDRR ଦ୍ୱାରା ଭାରତର ପ୍ରଥମ 'MCR2030 Resilience Hub' ଭାବେ ମାନ୍ୟତା ମିଳିଛି।"
+  },
+  {
+    "id": 35,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 40,
+    "q_en": "Which Country Hosted The 7th Quad Summit 2026?",
+    "options": {
+      "A": "India",
+      "B": "Philippines",
+      "C": "Japan",
+      "D": "Australia"
+    },
+    "ans": "B",
+    "sol_en": "The 7th Quad Summit 2026 was hosted in Manila, Philippines (attended by PM Modi). Quad (est. 2007) comprises India, USA, Japan, and Australia.",
+    "sol_or": "୭ମ କ୍ୱାଡ୍ (QUAD) ଶିଖର ସମ୍ମିଳନୀ ୨୦୨୬ ଫିଲିପାଇନ୍ସର ରାଜଧାନୀ ମାନିଲାଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 36,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 41,
+    "q_en": "Which Country Will Host 1st Quad Business Leaders' Forum In 2027?",
+    "options": {
+      "A": "Japan",
+      "B": "Australia",
+      "C": "India",
+      "D": "United States"
+    },
+    "ans": "C",
+    "sol_en": "India will host the inaugural (1st edition) Quad Business Leaders' Forum (QBLF) in 2027 in Mumbai, Maharashtra.",
+    "sol_or": "୨୦୨୭ରେ ପ୍ରଥମ କ୍ୱାଡ୍ ବିଜନେସ୍ ଲିଡର୍ସ ଫୋରମ୍ (QBLF) ଭାରତର ମୁମ୍ବାଇଠାରେ ଅନୁଷ୍ଠିତ ହେବ।"
+  },
+  {
+    "id": 37,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 42,
+    "q_en": "Which Country Won The 2026 SAFF Championship Title?",
+    "options": {
+      "A": "India",
+      "B": "Bangladesh",
+      "C": "Bhutan",
+      "D": "Pakistan"
+    },
+    "ans": "A",
+    "sol_en": "India won its 10th SAFF Championship title in Dhaka, Bangladesh, defeating Pakistan in the final. Best Player & Top Scorer: Suhail Ahmad Bhat (India, 4 goals); Best Goalkeeper: Arsh Anwer Shaikh.",
+    "sol_or": "ବାଂଲାଦେଶର ଢାକାଠାରେ ଅନୁଷ୍ଠିତ SAFF ଚାମ୍ପିଅନସିପ୍ ୨୦୨୬ ଫାଇନାଲରେ ଭାରତ ପାକିସ୍ତାନକୁ ହରାଇ ୧୦ମ ଥର ପାଇଁ ଚାମ୍ପିଅନ୍ ହୋଇଛି।"
+  },
+  {
+    "id": 38,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 43,
+    "q_en": "Which Indian Organisation Won The Earthshot Prize 2026 In The 'Clean Our Air' Category?",
+    "options": {
+      "A": "Tata Motors",
+      "B": "Mahindra Last Mile Mobility",
+      "C": "Ola Electric",
+      "D": "Ather Energy"
+    },
+    "ans": "B",
+    "sol_en": "Hosted in Mumbai, the Earthshot Prize 2026 (£1 million each) awarded Mahindra Last Mile Mobility (India) in 'Clean Our Air'. Other winners: Bhutan (Protect & Restore Nature), Niue Ocean Wide Trust (Revive Our Oceans), PFAS-Free France (Waste-Free World), Ørsted/Denmark (Fix Our Climate).",
+    "sol_or": "ମୁମ୍ବାଇଠାରେ ଆୟୋଜିତ Earthshot Prize 2026ରେ ଭାରତର 'Mahindra Last Mile Mobility' କୁ 'Clean Our Air' ବର୍ଗରେ £୧ ମିଲିୟନ୍ ପୁରସ୍କାର ମିଳିଛି।"
+  },
+  {
+    "id": 39,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 45,
+    "q_en": "Exercise JAIMEX-26 Conducted Between India And Which Country?",
+    "options": {
+      "A": "South Korea",
+      "B": "Japan",
+      "C": "Indonesia",
+      "D": "France"
+    },
+    "ans": "B",
+    "sol_en": "Japan-India Maritime Exercise (JAIMEX-26) was held off Honshu Island, Japan (13–14 Nov), with INS Sahyadri participating from India.",
+    "sol_or": "ଜାପାନର ହୋନଶୁ ଦ୍ୱୀପ ନିକଟରେ ଭାରତ ଓ ଜାପାନ ମଧ୍ୟରେ 'JAIMEX-26' ନୌସେନା ଅଭ୍ୟାସ ଅନୁଷ୍ଠିତ ହୋଇଛି, ଯେଉଁଥିରେ INS ସହ୍ୟାଦ୍ରି ଅଂଶଗ୍ରହଣ କରିଥିଲା।"
+  },
+  {
+    "id": 40,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 46,
+    "q_en": "Who Has Been Elected To The Member Of ISSF Athletes Committee?",
+    "options": {
+      "A": "Anjum Moudgil",
+      "B": "Sift Kaur Samra",
+      "C": "Heena Sidhu",
+      "D": "Manu Bhaker"
+    },
+    "ans": "D",
+    "sol_en": "Double Olympic medallist shooter Manu Bhaker has been elected as a member of the International Shooting Sport Federation (ISSF) Athletes Committee.",
+    "sol_or": "ଦୁଇଥର ଅଲିମ୍ପିକ୍ ପଦକ ବିଜେତା ସୁଟର ମନୁ ଭାକର ଆନ୍ତର୍ଜାତୀୟ ସୁଟିଂ ସ୍ପୋର୍ଟ ଫେଡେରେସନ୍ (ISSF) ଆଥଲେଟ୍ସ କମିଟିର ସଦସ୍ୟ ଭାବେ ନିର୍ବାଚିତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 41,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 47,
+    "q_en": "Which Country Has Been Re-elected To The International Telecommunication Union (ITU) Council?",
+    "options": {
+      "A": "Australia",
+      "B": "India",
+      "C": "Japan",
+      "D": "South Korea"
+    },
+    "ans": "B",
+    "sol_en": "India was re-elected to the ITU Council for the 2027–2030 term during the ITU Plenipotentiary Conference 2026 (PP-26) in Doha, Qatar. (ITU HQ: Geneva, Switzerland).",
+    "sol_or": "କତାରର ଦୋହାଠାରେ ଅନୁଷ୍ଠିତ ITU ସମ୍ମିଳନୀରେ ଭାରତ ୨୦୨୭–୨୦୩୦ ଅବଧି ପାଇଁ ପୁନର୍ବାର ITU କାଉନସିଲକୁ ନିର୍ବାଚିତ ହୋଇଛି।"
+  },
+  {
+    "id": 42,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 48,
+    "q_en": "Which Institution Performed India's First Open Fetal Surgery To Repair A Spinal Defect?",
+    "options": {
+      "A": "AIIMS New Delhi",
+      "B": "PGIMER Chandigarh",
+      "C": "JIPMER Puducherry",
+      "D": "AIIMS Rishikesh"
+    },
+    "ans": "A",
+    "sol_en": "AIIMS New Delhi successfully performed India's first open fetal surgery to repair a severe spinal defect in an unborn baby.",
+    "sol_or": "AIIMS ନୂଆଦିଲ୍ଲୀର ଡାକ୍ତରମାନେ ଗର୍ଭସ୍ଥ ଶିଶୁର ମେରୁଦଣ୍ଡ ଜନିତ ତ୍ରୁଟି ସୁଧାରିବା ପାଇଁ ଭାରତର ପ୍ରଥମ 'Open Fetal Surgery' ସଫଳତାର ସହ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 43,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 49,
+    "q_en": "Who Has Been Appointed As The Chairperson Of India's National Sports Board (NSB)?",
+    "options": {
+      "A": "Devesh Chaturvedi",
+      "B": "Pushpendra Kumar Garg",
+      "C": "Randhir Singh",
+      "D": "Anurag Thakur"
+    },
+    "ans": "A",
+    "sol_en": "Devesh Chaturvedi was appointed Chairperson of the National Sports Board (NSB), established under the National Sports Governance Act, 2025.",
+    "sol_or": "ଦେବେଶ ଚତୁର୍ବେଦୀ ଜାତୀୟ କ୍ରୀଡ଼ା ବୋର୍ଡ (NSB) ର ଅଧ୍ୟକ୍ଷ ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 44,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 50,
+    "q_en": "Who Has Been Reappointed As The ICC Chairman?",
+    "options": {
+      "A": "Tavengwa Mukuhlani",
+      "B": "Jay Shah",
+      "C": "Greg Barclay",
+      "D": "Roger Twose"
+    },
+    "ans": "B",
+    "sol_en": "Jay Shah has been reappointed as Chairman of the International Cricket Council (ICC, HQ: Dubai). Deputy Chairman: Tavengwa Mukuhlani.",
+    "sol_or": "ଜୟ ଶାହ ଆନ୍ତର୍ଜାତୀୟ କ୍ରିକେଟ୍ ପରିଷଦ (ICC, ମୁଖ୍ୟାଳୟ: ଦୁବାଇ) ର ଅଧ୍ୟକ୍ଷ ଭାବେ ପୁନଃନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 45,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 51,
+    "q_en": "Who Won The Kumamoto Masters Japan 2026 Men's Singles Title?",
+    "options": {
+      "A": "Kidambi Srikanth",
+      "B": "HS Prannoy",
+      "C": "Satwiksairaj Rankireddy",
+      "D": "Lakshya Sen"
+    },
+    "ans": "D",
+    "sol_en": "Lakshya Sen became the first Indian to win the Kumamoto Masters Japan (Badminton) Men's Singles title, defeating Koki Watanabe (Japan).",
+    "sol_or": "ଲକ୍ଷ୍ୟ ସେନ୍ ଜାପାନର କୋକି ୱାତାନାବେଙ୍କୁ ହରାଇ 'କୁମାମୋଟୋ ମାଷ୍ଟର୍ସ ଜାପାନ ୨୦୨୬' ବ୍ୟାଡମିଣ୍ଟନ୍ ଟାଇଟଲ୍ ଜିତିବାରେ ପ୍ରଥମ ଭାରତୀୟ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 46,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 52,
+    "q_en": "Which State Will Host The 8th Khelo India Youth Games 2026?",
+    "options": {
+      "A": "Bihar",
+      "B": "Telangana",
+      "C": "Maharashtra",
+      "D": "Rajasthan"
+    },
+    "ans": "B",
+    "sol_en": "Telangana will host the 8th Khelo India Youth Games 2026. Mascot: 'Neelamani'; Tagline: 'Khel Ka Junoon, Telangana Ki Jaan Aur Pehchaan'.",
+    "sol_or": "ତେଲେଙ୍ଗାନା ୮ମ 'ଖେଲୋ ଇଣ୍ଡିଆ ୟୁଥ୍ ଗେମ୍ସ ୨୦୨୬' ଆୟୋଜନ କରିବ, ଯାହାର ମାସ୍କଟ୍ ନାମ 'ନୀଳମଣି' (Neelamani) ରଖାଯାଇଛି।"
+  },
+  {
+    "id": 47,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 54,
+    "q_en": "Who Has Won 'Booker Prize 2026'?",
+    "options": {
+      "A": "Kazuo Ishiguro",
+      "B": "David Szalay",
+      "C": "Salman Rushdie",
+      "D": "M John Harrison"
+    },
+    "ans": "D",
+    "sol_en": "British author M. John Harrison became the oldest winner of the Booker Prize 2026 (£50,000 prize) for his novel 'The End Of Everything'. (International Booker Prize 2026: Yang Shuang-zi for 'Taiwan Travelogue').",
+    "sol_or": "ବ୍ରିଟିଶ ଲେଖକ ଏମ୍. ଜନ୍ ହାରିସନ୍ ତାଙ୍କର ଉପନ୍ୟାସ 'The End Of Everything' ପାଇଁ ୨୦୨୬ର ବୁକର୍ ପୁରସ୍କାର (£50,000) ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 48,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 55,
+    "q_en": "Bibi Fathima Self-Help Group, Which Received The National Plant Genome Saviour Award, Belongs To Which Village?",
+    "options": {
+      "A": "Theertha Village",
+      "B": "Mattigatti Village",
+      "C": "Gulurdoddi Village",
+      "D": "Sanoor Village"
+    },
+    "ans": "A",
+    "sol_en": "Bibi Fathima Women's SHG from Theertha Village, Karnataka won the Plant Genome Saviour Community Award 2026 (₹10 lakh prize) given by PPVFRA under the Ministry of Agriculture.",
+    "sol_or": "କର୍ଣ୍ଣାଟକର ତୀର୍ଥ ଗ୍ରାମର 'ବିବି ଫାତିମା ମହିଳା ସ୍ୱୟଂ ସହାୟକ ଗୋଷ୍ଠୀ' ୨୦୨୬ ଜାତୀୟ ପ୍ଲାଣ୍ଟ ଜିନୋମ୍ ସେଭିୟର କମ୍ୟୁନିଟି ପୁରସ୍କାର (₹୧୦ ଲକ୍ଷ) ପାଇଛି।"
+  },
+  {
+    "id": 49,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 56,
+    "q_en": "Which Film Won The Golden Peacock (Best Film) Award At The 57th International Film Festival Of India 2026?",
+    "options": {
+      "A": "Rahma",
+      "B": "Visitation",
+      "C": "Fatherland",
+      "D": "Aquí"
+    },
+    "ans": "D",
+    "sol_en": "At 57th IFFI 2026 (Goa; Theme: 'Stories Without Borders'; Country of Honour: Spain): Golden Peacock = 'Aquí'; Best Director = Volker Schlöndorff; Best Actor = Rishab Shetty; Best Actress = Maya O'Rourke.",
+    "sol_or": "ଗୋଆଠାରେ ଆୟୋଜିତ ୫୭ତମ IFFI ୨୦୨୬ରେ 'Aquí' ଚଳଚ୍ଚିତ୍ର ଶ୍ରେଷ୍ଠ ଫିଲ୍ମ (Golden Peacock) ଏବଂ ଋଷଭ ସେଟ୍ଟୀ ଶ୍ରେଷ୍ଠ ଅଭିନେତା ପୁରସ୍କାର ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 50,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 57,
+    "q_en": "Which State Police Became The 16th Police Force In India To Receive The President's Colour Honour In 2026?",
+    "options": {
+      "A": "Uttar Pradesh Police",
+      "B": "Uttarakhand Police",
+      "C": "Himachal Pradesh Police",
+      "D": "Haryana Police"
+    },
+    "ans": "B",
+    "sol_en": "Union Home Minister Amit Shah presented the President's Colour (Rashtrapati Nishan) to Uttarakhand Police (16th police force) at Dehradun.",
+    "sol_or": "କେନ୍ଦ୍ର ଗୃହମନ୍ତ୍ରୀ ଅମିତ ଶାହ ଉତ୍ତରାଖଣ୍ଡ ପୋଲିସକୁ (୧୬ତମ ପୋଲିସ ବାହିନୀ) ସମ୍ମାନଜନକ 'ପ୍ରେସିଡେଣ୍ଟସ୍ କଲର୍' ପ୍ରଦାନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 51,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 58,
+    "q_en": "Which State Police Force Became The 17th Police Force In India To Receive The President's Colour In 2026?",
+    "options": {
+      "A": "Arunachal Pradesh Police",
+      "B": "Assam Police",
+      "C": "Manipur Police",
+      "D": "Nagaland Police"
+    },
+    "ans": "A",
+    "sol_en": "Arunachal Pradesh Police became the 17th police force in India to receive the President's Colour honour in 2026.",
+    "sol_or": "ଅରୁଣାଚଳ ପ୍ରଦେଶ ପୋଲିସ ୨୦୨୬ରେ 'ପ୍ରେସିଡେଣ୍ଟସ୍ କଲର୍' ସମ୍ମାନ ପାଇବାରେ ଦେଶର ୧୭ତମ ପୋଲିସ ବାହିନୀ ହୋଇଛି।"
+  },
+  {
+    "id": 52,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 59,
+    "q_en": "The Documentary 'Mothers Of Courage', Which Won The UN SDG Action Award 2026, Is Associated With Which State?",
+    "options": {
+      "A": "Bihar",
+      "B": "Uttar Pradesh",
+      "C": "Gujarat",
+      "D": "Assam"
+    },
+    "ans": "A",
+    "sol_en": "Directed by Vandana R Jayakumar (linked to Shikshagraha movement), Bihar's documentary 'Mothers Of Courage' won the UN SDG Action Award 2026 (Creativity category) in Rome, Italy.",
+    "sol_or": "ବିହାରର ଡକ୍ୟୁମେଣ୍ଟାରୀ ଫିଲ୍ମ 'Mothers Of Courage' ରୋମଠାରେ UN SDG ଆକ୍ସନ ଆୱାର୍ଡ ୨୦୨୬ ଜିତିଛି।"
+  },
+  {
+    "id": 53,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 60,
+    "q_en": "Which Ministry Won The PM Surya Ghar Excellence Award 2026?",
+    "options": {
+      "A": "Ministry Of Power",
+      "B": "Ministry Of Railways",
+      "C": "M/o New & Renewable Energy",
+      "D": "M/o Housing & Urban Affairs"
+    },
+    "ans": "B",
+    "sol_en": "Vice President C. P. Radhakrishnan presented the PM Surya Ghar Excellence Award 2026 to the Ministry of Railways for the highest rooftop solar installation among all ministries.",
+    "sol_or": "ସମସ୍ତ ମନ୍ତ୍ରଣାଳୟ ମଧ୍ୟରେ ସର୍ବାଧିକ ରୁଫଟପ୍ ସୋଲାର ସ୍ଥାପନ ପାଇଁ ରେଳ ମନ୍ତ୍ରଣାଳୟକୁ 'PM ସୂର୍ଯ୍ୟ ଘର ଉତ୍କର୍ଷ ପୁରସ୍କାର ୨୦୨୬' ପ୍ରଦାନ କରାଯାଇଛି।"
+  },
+  {
+    "id": 54,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 61,
+    "q_en": "Who Won The 5th Rohini Nayyar Prize In 2026?",
+    "options": {
+      "A": "Anil Pradhan",
+      "B": "Vidhya Parshuramkar",
+      "C": "Deenanath Rajput",
+      "D": "Prashant Chaudhary"
+    },
+    "ans": "D",
+    "sol_en": "Prashant Chaudhary won the 5th Rohini Nayyar Prize 2026 for outstanding contribution to rural development.",
+    "sol_or": "ଗ୍ରାମ୍ୟ ବିକାଶ କ୍ଷେତ୍ରରେ ଉଲ୍ଲେଖନୀୟ ଅବଦାନ ପାଇଁ ପ୍ରଶାନ୍ତ ଚୌଧୁରୀ ୫ମ ରୋହିଣୀ ନାୟାର ପୁରସ୍କାର ୨୦୨୬ ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 55,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 63,
+    "q_en": "Which Country Topped The Medal Tally At The 2026 ISSF World Shooting Championships?",
+    "options": {
+      "A": "India",
+      "B": "South Korea",
+      "C": "China",
+      "D": "Italy"
+    },
+    "ans": "C",
+    "sol_en": "Held in Doha, Qatar: China topped with 27 medals (13G, 6S, 8B), Italy was 2nd (4 medals: 3G, 0S, 1B), and India finished 3rd with 13 medals (2G, 7S, 4B).",
+    "sol_or": "କତାରର ଦୋହାଠାରେ ଅନୁଷ୍ଠିତ ISSF ବିଶ୍ୱ ସୁଟିଂ ଚାମ୍ପିଅନସିପ୍ ୨୦୨୬ରେ ଚୀନ୍ ୨୭ଟି ପଦକ ସହ ଶୀର୍ଷରେ ରହିଥିବାବେଳେ ଭାରତ ୧୩ଟି ପଦକ ସହ ୩ୟ ସ୍ଥାନରେ ରହିଛି।"
+  },
+  {
+    "id": 56,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 65,
+    "q_en": "Which Team Won The 2026–27 Irani Cup?",
+    "options": {
+      "A": "Jammu & Kashmir",
+      "B": "Vidarbha",
+      "C": "Rest Of India",
+      "D": "Mumbai"
+    },
+    "ans": "C",
+    "sol_en": "Rest of India defeated Jammu & Kashmir at Srinagar to win the 2026–27 Irani Cup cricket tournament.",
+    "sol_or": "ଶ୍ରୀନଗରଠାରେ ଅନୁଷ୍ଠିତ ୨୦୨୬–୨୭ ଇରାନୀ କପ୍ କ୍ରିକେଟ୍ ମ୍ୟାଚରେ 'Rest of India' ଜାମ୍ମୁ ଓ କାଶ୍ମୀରକୁ ହରାଇ ବିଜୟୀ ହୋଇଛି।"
+  },
+  {
+    "id": 57,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 66,
+    "q_en": "Who Won The 9th Men's Asian Champions Trophy 2026?",
+    "options": {
+      "A": "Japan",
+      "B": "Malaysia",
+      "C": "India",
+      "D": "South Korea"
+    },
+    "ans": "C",
+    "sol_en": "Hosted in Punjab, India won its 6th Men's Asian Champions Trophy hockey title, defeating Japan. Top Scorer & Best Player: Harmanpreet Singh (10 goals); Best Goalkeeper: Krishan Bahadur Pathak.",
+    "sol_or": "ପଞ୍ଜାବରେ ଅନୁଷ୍ଠିତ ୯ମ ପୁରୁଷ ଏସୀୟ ଚାମ୍ପିଅନ୍ସ ଟ୍ରଫି ହକି ଫାଇନାଲରେ ଭାରତ ଜାପାନକୁ ହରାଇ ୬ଷ୍ଠ ଥର ପାଇଁ ଟାଇଟଲ୍ ଜିତିଛି।"
+  },
+  {
+    "id": 58,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 67,
+    "q_en": "Which Countries Will Jointly Host The ICC Men's ODI World Cup 2031?",
+    "options": {
+      "A": "India And Bangladesh",
+      "B": "India And Sri Lanka",
+      "C": "India And South Africa",
+      "D": "India And Nepal"
+    },
+    "ans": "A",
+    "sol_en": "India and Bangladesh will jointly host the ICC Men's ODI World Cup 2031.",
+    "sol_or": "ଭାରତ ଏବଂ ବାଂଲାଦେଶ ମିଳିତ ଭାବେ ୨୦୩୧ ICC ପୁରୁଷ ODI ବିଶ୍ୱକପ୍ ଆୟୋଜନ କରିବେ।"
+  },
+  {
+    "id": 59,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 68,
+    "q_en": "Which Country Will Host The ICC Men's Champions Trophy 2029?",
+    "options": {
+      "A": "Australia",
+      "B": "England",
+      "C": "India",
+      "D": "South Africa"
+    },
+    "ans": "C",
+    "sol_en": "India will host the ICC Men's Champions Trophy 2029.",
+    "sol_or": "ଭାରତ ୨୦୨୯ ICC ପୁରୁଷ ଚାମ୍ପିଅନ୍ସ ଟ୍ରଫିର ଆୟୋଜନ କରିବ।"
+  },
+  {
+    "id": 60,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 69,
+    "q_en": "Which Country Won The U19 Asia Cup 2026?",
+    "options": {
+      "A": "India",
+      "B": "Bangladesh",
+      "C": "Afghanistan",
+      "D": "Pakistan"
+    },
+    "ans": "A",
+    "sol_en": "Held in Oman, India won its 9th U19 Asia Cup title, defeating Pakistan in the final. Player of the Tournament: Aaryavir Sehwag.",
+    "sol_or": "ଓମାନଠାରେ ଅନୁଷ୍ଠିତ U19 ଏସିଆ କପ୍ ୨୦୨୬ ଫାଇନାଲରେ ଭାରତ ପାକିସ୍ତାନକୁ ହରାଇ ୯ମ ଥର ପାଇଁ ଚାମ୍ପିଅନ୍ ହୋଇଛି। ପ୍ଲେୟାର ଅଫ୍ ଦି ଟୁର୍ଣ୍ଣାମେଣ୍ଟ: ଆର୍ଯ୍ୟବୀର ସେହୱାଗ।"
+  },
+  {
+    "id": 61,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 70,
+    "q_en": "Who Became The Youngest Formula One (F1) World Champion?",
+    "options": {
+      "A": "Kimi Antonelli",
+      "B": "Sebastian Vettel",
+      "C": "Max Verstappen",
+      "D": "Lewis Hamilton"
+    },
+    "ans": "A",
+    "sol_en": "Mercedes driver Kimi Antonelli (Italy) clinched the Formula One World Championship (finishing 3rd at the Mexico City Grand Prix 2026 won by Max Verstappen) to become the youngest F1 World Champion.",
+    "sol_or": "ମର୍ସିଡିଜ୍ ଡ୍ରାଇଭର କିମି ଆଣ୍ଟୋନେଲି (ଇଟାଲୀ) ସର୍ବକନିଷ୍ଠ ଫର୍ମୁଲା-୧ ବିଶ୍ୱ ଚାମ୍ପିଅନ୍ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 62,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 71,
+    "q_en": "Who Became India's 100th Chess Grandmaster In November 2026?",
+    "options": {
+      "A": "Anuj Shrivatri",
+      "B": "V S Rathanvel",
+      "C": "Ethan Vaz",
+      "D": "Harshvardhan GB"
+    },
+    "ans": "A",
+    "sol_en": "Anuj Shrivatri became India's 100th Chess Grandmaster (and 1st GM from Madhya Pradesh) after winning the 7th ASEAN Plus Individual Open Chess Championship in the Philippines.",
+    "sol_or": "ଅନୁଜ ଶ୍ରୀବାତ୍ରୀ ଭାରତର ୧୦୦ତମ ଚେସ୍ ଗ୍ରାଣ୍ଡମାଷ୍ଟର (ଏବଂ ମଧ୍ୟପ୍ରଦେଶର ପ୍ରଥମ ଗ୍ରାଣ୍ଡମାଷ୍ଟର) ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 63,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 72,
+    "q_en": "Who Became The First Indian Swimmer To Win A Medal At The Summer Youth Olympic Games?",
+    "options": {
+      "A": "Srihari Nataraj",
+      "B": "Tirthank Pegu",
+      "C": "Dhinidhi Desinghu",
+      "D": "Maana Patel"
+    },
+    "ans": "C",
+    "sol_en": "At the 4th Summer Youth Olympic Games 2026 in Dakar, Senegal, Dhinidhi Desinghu won 2 Bronze medals in swimming (Girls' 100m & 200m Freestyle). India finished 21st with 10 medals (2G, 3S, 5B; Golds by boxers Ambekar Meetei & Gunjan).",
+    "sol_or": "ସେନେଗାଲର ଡାକାରଠାରେ ଅନୁଷ୍ଠିତ ଯୁବ ଅଲିମ୍ପିକ୍ସ ୨୦୨୬ରେ ଧିନିଧି ଦେସିଙ୍ଘୁ ସନ୍ତରଣରେ ୨ଟି ବ୍ରୋଞ୍ଜ ପଦକ ଜିତିବାରେ ପ୍ରଥମ ଭାରତୀୟ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 64,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 73,
+    "q_en": "Who Became The First Indian Woman To Win A Badminton Medal At The Youth Olympic Games?",
+    "options": {
+      "A": "P.V. Sindhu",
+      "B": "Ashwini Ponnappa",
+      "C": "Saina Nehwal",
+      "D": "Tanvi Patri"
+    },
+    "ans": "D",
+    "sol_en": "Badminton player Tanvi Patri won a Silver medal at the 2026 Youth Olympic Games, becoming the first Indian woman to win a badminton medal at the Youth Olympics.",
+    "sol_or": "ଓଡ଼ିଶାର ବ୍ୟାଡମିଣ୍ଟନ୍ ଖେଳାଳି ତନ୍ୱୀ ପତ୍ରୀ ୨୦୨୬ ଯୁବ ଅଲିମ୍ପିକ୍ସରେ ରୌପ୍ୟ (Silver) ପଦକ ଜିତି ଇତିହାସ ସୃଷ୍ଟି କରିଛନ୍ତି।"
+  },
+  {
+    "id": 65,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 74,
+    "q_en": "Which Country Won The Commonwealth Kabaddi Championship 2026?",
+    "options": {
+      "A": "Sri Lanka",
+      "B": "Uganda",
+      "C": "India",
+      "D": "Bangladesh"
+    },
+    "ans": "C",
+    "sol_en": "Held at Veer Savarkar Sports Complex, Ahmedabad (1st edition), India won Gold in both Men's (defeating Sri Lanka) and Women's (defeating Uganda) events.",
+    "sol_or": "ଅହମ୍ମଦାବାଦଠାରେ ଅନୁଷ୍ଠିତ ପ୍ରଥମ କମନୱେଲଥ୍ କବାଡ଼ି ଚାମ୍ପିଅନସିପ୍ ୨୦୨୬ରେ ଭାରତ ଉଭୟ ପୁରୁଷ ଓ ମହିଳା ବର୍ଗରେ ସ୍ୱର୍ଣ୍ଣ ପଦକ ଜିତିଛି।"
+  },
+  {
+    "id": 66,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 75,
+    "q_en": "India Won How Many Medals At The Tammer Tournament 2026?",
+    "options": {
+      "A": "12",
+      "B": "13",
+      "C": "14",
+      "D": "16"
+    },
+    "ans": "C",
+    "sol_en": "India topped the medal table at the Tammer Boxing Tournament 2026 in Tampere, Finland with 14 medals (4 Gold, 2 Silver, 8 Bronze). Gold medallists: Aarti Dhariyal, Ankushita Boro, Arundhati Choudhary, and Pawan Bartwal.",
+    "sol_or": "ଫିନଲ୍ୟାଣ୍ଡର ଟାମ୍ପେରେଠାରେ ଅନୁଷ୍ଠିତ ଟାମର ବକ୍ସିଂ ଟୁର୍ଣ୍ଣାମେଣ୍ଟ ୨୦୨୬ରେ ଭାରତ ୪ଟି ସ୍ୱର୍ଣ୍ଣ ସହ ମୋଟ ୧୪ଟି ପଦକ ଜିତି ଶୀର୍ଷରେ ରହିଛି।"
+  },
+  {
+    "id": 67,
+    "type": "Main MCQ",
+    "category": "Sports",
+    "page": 76,
+    "q_en": "Which Team Won The 2026–27 Senior Women's T20 Trophy?",
+    "options": {
+      "A": "Railways",
+      "B": "Karnataka",
+      "C": "Maharashtra",
+      "D": "Delhi"
+    },
+    "ans": "B",
+    "sol_en": "Karnataka defeated Railways in the final at Ahmedabad to win the 2026–27 Senior Women's T20 Trophy. Most runs: Tanisha Singh (489); Most wickets: Shreyanka Patil (22).",
+    "sol_or": "ଅହମ୍ମଦାବାଦଠାରେ ଅନୁଷ୍ଠିତ ଫାଇନାଲରେ କର୍ଣ୍ଣାଟକ ରେଳବାଇକୁ ହରାଇ ୨୦୨୬–୨୭ ସିନିୟର ମହିଳା T20 ଟ୍ରଫି ଜିତିଛି।"
+  },
+  {
+    "id": 68,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 78,
+    "q_en": "Who Became 55th Director General Of Geological Survey Of India (GSI)?",
+    "options": {
+      "A": "Dinesh V. Ganvir",
+      "B": "Varsha Ashok Aglawe",
+      "C": "Sanjay Kumar",
+      "D": "Rajeev Kumar"
+    },
+    "ans": "A",
+    "sol_en": "Dinesh V. Ganvir became the 55th Director General of GSI (founded 1851, HQ Kolkata, under Ministry of Mines). First woman DG of GSI: Varsha Ashok Aglawe.",
+    "sol_or": "ଦିନେଶ ଭି. ଗନଭିର ଭାରତୀୟ ଭୂତାତ୍ତ୍ୱିକ ସର୍ବେକ୍ଷଣ ସଂସ୍ଥା (GSI, ମୁଖ୍ୟାଳୟ: କୋଲକାତା) ର ୫୫ତମ ମହାନିର୍ଦ୍ଦେଶକ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 69,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 79,
+    "q_en": "Who Has Been Appointed As Director General Of The Railway Protection Force (RPF)?",
+    "options": {
+      "A": "Jitendra Kumar",
+      "B": "Archana Ramasundaram",
+      "C": "Kanchan Chaudhary",
+      "D": "Meera Borwankar"
+    },
+    "ans": "A",
+    "sol_en": "Jitendra Kumar has been appointed as Director General of RPF (formed 1872, HQ New Delhi). First woman DG of RPF: Sonali Mishra.",
+    "sol_or": "ଜିତେନ୍ଦ୍ର କୁମାର ରେଳବାଇ ସୁରକ୍ଷା ବଳ (RPF) ର ନୂଆ ମହାନିର୍ଦ୍ଦେଶକ ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 70,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 80,
+    "q_en": "Who Took Over As Air Officer Commanding-in-Chief Of Eastern Air Command?",
+    "options": {
+      "A": "Air Marshal Inderpal Singh Walia",
+      "B": "Air Marshal Ashutosh Dixit",
+      "C": "Air Marshal Mehtab Singh Deswal",
+      "D": "Air Marshal Sandeep Singh"
+    },
+    "ans": "C",
+    "sol_en": "Air Marshal Mehtab Singh Deswal took over as Air Officer Commanding-in-Chief of Eastern Air Command (HQ: Shillong, Meghalaya).",
+    "sol_or": "ଏୟାର ମାର୍ଶାଲ ମେହତାବ ସିଂହ ଦେଶୱାଲ ଶିଲଂସ୍ଥିତ ଇଷ୍ଟର୍ଣ୍ଣ ଏୟାର କମାଣ୍ଡର AOC-in-C ଭାବେ ଦାୟିତ୍ୱ ଗ୍ରହଣ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 71,
+    "type": "Main MCQ",
+    "category": "Appointment",
+    "page": 81,
+    "q_en": "Who Became The President Of Paraguay In November 2026?",
+    "options": {
+      "A": "Santiago Peña",
+      "B": "Antonio Barrios",
+      "C": "Pedro Alliana",
+      "D": "Horacio Cartes"
+    },
+    "ans": "C",
+    "sol_en": "Pedro Alliana became the President of Paraguay (Capital: Asunción) in November 2026.",
+    "sol_or": "ପେଡ୍ରୋ ଆଲିଆନା ନଭେମ୍ବର ୨୦୨୬ରେ ଦକ୍ଷିଣ ଆମେରିକୀୟ ଦେଶ ପାରାଗୁଏର (ରାଜଧାନୀ: ଆସୁନସିଅନ୍) ରାଷ୍ଟ୍ରପତି ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 72,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 83,
+    "q_en": "Which State Became India's First Notified Organic Fisheries Cluster?",
+    "options": {
+      "A": "Sikkim",
+      "B": "Bihar",
+      "C": "Odisha",
+      "D": "Gujarat"
+    },
+    "ans": "A",
+    "sol_en": "Soreng District in Sikkim became India's 1st notified Organic Fisheries Cluster under Pradhan Mantri Matsya Sampada Yojana (PMMSY).",
+    "sol_or": "ପ୍ରଧାନମନ୍ତ୍ରୀ ମତ୍ସ୍ୟ ସମ୍ପଦ ଯୋଜନା (PMMSY) ଅଧୀନରେ ସିକ୍କିମର ସୋରେଙ୍ଗ ଜିଲ୍ଲା ଭାରତର ପ୍ରଥମ ଅଧିସୂଚିତ ଜୈବିକ ମତ୍ସ୍ୟ କ୍ଲଷ୍ଟର ହୋଇଛି।"
+  },
+  {
+    "id": 73,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 84,
+    "q_en": "Which Country Contributed The Name Of Cyclone 'Murasu'?",
+    "options": {
+      "A": "Bangladesh",
+      "B": "Iran",
+      "C": "India",
+      "D": "Sri Lanka"
+    },
+    "ans": "C",
+    "sol_en": "India contributed the name 'Murasu' (meaning a large drum in Tamil) for the cyclone formed over the southeast Bay of Bengal affecting AP, Telangana, and Tamil Nadu.",
+    "sol_or": "ବଙ୍ଗୋପସାଗରରେ ସୃଷ୍ଟି ହୋଇଥିବା ଘୂର୍ଣ୍ଣିବାତ୍ୟା 'ମୁରାସୁ' (Murasu - ତାମିଲ ଭାଷାରେ ବଡ଼ ଢୋଲ) ର ନାମ ଭାରତ ଦେଇଛି।"
+  },
+  {
+    "id": 74,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 85,
+    "q_en": "Which State Declared Malabar Tree Toad As Its State Amphibian?",
+    "options": {
+      "A": "Karnataka",
+      "B": "Kerala",
+      "C": "Goa",
+      "D": "Tamil Nadu"
+    },
+    "ans": "A",
+    "sol_en": "Karnataka became the 1st state to declare a State Amphibian—the Malabar Tree Toad (Pedostibes tuberculosus, native to Western Ghats).",
+    "sol_or": "କର୍ଣ୍ଣାଟକ 'ମାଲାବାର ଟ୍ରି ଟୋଡ୍' (Malabar Tree Toad) କୁ ନିଜର ରାଜ୍ୟ ଉଭୟଚର (State Amphibian) ଘୋଷଣା କରିବାରେ ଦେଶର ପ୍ରଥମ ରାଜ୍ୟ ହୋଇଛି।"
+  },
+  {
+    "id": 75,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 86,
+    "q_en": "From Which Wildlife Sanctuary Will 50 Blackbucks Be Translocated To Gomarda?",
+    "options": {
+      "A": "Achanakmar Wildlife Sanctuary",
+      "B": "Kanger Valley National Park",
+      "C": "Barnawapara Wildlife Sanctuary",
+      "D": "Indravati National Park"
+    },
+    "ans": "C",
+    "sol_en": "Under Chhattisgarh's blackbuck translocation initiative, 50 blackbucks will be relocated from Barnawapara Wildlife Sanctuary to Gomarda Wildlife Sanctuary.",
+    "sol_or": "ଛତିଶଗଡ଼ ସରକାର ବର୍ଣ୍ଣାୱାପାରା ବନ୍ୟପ୍ରାଣୀ ଅଭୟାରଣ୍ୟରୁ ୫୦ଟି କୃଷ୍ଣସାର ମୃଗ (Blackbucks) କୁ ଗୋମର୍ଦା ଅଭୟାରଣ୍ୟକୁ ସ୍ଥାନାନ୍ତର କରିବେ।"
+  },
+  {
+    "id": 76,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 88,
+    "q_en": "What Is The Maximum PMMY Loan Covered Under The Credit Guarantee Fund For Micro Units (CGFMU)?",
+    "options": {
+      "A": "₹10 Lakh",
+      "B": "₹15 Lakh",
+      "C": "₹20 Lakh",
+      "D": "₹25 Lakh"
+    },
+    "ans": "C",
+    "sol_en": "Approved for continuation until 2031, CGFMU covers Pradhan Mantri Mudra Yojana (PMMY) loans up to ₹20 Lakh (and PMJDY overdraft up to ₹10,000).",
+    "sol_or": "୨୦୩୧ ପର୍ଯ୍ୟନ୍ତ ବର୍ଦ୍ଧିତ CGFMU ଅଧୀନରେ ପ୍ରଧାନମନ୍ତ୍ରୀ ମୁଦ୍ରା ଯୋଜନା (PMMY) ର ସର୍ବାଧିକ ₹୨୦ ଲକ୍ଷ ପର୍ଯ୍ୟନ୍ତ ଋଣକୁ କ୍ରେଡିଟ୍ ଗ୍ୟାରେଣ୍ଟି ମିଳିବ।"
+  },
+  {
+    "id": 77,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 89,
+    "q_en": "What Is The Additional Beneficiary Target Under The Extended Stand-Up India Scheme?",
+    "options": {
+      "A": "1 Lakh",
+      "B": "2.5 Lakh",
+      "C": "2 Lakh",
+      "D": "5 Lakh"
+    },
+    "ans": "B",
+    "sol_en": "Extended until 31 March 2031, Stand-Up India targets 2.5 lakh additional Women, SC & ST entrepreneurs for greenfield enterprises with loans from ₹10 lakh to ₹1 crore.",
+    "sol_or": "୩୧ ମାର୍ଚ୍ଚ ୨୦୩୧ ପର୍ଯ୍ୟନ୍ତ ବର୍ଦ୍ଧିତ 'ଷ୍ଟାଣ୍ଡ-ଅପ୍ ଇଣ୍ଡିଆ' ଯୋଜନାରେ ଆଗାମୀ ୫ ବର୍ଷରେ ଅତିରିକ୍ତ ୨.୫ ଲକ୍ଷ ମହିଳା, SC ଓ ST ଉଦ୍ୟୋଗୀଙ୍କୁ ସହାୟତା ଦିଆଯିବ।"
+  },
+  {
+    "id": 78,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 90,
+    "q_en": "What Is The Total Financial Outlay Of The PM-DHARA Scheme?",
+    "options": {
+      "A": "₹1,36,378 Crore",
+      "B": "₹1,50,000 Crore",
+      "C": "₹1,86,405 Crore",
+      "D": "₹2,00,000 Crore"
+    },
+    "ans": "C",
+    "sol_en": "PM-DHARA (Developing Harmonized and Accelerated Renewable-energy Access) under Green Energy Corridor Phase-III has a total outlay of ₹1,86,405 crore, targeting 50 GWh battery storage and 135 GW evacuation capacity.",
+    "sol_or": "ଗ୍ରୀନ୍ ଏନର୍ଜି କରିଡର ପର୍ଯ୍ୟାୟ-୩ ଅଧୀନରେ 'PM-DHARA' ଯୋଜନା ପାଇଁ ମୋଟ ₹୧,୮୬,୪୦୫ କୋଟି ବ୍ୟୟବରାଦ ହୋଇଛି।"
+  },
+  {
+    "id": 79,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 91,
+    "q_en": "Which Two Critical Minerals Are Targeted Under The CAPEX Support Scheme For Critical Mineral Processing?",
+    "options": {
+      "A": "Lithium & Nickel",
+      "B": "Cobalt And Copper",
+      "C": "Graphite & Lead",
+      "D": "Zinc And Lead"
+    },
+    "ans": "A",
+    "sol_en": "With an outlay of ₹2,814 crore over 5 years, the CAPEX Support Scheme aims to set up 4 domestic processing plants (2 Lithium + 2 Nickel).",
+    "sol_or": "₹୨,୮୧୪ କୋଟି ବ୍ୟୟବରାଦ ବିଶିଷ୍ଟ CAPEX ସହାୟତା ଯୋଜନା ଅଧୀନରେ ଦେଶରେ ୪ଟି (୨ଟି ଲିଥିୟମ୍ ଓ ୨ଟି ନିକେଲ୍) ପ୍ରକ୍ରିୟାକରଣ ପ୍ଲାଣ୍ଟ ସ୍ଥାପନ କରାଯିବ।"
+  },
+  {
+    "id": 80,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 92,
+    "q_en": "What Is The Total Financial Outlay Approved For The VISTAR Scheme?",
+    "options": {
+      "A": "₹3,179 Crore",
+      "B": "₹4,371.10 Crore",
+      "C": "₹5,000 Crore",
+      "D": "₹2,814 Crore"
+    },
+    "ans": "B",
+    "sol_en": "VISTAR (Viksit Bharat Initiative for Statistical Transformation, Analytics & Research) under MoSPI has an outlay of ₹4,371.10 crore (FY 2026–27 to FY 2030–31) to modernise India's statistical system using AI.",
+    "sol_or": "ପରିସଂଖ୍ୟାନ ବ୍ୟବସ୍ଥାର ଆଧୁନିକୀକରଣ ପାଇଁ MoSPI ଅଧୀନସ୍ଥ 'VISTAR' ଯୋଜନାରେ ₹୪,୩୭୧.୧୦ କୋଟି ବ୍ୟୟବରାଦ କରାଯାଇଛି।"
+  },
+  {
+    "id": 81,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 94,
+    "q_en": "Who Co-Chaired The 7th India–Egypt Joint Trade Committee Meeting From The Indian Side?",
+    "options": {
+      "A": "S. Jaishankar",
+      "B": "Piyush Goyal",
+      "C": "Rajnath Singh",
+      "D": "Amit Shah"
+    },
+    "ans": "B",
+    "sol_en": "Union Commerce & Industry Minister Piyush Goyal co-chaired the 7th India–Egypt Joint Trade Committee (JTC) meeting in Egypt; bilateral trade grew 35% to $6.5 billion in FY 2025–26.",
+    "sol_or": "କେନ୍ଦ୍ର ବାଣିଜ୍ୟ ଓ ଶିଳ୍ପ ମନ୍ତ୍ରୀ ପୀୟୂଷ ଗୋଏଲ୍ ଇଜିପ୍ଟଠାରେ ୭ମ ଭାରତ–ଇଜିପ୍ଟ ମିଳିତ ବାଣିଜ୍ୟ କମିଟି (JTC) ବୈଠକରେ ସହ-ଅଧ୍ୟକ୍ଷତା କରିଛନ୍ତି।"
+  },
+  {
+    "id": 82,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 95,
+    "q_en": "The 23rd ASEAN–India Summit And 21st East Asia Summit (EAS) Were Held In Which Country?",
+    "options": {
+      "A": "Thailand",
+      "B": "Malaysia",
+      "C": "Philippines",
+      "D": "Indonesia"
+    },
+    "ans": "C",
+    "sol_en": "Held in Manila, Philippines (attended by PM Narendra Modi). ASEAN 2026 Theme: 'Navigating Our Future, Together'. Highlights included free e-visa for ASEAN tourists and enhanced Nalanda University scholarships.",
+    "sol_or": "ଫିଲିପାଇନ୍ସର ମାନିଲାଠାରେ ୨୩ତମ ASEAN–ଭାରତ ଶିଖର ସମ୍ମିଳନୀ ଏବଂ ୨୧ତମ ପୂର୍ବ ଏସିଆ ଶିଖର ସମ୍ମିଳନୀ (EAS) ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 83,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 97,
+    "q_en": "Bharat Renewable Energy Summit & Expo 2026 Was Held In Which City?",
+    "options": {
+      "A": "Mumbai",
+      "B": "Hyderabad",
+      "C": "New Delhi",
+      "D": "Chennai"
+    },
+    "ans": "C",
+    "sol_en": "Inaugurated by PM Narendra Modi at Bharat Mandapam, New Delhi (Theme: 'Invest. Innovate. Inspire.'), alongside the 4th International Conference on Green Hydrogen (ICGH).",
+    "sol_or": "ନୂଆଦିଲ୍ଲୀର ଭାରତ ମଣ୍ଡପମଠାରେ ପ୍ରଧାନମନ୍ତ୍ରୀ ମୋଦୀ 'ଭାରତ ରିନ୍ୟୁଏବଲ୍ ଏନର୍ଜି ସମିଟ୍ ଆଣ୍ଡ ଏକ୍ସପୋ ୨୦୨୬' ର ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 84,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 98,
+    "q_en": "Where Was The 9th Session Of The International Solar Alliance (ISA) Assembly Held?",
+    "options": {
+      "A": "Mumbai",
+      "B": "Paris",
+      "C": "Chennai",
+      "D": "New Delhi"
+    },
+    "ans": "D",
+    "sol_en": "Held at Bharat Mandapam, New Delhi, where India was appointed President and France Co-President of ISA (HQ: Gurugram; DG: Ashish Khanna).",
+    "sol_or": "ନୂଆଦିଲ୍ଲୀଠାରେ ଆୟୋଜିତ ଅନ୍ତର୍ଜାତୀୟ ସୌର ମେଣ୍ଟ (ISA) ର ୯ମ ଅଧିବେଶନରେ ଭାରତ ଅଧ୍ୟକ୍ଷ ଏବଂ ଫ୍ରାନ୍ସ ସହ-ଅଧ୍ୟକ୍ଷ ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 85,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 99,
+    "q_en": "Which Country Became The 116th Member Of The International Solar Alliance (ISA)?",
+    "options": {
+      "A": "The Bahamas",
+      "B": "Barbados",
+      "C": "Fiji",
+      "D": "Maldives"
+    },
+    "ans": "A",
+    "sol_en": "The Bahamas (Capital: Nassau) became the 116th member country of the International Solar Alliance (ISA).",
+    "sol_or": "ବାହାମାସ୍ (ରାଜଧାନୀ: ନାସାଉ) ଅନ୍ତର୍ଜାତୀୟ ସୌର ମେଣ୍ଟ (ISA) ର ୧୧୬ତମ ସଦସ୍ୟ ରାଷ୍ଟ୍ର ହୋଇଛି।"
+  },
+  {
+    "id": 86,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 101,
+    "q_en": "What Is India's Rank In The 'Global Innovation Index 2026'?",
+    "options": {
+      "A": "20",
+      "B": "30",
+      "C": "38",
+      "D": "60"
+    },
+    "ans": "C",
+    "sol_en": "Released by WIPO (Geneva), India ranked 38th in the Global Innovation Index 2026. Top 3 countries: 1. Switzerland, 2. Sweden, 3. United States.",
+    "sol_or": "WIPO ଦ୍ୱାରା ପ୍ରକାଶିତ ଗ୍ଲୋବାଲ୍ ଇନୋଭେସନ୍ ଇଣ୍ଡେକ୍ସ ୨୦୨୬ରେ ଭାରତ ୩୮ତମ ସ୍ଥାନରେ ଅଛି। ସ୍ୱିଜରଲ୍ୟାଣ୍ଡ ୧ମ ସ୍ଥାନରେ ରହିଛି।"
+  },
+  {
+    "id": 87,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 102,
+    "q_en": "Which City Topped The Super Swachh League Category In Swachh Survekshan Awards 2025–26?",
+    "options": {
+      "A": "Indore",
+      "B": "Navi Mumbai",
+      "C": "Surat",
+      "D": "Vijayawada"
+    },
+    "ans": "B",
+    "sol_en": "At the 10th Swachh Survekshan Awards 2025–26 (presented by President Droupadi Murmu): Navi Mumbai topped Super Swachh League (ahead of Surat & Vijayawada), while Visakhapatnam topped Million Plus Cities (>10 lakh population).",
+    "sol_or": "ସ୍ୱଚ୍ଛ ସର୍ବେକ୍ଷଣ ପୁରସ୍କାର ୨୦୨୫–୨୬ର 'ସୁପର ସ୍ୱଚ୍ଛ ଲିଗ୍' ବର୍ଗରେ ନଭି ମୁମ୍ବାଇ ୧ମ ଏବଂ ୧୦ ଲକ୍ଷରୁ ଅଧିକ ଜନସଂଖ୍ୟା ବର୍ଗରେ ବିଶାଖାପାଟଣା ୧ମ ସ୍ଥାନ ପାଇଛି।"
+  },
+  {
+    "id": 88,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 104,
+    "q_en": "According To Global Tuberculosis Report 2026, India's TB Mortality Declined By How Much Since 2015?",
+    "options": {
+      "A": "25%",
+      "B": "30%",
+      "C": "38%",
+      "D": "45%"
+    },
+    "ans": "C",
+    "sol_en": "Per WHO's Global Tuberculosis Report 2026, India's TB mortality declined by 38% since 2015 (compared to 35% globally), with a 94% treatment success rate.",
+    "sol_or": "WHO ର ବିଶ୍ୱ ଯକ୍ଷ୍ମା ରିପୋର୍ଟ ୨୦୨୬ ଅନୁଯାୟୀ ୨୦୧୫ ପରଠାରୁ ଭାରତରେ TB ଜନିତ ମୃତ୍ୟୁ ହାର ୩୮% ହ୍ରାସ ପାଇଛି।"
+  },
+  {
+    "id": 89,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 105,
+    "q_en": "What is the rank of India in Climate Change Performance Index 2027?",
+    "options": {
+      "A": "28",
+      "B": "11",
+      "C": "08",
+      "D": "12"
+    },
+    "ans": "A",
+    "sol_en": "Released at COP31 by Germanwatch, New Climate Institute & CAN: India ranked 28th (Score: 60.85). Ranks 1–3 were left empty; Denmark ranked 4th (highest) and Lithuania 5th; Iran ranked last.",
+    "sol_or": "COP31ରେ ପ୍ରକାଶିତ ଜଳବାୟୁ ପରିବର୍ତ୍ତନ ପ୍ରଦର୍ଶନ ସୂଚକାଙ୍କ (CCPI) ୨୦୨୭ରେ ଭାରତ ୨୮ତମ ସ୍ଥାନରେ (ସ୍କୋର: ୬୦.୮୫) ରହିଛି। ପ୍ରଥମ ୩ଟି ସ୍ଥାନ ଖାଲି ଥିବାବେଳେ ଡେନମାର୍କ ୪ର୍ଥ ସ୍ଥାନରେ ଅଛି।"
+  },
+  {
+    "id": 90,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 106,
+    "q_en": "Which State Topped The Ease Of Vehicle Ownership Index 2026?",
+    "options": {
+      "A": "Kerala",
+      "B": "Tamil Nadu",
+      "C": "Andhra Pradesh",
+      "D": "Delhi"
+    },
+    "ans": "C",
+    "sol_en": "Released by IndiaTech.org and Consumer VOICE: 1. Andhra Pradesh, 2. Kerala, 3. Tamil Nadu (Uttar Pradesh ranked last).",
+    "sol_or": "Ease of Vehicle Ownership Index 2026ରେ ଆନ୍ଧ୍ରପ୍ରଦେଶ ୧ମ, କେରଳ ୨ୟ ଏବଂ ତାମିଲନାଡୁ ୩ୟ ସ୍ଥାନରେ ରହିଛି।"
+  },
+  {
+    "id": 91,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 107,
+    "q_en": "Which State Topped The Access Equality Index 2026?",
+    "options": {
+      "A": "Andhra Pradesh",
+      "B": "Sikkim",
+      "C": "Goa",
+      "D": "Kerala"
+    },
+    "ans": "C",
+    "sol_en": "Released by Centre for New Economics Studies (CNES): 1. Goa, 2. Andhra Pradesh, 3. Sikkim.",
+    "sol_or": "Access Equality Index 2026ରେ ଗୋଆ ୧ମ, ଆନ୍ଧ୍ରପ୍ରଦେଶ ୨ୟ ଏବଂ ସିକ୍କିମ ୩ୟ ସ୍ଥାନ ହାସଲ କରିଛି।"
+  },
+  {
+    "id": 92,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 108,
+    "q_en": "Which State Topped NITI Aayog's India S&T Scoreboard In Research Publications?",
+    "options": {
+      "A": "Uttar Pradesh",
+      "B": "Maharashtra",
+      "C": "Karnataka",
+      "D": "Tamil Nadu"
+    },
+    "ans": "D",
+    "sol_en": "In NITI Aayog's India Science & Technology Scoreboard: 1. Tamil Nadu (44,611 research publications), 2. Uttar Pradesh (29,298), 3. Maharashtra (28,947).",
+    "sol_or": "NITI ଆୟୋଗର India S&T Scoreboard ରେ ଗବେଷଣା ପ୍ରକାଶନ କ୍ଷେତ୍ରରେ ତାମିଲନାଡୁ (୪୪,୬୧୧) ୧ମ, ଉତ୍ତରପ୍ରଦେଶ ୨ୟ ଏବଂ ମହାରାଷ୍ଟ୍ର ୩ୟ ସ୍ଥାନରେ ଅଛି।"
+  },
+  {
+    "id": 93,
+    "type": "Main MCQ",
+    "category": "Index & Economy",
+    "page": 109,
+    "q_en": "Which Indian Institution Ranked Highest In QS Asia Rankings 2027?",
+    "options": {
+      "A": "IIT Bombay",
+      "B": "IISc Bengaluru",
+      "C": "IIT Delhi",
+      "D": "IIT Madras"
+    },
+    "ans": "C",
+    "sol_en": "IIT Delhi ranked highest among Indian institutions at 66th in Asia (followed by IISc Bengaluru at 79th). Top in Asia: 1. University of Hong Kong, 2. Peking University.",
+    "sol_or": "QS ଏସିଆ ରାଙ୍କିଙ୍ଗ୍ ୨୦୨୭ରେ IIT ଦିଲ୍ଲୀ (୬୬ତମ ସ୍ଥାନ) ଭାରତର ଶୀର୍ଷ ଶିକ୍ଷାନୁଷ୍ଠାନ ହୋଇଥିବାବେଳେ IISc ବେଙ୍ଗାଲୁରୁ (୭୯ତମ) ୨ୟ ସ୍ଥାନରେ ଅଛି।"
+  },
+  {
+    "id": 94,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 111,
+    "q_en": "Ex Naseem Al Bahr 2026 Was Conducted Between Which Countries?",
+    "options": {
+      "A": "India And UAE",
+      "B": "India And Oman",
+      "C": "India And Iran",
+      "D": "India & Saudi Arabia"
+    },
+    "ans": "B",
+    "sol_en": "The 15th edition of bilateral naval exercise 'Naseem Al Bahr' (Sea Breeze) between India (INS Surat) and Oman was held in Muscat & Al Batinah maritime area, Oman.",
+    "sol_or": "ଭାରତୀୟ ନୌସେନା (INS ସୁରଟ) ଓ ଓମାନ ମଧ୍ୟରେ ୧୫ତମ 'ନସୀମ୍ ଅଲ୍ ବହର ୨୦୨୬' ନୌସେନା ଅଭ୍ୟାସ ଓମାନଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 95,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 112,
+    "q_en": "Exercise RAHAT MITRA 2026 Was Conducted Between Which Two Countries?",
+    "options": {
+      "A": "India & Bangladesh",
+      "B": "India And Myanmar",
+      "C": "India And Thailand",
+      "D": "India And Nepal"
+    },
+    "ans": "B",
+    "sol_en": "The 1st bilateral tri-services HADR exercise 'RAHAT MITRA 2026' between India and Myanmar was held in Chennai, Tamil Nadu (Theme: 'Together For Humanity, Stronger Through Partnership').",
+    "sol_or": "ଭାରତ ଏବଂ ମିଆଁମାର ମଧ୍ୟରେ ପ୍ରଥମ ତ୍ରି-ସେନା ବିପର୍ଯ୍ୟୟ ସହାୟତା ଅଭ୍ୟାସ 'ରାହତ ମିତ୍ର ୨୦୨୬' ଚେନ୍ନାଇଠାରେ ଆୟୋଜିତ ହୋଇଛି।"
+  },
+  {
+    "id": 96,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 113,
+    "q_en": "Which Country Hosted Malabar Exercise 2026?",
+    "options": {
+      "A": "India",
+      "B": "Japan",
+      "C": "Australia",
+      "D": "USA"
+    },
+    "ans": "B",
+    "sol_en": "The 30th edition of Malabar Naval Exercise (QUAD countries: India, USA, Japan, Australia) was hosted by Japan at Yokosuka, with INS Sahyadri representing India.",
+    "sol_or": "୩୦ତମ ମାଲାବାର ନୌସେନା ଅଭ୍ୟାସ ୨୦୨୬ ଜାପାନର ୟୋକୋସୁକାଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି, ଯେଉଁଥିରେ ଭାରତର INS ସହ୍ୟାଦ୍ରି ଅଂଶଗ୍ରହଣ କରିଥିଲା।"
+  },
+  {
+    "id": 97,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 114,
+    "q_en": "Exercise 'Tiger TRIUMPH 2026' Has Been Conducted Between India & Which Country?",
+    "options": {
+      "A": "France",
+      "B": "UAE",
+      "C": "Indonesia",
+      "D": "USA"
+    },
+    "ans": "D",
+    "sol_en": "The 5th edition of bilateral tri-service HADR exercise 'Tiger TRIUMPH 2026' between India and the USA was conducted at Visakhapatnam, Andhra Pradesh.",
+    "sol_or": "ଭାରତ ଓ ଆମେରିକା (USA) ମଧ୍ୟରେ ୫ମ ତ୍ରି-ସେନା ଅଭ୍ୟାସ 'ଟାଇଗର ଟ୍ରାୟମ୍ଫ ୨୦୨୬' ବିଶାଖାପାଟଣାଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 98,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 115,
+    "q_en": "India Conducted Ex Mitra Shakti 2026 With Which Country?",
+    "options": {
+      "A": "Bangladesh",
+      "B": "Bhutan",
+      "C": "Sri Lanka",
+      "D": "Philippines"
+    },
+    "ans": "C",
+    "sol_en": "The 12th edition of annual joint military exercise 'Mitra Shakti 2026' between India and Sri Lanka was held at Maduru Oya, Sri Lanka.",
+    "sol_or": "ଭାରତ ଏବଂ ଶ୍ରୀଲଙ୍କା ମଧ୍ୟରେ ୧୨ତମ ବାର୍ଷିକ ସାମରିକ ଅଭ୍ୟାସ 'ମିତ୍ର ଶକ୍ତି ୨୦୨୬' ଶ୍ରୀଲଙ୍କାର ମାଦୁରୁ ଓୟାଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 99,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 116,
+    "q_en": "Harimau Shakti 2026 Is A Joint Military Exercise Between India And Which Country?",
+    "options": {
+      "A": "Malaysia",
+      "B": "Indonesia",
+      "C": "Thailand",
+      "D": "Vietnam"
+    },
+    "ans": "A",
+    "sol_en": "The 6th edition of joint military exercise 'Harimau Shakti 2026' between India and Malaysia was held at Ipoh, Malaysia (19–30 Nov 2026).",
+    "sol_or": "ଭାରତ ଓ ମାଲେସିଆ ସେନା ମଧ୍ୟରେ ୬ଷ୍ଠ 'ହରିମାଉ ଶକ୍ତି ୨୦୨୬' ସମରାଭ୍ୟାସ ମାଲେସିଆର ଇପୋହଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି।"
+  },
+  {
+    "id": 100,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 117,
+    "q_en": "IMNEX-26 Is A Joint Naval Exercise Between Which Two Countries?",
+    "options": {
+      "A": "India And Myanmar",
+      "B": "India And Bangladesh",
+      "C": "India And Thailand",
+      "D": "India And Indonesia"
+    },
+    "ans": "A",
+    "sol_en": "The 8th India–Myanmar Naval Exercise (IMNEX-26) was held at Visakhapatnam with INS Rana and INS Sumedha participating, aligned with India's MAHASAGAR maritime vision.",
+    "sol_or": "୮ମ ଭାରତ–ମିଆଁମାର ନୌସେନା ଅଭ୍ୟାସ (IMNEX-26) ବିଶାଖାପାଟଣାଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଛି, ଯେଉଁଥିରେ INS ରାଣା ଓ INS ସୁମେଧା ଅଂଶଗ୍ରହଣ କରିଥିଲେ।"
+  },
+  {
+    "id": 101,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 118,
+    "q_en": "Which Edition Of The Nationwide Coastal Defence Exercise 'Sea Vigil' Was Conducted In 2026?",
+    "options": {
+      "A": "3rd Edition",
+      "B": "4th Edition",
+      "C": "6th Edition",
+      "D": "5th Edition"
+    },
+    "ans": "D",
+    "sol_en": "The 5th edition of pan-India coastal defence exercise 'Sea Vigil-26' was conducted by the Indian Navy covering the entire Indian coastline and EEZ.",
+    "sol_or": "ଭାରତୀୟ ନୌସେନା ଦ୍ୱାରା ସମଗ୍ର ଉପକୂଳ ସୁରକ୍ଷା ପାଇଁ ୫ମ ସଂସ୍କରଣର 'Sea Vigil-26' ଅଭ୍ୟାସ ଆୟୋଜିତ ହୋଇଛି।"
+  },
+  {
+    "id": 102,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 120,
+    "q_en": "INS Amini Was Delivered To The Indian Navy By Which Shipyard?",
+    "options": {
+      "A": "Mazagon Dock Shipbuilders",
+      "B": "Cochin Shipyard",
+      "C": "Garden Reach Shipbuilders & Engineers",
+      "D": "Goa Shipyard"
+    },
+    "ans": "C",
+    "sol_en": "INS Amini (Arnala-class Anti-Submarine Warfare Shallow Water Craft) was built by Garden Reach Shipbuilders & Engineers (GRSE), Kolkata & L&T and delivered to the Indian Navy.",
+    "sol_or": "GRSE କୋଲକାତା ଓ L&T ଦ୍ୱାରା ନିର୍ମିତ ବୁଡ଼ାଜାହାଜ ବିଧ୍ୱଂସୀ ଯୁଦ୍ଧଜାହାଜ 'INS ଅମିନୀ' ଭାରତୀୟ ନୌସେନାକୁ ହସ୍ତାନ୍ତର କରାଯାଇଛି।"
+  },
+  {
+    "id": 103,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 121,
+    "q_en": "Which Shipyard Built The ASW-SWC Ashank?",
+    "options": {
+      "A": "GRSE",
+      "B": "Cochin Shipyard",
+      "C": "Mazagon Dock",
+      "D": "Goa Shipyard"
+    },
+    "ans": "A",
+    "sol_en": "Arnala-class Anti-Submarine Warfare Shallow Water Craft (ASW-SWC) 'Ashank' was built by Garden Reach Shipbuilders and Engineers (GRSE), Kolkata.",
+    "sol_or": "ଅର୍ଣ୍ଣାଲା ଶ୍ରେଣୀର ବୁଡ଼ାଜାହାଜ ବିଧ୍ୱଂସୀ ଜାହାଜ 'ଅଶଙ୍କ' (Ashank) GRSE କୋଲକାତା ଦ୍ୱାରା ନିର୍ମିତ ହୋଇଛି।"
+  },
+  {
+    "id": 104,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 122,
+    "q_en": "Pralay Is Which Type Of Missile?",
+    "options": {
+      "A": "Quasi-Ballistic Missile",
+      "B": "Cruise Missile",
+      "C": "Anti-Satellite Missile",
+      "D": "Surface-To-Air Missile"
+    },
+    "ans": "A",
+    "sol_en": "Pralay is an indigenous surface-to-surface quasi-ballistic missile (150–500 km range) developed and flight-tested by DRDO from Dr. APJ Abdul Kalam Island, Odisha.",
+    "sol_or": "DRDO ଦ୍ୱାରା ଓଡ଼ିଶାର ଡକ୍ଟର ଏପିଜେ ଅବଦୁଲ କଲାମ ଦ୍ୱୀପରୁ ପରୀକ୍ଷଣ କରାଯାଇଥିବା 'ପ୍ରଳୟ' ହେଉଛି ଏକ ସ୍ୱଦେଶୀ କ୍ୱାସି-ବାଲିଷ୍ଟିକ୍ କ୍ଷେପଣାସ୍ତ୍ର (ରେଞ୍ଜ: ୧୫୦–୫୦୦ କି.ମି.)।"
+  },
+  {
+    "id": 105,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 123,
+    "q_en": "Which Asteroid Became Earth's Temporary Mini-Moon In 2026?",
+    "options": {
+      "A": "2024 PT5",
+      "B": "2026 QQ8",
+      "C": "2025 PN7",
+      "D": "2020 CD3"
+    },
+    "ans": "B",
+    "sol_en": "Asteroid '2026 QQ8' was captured temporarily by Earth's gravity as a mini-moon in 2026.",
+    "sol_or": "କ୍ଷୁଦ୍ରଗ୍ରହ '2026 QQ8' ୨୦୨୬ରେ ପୃଥିବୀର ଅସ୍ଥାୟୀ ମିନି-ମୁନ୍ (Mini-Moon) ପାଲଟିଥିଲା।"
+  },
+  {
+    "id": 106,
+    "type": "Main MCQ",
+    "category": "Defence & Space",
+    "page": 124,
+    "q_en": "Which Company Has Received ₹64.05 Crore Support For Developing India's Indigenous AI-ELINT Satellite Constellation?",
+    "options": {
+      "A": "Skyroot Aerospace",
+      "B": "Agnikul Cosmos",
+      "C": "Pixxel",
+      "D": "Astrome Technologies"
+    },
+    "ans": "D",
+    "sol_en": "Bengaluru-based Astrome Technologies received ₹64.05 crore support from Technology Development Board (DST) to build India's indigenous 50 kg-class AI-ELINT microsatellite constellation.",
+    "sol_or": "ବେଙ୍ଗାଲୁରୁସ୍ଥିତ Astrome Technologies କୁ ସ୍ୱଦେଶୀ AI-ELINT ମାଇକ୍ରୋସାଟେଲାଇଟ୍ ନେଟୱାର୍କ ବିକଶିତ କରିବା ପାଇଁ ₹୬୪.୦୫ କୋଟି ସହାୟତା ମିଳିଛି।"
+  },
+  {
+    "id": 107,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 126,
+    "q_en": "Which Three Indian Works Were Added To UNESCO's Memory Of The World Asia-Pacific Regional Register In 2026?",
+    "options": {
+      "A": "Ramayana, Vedas And Puranas",
+      "B": "Mahabharata, Rajatarangini And Arthashastra",
+      "C": "Rigveda, Arthashastra And Manusmriti",
+      "D": "Upanishads, Gita And Meghaduta"
+    },
+    "ans": "B",
+    "sol_en": "At the 11th MOWCAP meeting in Jakarta, Indonesia, three Indian works—Arthashastra (Kautilya), Mahabharata (Ved Vyasa), and Rajatarangini (Kalhana)—were inscribed on UNESCO's Memory of the World Asia-Pacific Regional Register.",
+    "sol_or": "କୌଟିଲ୍ୟଙ୍କ 'ଅର୍ଥଶାସ୍ତ୍ର', ବେଦବ୍ୟାସଙ୍କ 'ମହାଭାରତ' ଏବଂ କହ୍ଲଣଙ୍କ 'ରାଜତରଙ୍ଗିଣୀ' କୁ ୨୦୨୬ରେ UNESCO ର Memory of the World ଏସିଆ-ପ୍ୟାସିଫିକ୍ ତାଲିକାରେ ସାମିଲ କରାଯାଇଛି।"
+  },
+  {
+    "id": 108,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 127,
+    "q_en": "The Martyrs' Memorial Of The First War Of Independence Of 1857 Was Inaugurated In Which Place?",
+    "options": {
+      "A": "Meerut, Uttar Pradesh",
+      "B": "Ambala, Haryana",
+      "C": "Jhansi, Uttar Pradesh",
+      "D": "Kanpur, Uttar Pradesh"
+    },
+    "ans": "B",
+    "sol_en": "Union Home Minister Amit Shah inaugurated the Martyrs' Memorial of the First War of Independence of 1857 at Ambala, Haryana.",
+    "sol_or": "କେନ୍ଦ୍ର ଗୃହମନ୍ତ୍ରୀ ଅମିତ ଶାହ ହରିୟାଣାର ଅମ୍ବାଲାଠାରେ ୧୮୫୭ ପ୍ରଥମ ସ୍ୱାଧୀନତା ସଂଗ୍ରାମର ଶହୀଦ ସ୍ମାରକୀର ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 109,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 128,
+    "q_en": "Yuge Yugeen Bharat Museum Is Being Developed At Which Location?",
+    "options": {
+      "A": "Mumbai",
+      "B": "New Delhi",
+      "C": "Jaipur",
+      "D": "Hyderabad"
+    },
+    "ans": "B",
+    "sol_en": "Developed by the Ministry of Culture at a cost of ₹3,230 crore, the Yuge Yugeen Bharat Museum is coming up in the North and South Block complex, New Delhi.",
+    "sol_or": "ସଂସ୍କୃତି ମନ୍ତ୍ରଣାଳୟ ଦ୍ୱାରା ₹୩,୨୩୦ କୋଟି ବ୍ୟୟରେ ନୂଆଦିଲ୍ଲୀର ନର୍ଥ ଓ ସାଉଥ୍ ବ୍ଲକ୍ ପରିସରରେ 'ଯୁଗେ ଯୁଗୀନ୍ ଭାରତ ସଂଗ୍ରହାଳୟ' ବିକଶିତ ହେଉଛି।"
+  },
+  {
+    "id": 110,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 129,
+    "q_en": "Ranivas Mound Was Recently Declared A Monument Of National Importance In Which State?",
+    "options": {
+      "A": "Uttar Pradesh",
+      "B": "Bihar",
+      "C": "Jharkhand",
+      "D": "West Bengal"
+    },
+    "ans": "B",
+    "sol_en": "Located at Kesariya in East Champaran district, Bihar, Ranivas Mound was declared a Monument of National Importance under the AMASR Act, 1958.",
+    "sol_or": "ବିହାରର ପୂର୍ବ ଚମ୍ପାରଣ ଜିଲ୍ଲାର କେଶରିଆସ୍ଥିତ 'ରାନୀବାସ ଟିଲା' (Ranivas Mound) କୁ ଜାତୀୟ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସ୍ମାରକୀ ଭାବେ ଘୋଷଣା କରାଯାଇଛି।"
+  },
+  {
+    "id": 111,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 130,
+    "q_en": "Which Country Dedicated Buddhist Stupa No. 76 To PM Narendra Modi?",
+    "options": {
+      "A": "Bhutan",
+      "B": "Sri Lanka",
+      "C": "Nepal",
+      "D": "China"
+    },
+    "ans": "A",
+    "sol_en": "King of Bhutan Jigme Khesar Namgyel Wangchuck dedicated Buddhist Stupa No. 76 to PM Narendra Modi (received on India's behalf by Union Minister Kiren Rijiju).",
+    "sol_or": "ଭୁଟାନ ରାଜା ଜିଗମେ ଖେସର ନାମଗ୍ୟେଲ ୱାଙ୍ଗଚୁକ ବୌଦ୍ଧ ସ୍ତୂପ ନଂ-୭୬ କୁ ପ୍ରଧାନମନ୍ତ୍ରୀ ନରେନ୍ଦ୍ର ମୋଦୀଙ୍କୁ ସମର୍ପିତ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 112,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 131,
+    "q_en": "Which Company Signed An MoU With The Ministry Of Culture To Digitise India's Cultural Heritage?",
+    "options": {
+      "A": "Microsoft",
+      "B": "Google Arts & Culture",
+      "C": "Meta",
+      "D": "Amazon"
+    },
+    "ans": "B",
+    "sol_en": "Google Arts & Culture signed an MoU with the Ministry of Culture for digitisation, preservation, and global sharing of India's cultural heritage.",
+    "sol_or": "ଭାରତର ସାଂସ୍କୃତିକ ଐତିହ୍ୟର ଡିଜିଟାଇଜେସନ୍ ଓ ସଂରକ୍ଷଣ ପାଇଁ ସଂସ୍କୃତି ମନ୍ତ୍ରଣାଳୟ 'Google Arts & Culture' ସହ ଚୁକ୍ତି ସ୍ୱାକ୍ଷର କରିଛି।"
+  },
+  {
+    "id": 113,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 133,
+    "q_en": "Who Is The Author Of The Book 'Sabr: Finding My Way in Cricket & Life'?",
+    "options": {
+      "A": "Steve Smith",
+      "B": "David Warner",
+      "C": "Usman Khawaja",
+      "D": "Pat Cummins"
+    },
+    "ans": "C",
+    "sol_en": "Australian cricketer Usman Khawaja authored 'Sabr: Finding My Way in Cricket & Life'.",
+    "sol_or": "ଅଷ୍ଟ୍ରେଲୀୟ କ୍ରିକେଟର୍ ଉସମାନ ଖୱାଜା 'Sabr: Finding My Way in Cricket & Life' ପୁସ୍ତକଟି ଲେଖିଛନ୍ତି।"
+  },
+  {
+    "id": 114,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 134,
+    "q_en": "Who Won The Sharjah Award For Best International Non-Fiction Book 2026?",
+    "options": {
+      "A": "Marcia Hutchinson",
+      "B": "Sonia Draga",
+      "C": "Bodour Al Qasimi",
+      "D": "Nirmala Lakshman"
+    },
+    "ans": "D",
+    "sol_en": "Nirmala Lakshman won the Sharjah Award for Best International Non-Fiction Book 2026 for her book 'The Tamils: A Portrait Of A Community'.",
+    "sol_or": "ନିର୍ମଳା ଲକ୍ଷ୍ମଣ ତାଙ୍କର ପୁସ୍ତକ 'The Tamils: A Portrait Of A Community' ପାଇଁ ଶାରଜା ଅନ୍ତର୍ଜାତୀୟ ନନ୍-ଫିକ୍ସନ୍ ବୁକ୍ ପୁରସ୍କାର ୨୦୨୬ ଜିତିଛନ୍ତି।"
+  },
+  {
+    "id": 115,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 135,
+    "q_en": "Who Is The Author Of The Memoir 'Belonging: A Journey Of Love'?",
+    "options": {
+      "A": "Sonia Gandhi",
+      "B": "Priyanka Gandhi",
+      "C": "Indira Gandhi",
+      "D": "Smriti Irani"
+    },
+    "ans": "A",
+    "sol_en": "Sonia Gandhi authored the memoir 'Belonging: A Journey Of Love' (published by HarperCollins India).",
+    "sol_or": "ସୋନିଆ ଗାନ୍ଧୀ ତାଙ୍କର ସ୍ମୃତିଗ୍ରନ୍ଥ 'Belonging: A Journey Of Love' ରଚନା କରିଛନ୍ତି।"
+  },
+  {
+    "id": 116,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 136,
+    "q_en": "Arpita Singh, Who Passed Away, Was Associated With Which Field?",
+    "options": {
+      "A": "Painting",
+      "B": "Classical Music",
+      "C": "Literature",
+      "D": "Cinema"
+    },
+    "ans": "A",
+    "sol_en": "Arpita Singh (from West Bengal) was an acclaimed Indian modernist painter and Padma Bhushan (2011) recipient.",
+    "sol_or": "ପଦ୍ମଭୂଷଣ (୨୦୧୧) ସମ୍ମାନିତ ପ୍ରସିଦ୍ଧ ଭାରତୀୟ ଚିତ୍ରଶିଳ୍ପୀ ଅର୍ପିତା ସିଂହଙ୍କ ପରଲୋକ ଘଟିଛି।"
+  },
+  {
+    "id": 117,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 138,
+    "q_en": "World Science Day For Peace And Development Is Observed Every Year On Which Date?",
+    "options": {
+      "A": "10 November",
+      "B": "5 November",
+      "C": "14 November",
+      "D": "21 November"
+    },
+    "ans": "A",
+    "sol_en": "Observed every year on 10 November. 2026 Theme: 'Common Ground Through Science Diplomacy'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୧୦ ନଭେମ୍ବରରେ ଶାନ୍ତି ଓ ବିକାଶ ପାଇଁ ବିଶ୍ୱ ବିଜ୍ଞାନ ଦିବସ ପାଳନ କରାଯାଏ (୨୦୨୬ ଥିମ୍: 'Common Ground Through Science Diplomacy')।"
+  },
+  {
+    "id": 118,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 139,
+    "q_en": "Uttarakhand Will Observe Disaster Management Day Every Year On Which Date?",
+    "options": {
+      "A": "26 November",
+      "B": "27 November",
+      "C": "28 November",
+      "D": "29 November"
+    },
+    "ans": "C",
+    "sol_en": "CM Pushkar Singh Dhami announced 28 November as Disaster Management Day in Uttarakhand, commemorating the successful rescue of 41 workers trapped in the Silkyara tunnel.",
+    "sol_or": "ସିଲକ୍ୟାରା ସୁଡ଼ଙ୍ଗରୁ ୪୧ ଜଣ ଶ୍ରମିକଙ୍କ ସଫଳ ଉଦ୍ଧାର ସ୍ମୃତିରେ ଉତ୍ତରାଖଣ୍ଡ ସରକାର ପ୍ରତିବର୍ଷ ୨୮ ନଭେମ୍ବରକୁ 'ବିପର୍ଯ୍ୟୟ ପରିଚାଳନା ଦିବସ' ଭାବେ ପାଳନ କରିବେ।"
+  },
+  {
+    "id": 119,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 140,
+    "q_en": "When Is International Day For Biosphere Reserves Observed?",
+    "options": {
+      "A": "2 November",
+      "B": "3 November",
+      "C": "5 June",
+      "D": "22 May"
+    },
+    "ans": "B",
+    "sol_en": "Observed on 3 November. India has 18 notified Biosphere Reserves (1st: Nilgiri), of which 13 are UNESCO-recognised (latest: Cold Desert Biosphere Reserve, Himachal Pradesh).",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୩ ନଭେମ୍ବରରେ ଆନ୍ତର୍ଜାତୀୟ ବାୟୋସ୍ଫିୟର ରିଜର୍ଭ ଦିବସ ପାଳିତ ହୁଏ। ଭାରତର ୧୮ଟି ବାୟୋସ୍ଫିୟର ରିଜର୍ଭ ମଧ୍ୟରୁ ୧୩ଟି UNESCO ମାନ୍ୟତାପ୍ରାପ୍ତ (ସର୍ବଶେଷ: Cold Desert, ହିମାଚଳ ପ୍ରଦେଶ)।"
+  },
+  {
+    "id": 120,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 143,
+    "q_en": "When Is World Tsunami Awareness Day Observed Each Year?",
+    "options": {
+      "A": "15 March",
+      "B": "21 June",
+      "C": "5 November",
+      "D": "29 September"
+    },
+    "ans": "C",
+    "sol_en": "Observed every year on 5 November. 2026 Theme: 'Be Tsunami Ready: Resilience Starts with You'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୫ ନଭେମ୍ବରରେ ବିଶ୍ୱ ସୁନାମୀ ସଚେତନତା ଦିବସ ପାଳନ କରାଯାଏ (୨୦୨୬ ଥିମ୍: 'Be Tsunami Ready: Resilience Starts with You')।"
+  },
+  {
+    "id": 121,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 144,
+    "q_en": "Which Day Is Celebrated As National Legal Services Day In India?",
+    "options": {
+      "A": "November 9",
+      "B": "November 5",
+      "C": "November 12",
+      "D": "November 3"
+    },
+    "ans": "A",
+    "sol_en": "National Legal Services Day is celebrated on November 9, marking the enactment of the Legal Services Authorities Act, 1987 (establishing NALSA, SLSAs, and DLSAs).",
+    "sol_or": "ଆଇନ ସେବା ପ୍ରାଧିକରଣ ଅଧିନିୟମ, ୧୯୮୭ ସ୍ମୃତିରେ ପ୍ରତିବର୍ଷ ୯ ନଭେମ୍ବରରେ 'ଜାତୀୟ ଆଇନ ସେବା ଦିବସ' ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 122,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 145,
+    "q_en": "When Is National Epilepsy Day Observed In India?",
+    "options": {
+      "A": "17 November",
+      "B": "15 August",
+      "C": "2 October",
+      "D": "26 January"
+    },
+    "ans": "A",
+    "sol_en": "National Epilepsy Day is observed in India on 17 November (while International Epilepsy Day is observed on the 2nd Monday of February).",
+    "sol_or": "ଭାରତରେ ପ୍ରତିବର୍ଷ ୧୭ ନଭେମ୍ବରରେ 'ଜାତୀୟ ମୂର୍ଚ୍ଛା ରୋଗ ଦିବସ' (National Epilepsy Day) ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 123,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 146,
+    "q_en": "When Is the International Day for the Elimination of Violence Against Women Observed?",
+    "options": {
+      "A": "10 December",
+      "B": "8 March",
+      "C": "21 June",
+      "D": "25 November"
+    },
+    "ans": "D",
+    "sol_en": "Observed every year on 25 November. 2026 Theme: 'UNiTE to End Violence Against Women and Girls'.",
+    "sol_or": "ମହିଳାଙ୍କ ବିରୋଧରେ ହିଂସା ବିଲୋପ ପାଇଁ ଅନ୍ତର୍ଜାତୀୟ ଦିବସ ପ୍ରତିବର୍ଷ ୨୫ ନଭେମ୍ବରରେ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 124,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 147,
+    "q_en": "When Is 'World Diabetes Day' Celebrated Every Year?",
+    "options": {
+      "A": "14 Nov",
+      "B": "15 Nov",
+      "C": "16 Nov",
+      "D": "17 Nov"
+    },
+    "ans": "A",
+    "sol_en": "World Diabetes Day is celebrated every year on 14 November. 2026 Theme: 'Early action on diabetes'.",
+    "sol_or": "ପ୍ରତିବର୍ଷ ୧୪ ନଭେମ୍ବରରେ ବିଶ୍ୱ ମଧୁମେହ ଦିବସ ପାଳନ କରାଯାଏ (୨୦୨୬ ଥିମ୍: 'Early action on diabetes')।"
+  },
+  {
+    "id": 125,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 148,
+    "q_en": "When Is National Unity Day Celebrated Every Year?",
+    "options": {
+      "A": "31st Oct",
+      "B": "1st Nov",
+      "C": "2nd Nov",
+      "D": "3rd Nov"
+    },
+    "ans": "A",
+    "sol_en": "National Unity Day (Rashtriya Ekta Diwas) is celebrated on 31st October on the birth anniversary of Sardar Vallabhbhai Patel (India's 1st Home Minister, Iron Man of India).",
+    "sol_or": "ଭାରତର ଲୌହମାନବ ସର୍ଦ୍ଦାର ବଲ୍ଲଭଭାଇ ପଟେଲଙ୍କ ଜନ୍ମବାର୍ଷିକୀ (୩୧ ଅକ୍ଟୋବର) କୁ ପ୍ରତିବର୍ଷ 'ଜାତୀୟ ଏକତା ଦିବସ' ଭାବେ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 126,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 149,
+    "q_en": "On whose birthday is 'Janjatiya Gaurav Divas' celebrated?",
+    "options": {
+      "A": "Jatra Bhagat",
+      "B": "Turia Bhagat",
+      "C": "Birsa Munda",
+      "D": "Sidhu Murmu"
+    },
+    "ans": "C",
+    "sol_en": "Janjatiya Gaurav Divas (Tribal Pride Day) is celebrated on 15th November on the birth anniversary of Birsa Munda ('Dharti Aaba', born 15 Nov 1875, leader of Ulgulan movement).",
+    "sol_or": "'ଧରତୀ ଆବା' ବିର୍ସା ମୁଣ୍ଡାଙ୍କ ଜନ୍ମବାର୍ଷିକୀ (୧୫ ନଭେମ୍ବର) କୁ ପ୍ରତିବର୍ଷ 'ଜନଜାତୀୟ ଗୌରବ ଦିବସ' ଭାବେ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 127,
+    "type": "Main MCQ",
+    "category": "Awards & Days",
+    "page": 150,
+    "q_en": "When Is 'Constitution Day Of India' Celebrated Every Year?",
+    "options": {
+      "A": "25 Nov",
+      "B": "26 Nov",
+      "C": "26 Jan",
+      "D": "26 Oct"
+    },
+    "ans": "B",
+    "sol_en": "Constitution Day (Samvidhan Divas) is celebrated on 26th November, marking the adoption of the Indian Constitution by the Constituent Assembly on 26 Nov 1949 (came into effect 26 Jan 1950).",
+    "sol_or": "୨୬ ନଭେମ୍ବର ୧୯୪୯ରେ ସମ୍ବିଧାନ ସଭା ଦ୍ୱାରା ଭାରତୀୟ ସମ୍ବିଧାନ ଗୃହୀତ ହୋଇଥିବାରୁ ପ୍ରତିବର୍ଷ ୨୬ ନଭେମ୍ବରରେ 'ସମ୍ବିଧାନ ଦିବସ' ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 128,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 153,
+    "q_en": "Who Inaugurated The COSMOS-Mysuru Planetarium?",
+    "options": {
+      "A": "Droupadi Murmu",
+      "B": "Narendra Modi",
+      "C": "Nirmala Sitharaman",
+      "D": "D. K. Shivakumar"
+    },
+    "ans": "B",
+    "sol_en": "PM Narendra Modi inaugurated the COSMOS-Mysuru Planetarium—India's first LED dome planetarium developed by the Indian Institute of Astrophysics (IIA) in Mysuru, Karnataka.",
+    "sol_or": "ପ୍ରଧାନମନ୍ତ୍ରୀ ନରେନ୍ଦ୍ର ମୋଦୀ କର୍ଣ୍ଣାଟକର ମହୀଶୂରଠାରେ ଭାରତର ପ୍ରଥମ LED ଡୋମ୍ ପ୍ଲାନେଟାରିୟମ୍ 'COSMOS-Mysuru' ର ଉଦ୍‌ଘାଟନ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 129,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 154,
+    "q_en": "Where Is India's Largest Underground LPG Storage Located?",
+    "options": {
+      "A": "Mangaluru, Karnataka",
+      "B": "Visakhapatnam, Andhra Pradesh",
+      "C": "Padur, Karnataka",
+      "D": "Chandikhol, Odisha"
+    },
+    "ans": "A",
+    "sol_en": "Developed by MEIL at a cost of ₹854 crore and dedicated to the nation by PM Narendra Modi, India's largest underground LPG storage (80,000 MT capacity) is located in Mangaluru, Karnataka.",
+    "sol_or": "କର୍ଣ୍ଣାଟକର ମାଙ୍ଗାଲୁରୁଠାରେ ୮୦,୦୦୦ ମେଟ୍ରିକ୍ ଟନ୍ କ୍ଷମତା ବିଶିଷ୍ଟ ଭାରତର ବୃହତ୍ତମ ଭୂତଳ LPG ଭଣ୍ଡାର ନିର୍ମିତ ହୋଇଛି।"
+  },
+  {
+    "id": 130,
+    "type": "Main MCQ",
+    "category": "National & Schemes",
+    "page": 155,
+    "q_en": "What Is The Name Of Delhi's First Yamuna River Cruise Service?",
+    "options": {
+      "A": "Ganga Vilas",
+      "B": "Namo Yamuna River Safari",
+      "C": "Yamuna Express Cruise",
+      "D": "Bharat River Safari"
+    },
+    "ans": "B",
+    "sol_en": "'Namo Yamuna River Safari' is Delhi's first Yamuna river cruise service operating on the Sonia Vihar–Jagatpur stretch (National Waterway-110).",
+    "sol_or": "ଦିଲ୍ଲୀର ସୋନିଆ ବିହାରରୁ ଜଗତପୁର (ଜାତୀୟ ଜଳପଥ-୧୧୦) ମଧ୍ୟରେ ଆରମ୍ଭ ହୋଇଥିବା ପ୍ରଥମ ଯମୁନା ନଦୀ କ୍ରୁଜ୍ ସେବାର ନାମ 'Namo Yamuna River Safari' ରଖାଯାଇଛି।"
+  },
+  {
+    "id": 131,
+    "type": "Main MCQ",
+    "category": "International & Summits",
+    "page": 157,
+    "q_en": "Which Country Became The First To Completely Skip Its UN Human Rights Council Review?",
+    "options": {
+      "A": "China",
+      "B": "United States",
+      "C": "Russia",
+      "D": "Israel"
+    },
+    "ans": "B",
+    "sol_en": "The United States became the first country to completely skip its UN Human Rights Council (UNHRC, HQ Geneva) Universal Periodic Review.",
+    "sol_or": "ଆମେରିକା (United States) ମିଳିତ ଜାତିସଂଘ ମାନବାଧିକାର ପରିଷଦ (UNHRC) ର ସମୀକ୍ଷାକୁ ସମ୍ପୂର୍ଣ୍ଣ ଏଡ଼ାଇବାରେ ପ୍ରଥମ ଦେଶ ହୋଇଛି।"
+  },
+  {
+    "id": 132,
+    "type": "Main MCQ",
+    "category": "Environment & Culture",
+    "page": 158,
+    "q_en": "Where Was Bay Of Bengal Network Of Ocean Researchers For Fisheries (BOB-NOR) Launched?",
+    "options": {
+      "A": "Kochi, Kerala",
+      "B": "Colombo, Sri Lanka",
+      "C": "Chennai, Tamil Nadu",
+      "D": "Dhaka, Bangladesh"
+    },
+    "ans": "A",
+    "sol_en": "Launched at ICAR-Central Marine Fisheries Research Institute (CMFRI), Kochi, Kerala by India, Sri Lanka, Bangladesh & Maldives to study fisheries dynamics in the Bay of Bengal.",
+    "sol_or": "କେରଳର କୋଚିସ୍ଥିତ ICAR-CMFRI ଠାରେ ଭାରତ, ଶ୍ରୀଲଙ୍କା, ବାଂଲାଦେଶ ଓ ମାଳଦ୍ୱୀପ ମିଳିତ ଭାବେ 'BOB-NOR' ନେଟୱାର୍କ ଆରମ୍ଭ କରିଛନ୍ତି।"
+  },
+  {
+    "id": 133,
+    "type": "Extra Fact MCQ",
+    "category": "National & Schemes",
+    "page": 3,
+    "q_en": "Which four major schemes are covered under the e-Anudaan Portal of the Ministry of Social Justice & Empowerment?",
+    "options": {
+      "A": "NAPDDR, SMILE, AVYAY & SHRESHTA",
+      "B": "PM-AJAY, NAMASTE, SMILE & PM-DAKSH",
+      "C": "NAPDDR, PM-KISAN, AVYAY & SHRESHTA",
+      "D": "SMILE, UJJWALA, AVYAY & SHRESHTA"
+    },
+    "ans": "A",
+    "sol_en": "Page 3 lists four major schemes covered under e-Anudaan: NAPDDR (Drug Demand Reduction), SMILE (Transgender & Beggars rehabilitation), AVYAY (Atal Vayo Abhyuday Yojana for senior citizens), and SHRESHTA (Residential education for SC students).",
+    "sol_or": "e-Anudaan ପୋର୍ଟାଲ ଅଧୀନରେ ୪ଟି ପ୍ରମୁଖ ଯୋଜନା ଅନ୍ତର୍ଭୁକ୍ତ: NAPDDR, SMILE (ଟ୍ରାନ୍ସଜେଣ୍ଡର ଓ ଭିକ୍ଷୁକ ଥଇଥାନ), AVYAY (ବରିଷ୍ଠ ନାଗରିକ କଲ୍ୟାଣ) ଏବଂ SHRESHTA (SC ଛାତ୍ରଛାତ୍ରୀଙ୍କ ଆବାସିକ ଶିକ୍ଷା)।"
+  },
+  {
+    "id": 134,
+    "type": "Extra Fact MCQ",
+    "category": "Index & Economy",
+    "page": 8,
+    "q_en": "Which water channel separates the Andaman Islands from the Nicobar Islands, and what is the renamed capital of Andaman & Nicobar Islands?",
+    "options": {
+      "A": "10 Degree Channel; Vijaya Puram (Port Blair)",
+      "B": "9 Degree Channel; Vijaya Puram (Port Blair)",
+      "C": "Duncan Passage; Swaraj Dweep",
+      "D": "8 Degree Channel; Shaheed Dweep"
+    },
+    "ans": "A",
+    "sol_en": "The 10 Degree Channel separates Andaman and Nicobar Islands, and its capital Port Blair was renamed Vijaya Puram (Lt. Gov: Devendra Kumar Joshi; Lok Sabha seats: 1).",
+    "sol_or": "୧୦ ଡିଗ୍ରୀ ଚ୍ୟାନେଲ୍ ଆଣ୍ଡାମାନ ଓ ନିକୋବର ଦ୍ୱୀପପୁଞ୍ଜକୁ ପୃଥକ କରେ ଏବଂ ଏହାର ରାଜଧାନୀ ପୋର୍ଟ ବ୍ଲେୟାରର ନୂଆ ନାମ 'ବିଜୟା ପୁରମ୍' (Vijaya Puram) ରଖାଯାଇଛି।"
+  },
+  {
+    "id": 135,
+    "type": "Extra Fact MCQ",
+    "category": "International & Summits",
+    "page": 13,
+    "q_en": "What is the '35-By-35 Electrification Target' agreed upon as a major outcome of COP31?",
+    "options": {
+      "A": "Increase electricity share in total energy consumption to 35% by 2035",
+      "B": "Reduce carbon emissions by 35% by 2035",
+      "C": "Achieve 35% solar power in 35 countries",
+      "D": "Provide $35 billion climate finance by 2035"
+    },
+    "ans": "A",
+    "sol_en": "COP31 outcomes (page 13): '35-By-35 Electrification Target' aims to increase electricity's share in total energy consumption to 35% by 2035, alongside initiating the Second Global Stocktake (GST) of the Paris Agreement.",
+    "sol_or": "COP31 ସମ୍ମିଳନୀର ପ୍ରମୁଖ ଫଳାଫଳ ସ୍ୱରୂପ ୨୦୩୫ ସୁଦ୍ଧା ମୋଟ ଶକ୍ତି ବ୍ୟବହାରରେ ବିଦ୍ୟୁତର ଅଂଶକୁ ୩୫% କୁ ବୃଦ୍ଧି କରିବା ପାଇଁ '35-By-35' ଲକ୍ଷ୍ୟ ରଖାଯାଇଛି।"
+  },
+  {
+    "id": 136,
+    "type": "Extra Fact MCQ",
+    "category": "Index & Economy",
+    "page": 103,
+    "q_en": "Which town in Odisha won Rank 1 in the 'Swachh Coastal Town' category at Swachh Survekshan Awards 2025–26?",
+    "options": {
+      "A": "Puri",
+      "B": "Gopalpur",
+      "C": "Paradip",
+      "D": "Chandipur"
+    },
+    "ans": "A",
+    "sol_en": "In the Swachh Survekshan 2025–26 table (page 103), Puri (Odisha) ranked 1st in 'Swachh Coastal Town' (ahead of Alappuzha and Ratnagiri). Other Rank 1 winners: Ujjain (3–10 lakh pop.), Ahmedabad–Sanand (Swachh Shehar Jodi), Rudrapur (Clean Himalayan City), Rewa (Swachh River Front Town).",
+    "sol_or": "ସ୍ୱଚ୍ଛ ସର୍ବେକ୍ଷଣ ୨୦୨୫–୨୬ ତାଲିକା ଅନୁଯାୟୀ ଓଡ଼ିଶାର ପୁରୀ ସହର 'ସ୍ୱଚ୍ଛ ଉପକୂଳବର୍ତ୍ତୀ ସହର' (Swachh Coastal Town) ବର୍ଗରେ ଦେଶରେ ପ୍ରଥମ ସ୍ଥାନ ଅଧିକାର କରିଛି।"
+  },
+  {
+    "id": 137,
+    "type": "Extra Fact MCQ",
+    "category": "Awards & Days",
+    "page": 141,
+    "q_en": "On whose birth anniversary is National Education Day celebrated on 11th November, and what was the 2026 theme of World Pneumonia Day (12th Nov)?",
+    "options": {
+      "A": "Maulana Abul Kalam Azad; A New Era of Pneumonia Control",
+      "B": "Dr. S. Radhakrishnan; Healthy Lungs for All",
+      "C": "Maulana Abul Kalam Azad; Stop Pneumonia Now",
+      "D": "C. V. Raman; Breath of Life"
+    },
+    "ans": "A",
+    "sol_en": "National Education Day (11 Nov) honours India's 1st Education Minister Maulana Abul Kalam Azad. World Pneumonia Day (12 Nov) 2026 theme: 'A New Era of Pneumonia Control'. Also: World Radiology Day = 8 Nov (X-ray discovered by Wilhelm Röntgen in 1895).",
+    "sol_or": "ଭାରତର ପ୍ରଥମ ଶିକ୍ଷାମନ୍ତ୍ରୀ ମୌଲାନା ଅବଦୁଲ କଲାମ ଆଜାଦଙ୍କ ଜନ୍ମବାର୍ଷିକୀ (୧୧ ନଭେମ୍ବର) କୁ ଜାତୀୟ ଶିକ୍ଷା ଦିବସ ଭାବେ ପାଳନ କରାଯାଏ।"
+  },
+  {
+    "id": 138,
+    "type": "Extra Fact MCQ",
+    "category": "National & Schemes",
+    "page": 151,
+    "q_en": "How many Indian States and Union Territories celebrate their Formation Day on 1st November?",
+    "options": {
+      "A": "8 States & 5 UTs",
+      "B": "7 States & 4 UTs",
+      "C": "9 States & 3 UTs",
+      "D": "6 States & 5 UTs"
+    },
+    "ans": "A",
+    "sol_en": "8 States (Chhattisgarh, Haryana, Andhra Pradesh, Karnataka, Kerala, Madhya Pradesh, Punjab, Tamil Nadu) and 5 UTs (Lakshadweep, Puducherry, Andaman & Nicobar Islands, Chandigarh, Delhi) celebrate Formation Day on 1st November.",
+    "sol_or": "୧ ନଭେମ୍ବରରେ ଭାରତର ୮ଟି ରାଜ୍ୟ (ଛତିଶଗଡ଼, ହରିୟାଣା, ଆନ୍ଧ୍ରପ୍ରଦେଶ, କର୍ଣ୍ଣାଟକ, କେରଳ, ମଧ୍ୟପ୍ରଦେଶ, ପଞ୍ଜାବ, ତାମିଲନାଡୁ) ଏବଂ ୫ଟି କେନ୍ଦ୍ରଶାସିତ ଅଞ୍ଚଳ ସେମାନଙ୍କର ପ୍ରତିଷ୍ଠା ଦିବସ ପାଳନ କରନ୍ତି।"
+  },
+  {
+    "id": 139,
+    "type": "Extra Fact MCQ",
+    "category": "Awards & Days",
+    "page": 159,
+    "q_en": "Which words were named Word of the Year 2026 by Collins Dictionary and Cambridge Dictionary respectively?",
+    "options": {
+      "A": "Mogging (Collins) & Human (Cambridge)",
+      "B": "Brat (Collins) & Manifest (Cambridge)",
+      "C": "Aura (Collins) & Demure (Cambridge)",
+      "D": "Vibe (Collins) & AI (Cambridge)"
+    },
+    "ans": "A",
+    "sol_en": "From the One-Liners (pp. 159–161): Collins Dictionary's Word of the Year 2026 is 'Mogging', and Cambridge Dictionary's Word of the Year 2026 is 'Human'.",
+    "sol_or": "ୱାନ୍-ଲାଇନର୍ ତଥ୍ୟ ଅନୁଯାୟୀ Collins Dictionary ଦ୍ୱାରା 'Mogging' ଏବଂ Cambridge Dictionary ଦ୍ୱାରା 'Human' କୁ ୨୦୨୬ର Word of the Year ଘୋଷଣା କରାଯାଇଛି।"
+  },
+  {
+    "id": 140,
+    "type": "Extra Fact MCQ",
+    "category": "Index & Economy",
+    "page": 161,
+    "q_en": "Which brand became India's most valuable brand in 2026 according to Kantar BrandZ, and who was appointed DG of Akashvani?",
+    "options": {
+      "A": "Airtel ($43.2B); L. Madhu Nag",
+      "B": "TCS ($45B); Gaurav Dwivedi",
+      "C": "HDFC Bank ($40B); L. Madhu Nag",
+      "D": "Jio ($42B); Mayank Agrawal"
+    },
+    "ans": "A",
+    "sol_en": "Per Kantar BrandZ (p. 161), Airtel became India's most valuable brand in 2026 ($43.2 billion), and L. Madhu Nag was appointed Director General of Akashvani. Also: NPCI introduced 'UPI Vyapaar Saksham Scheme 2026'.",
+    "sol_or": "Kantar BrandZ ରିପୋର୍ଟ ଅନୁଯାୟୀ Airtel ($43.2 ବିଲିୟନ୍) ୨୦୨୬ରେ ଭାରତର ସବୁଠାରୁ ମୂଲ୍ୟବାନ ବ୍ରାଣ୍ଡ ହୋଇଛି ଏବଂ ଏଲ୍. ମଧୁ ନାଗ ଆକାଶବାଣୀର ମହାନିର୍ଦ୍ଦେଶକ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 141,
+    "type": "Extra Fact MCQ",
+    "category": "Appointment",
+    "page": 162,
+    "q_en": "Who has been appointed Chairperson of the Insolvency and Bankruptcy Board of India (IBBI), and who became MD & CEO of Fino Payments Bank?",
+    "options": {
+      "A": "Rahul Madan (IBBI) & Pratap Singh (Fino Payments Bank)",
+      "B": "Ravi Mital (IBBI) & Rishi Gupta (Fino Payments Bank)",
+      "C": "Rahul Madan (IBBI) & Rishi Gupta (Fino Payments Bank)",
+      "D": "M. S. Sahoo (IBBI) & Pratap Singh (Fino Payments Bank)"
+    },
+    "ans": "A",
+    "sol_en": "From One-Liners (pp. 162–163): Rahul Madan was appointed Chairperson of IBBI, and Pratap Singh became MD & CEO of Fino Payments Bank. Also: Travel + Leisure named India 'Destination of the Year 2027'.",
+    "sol_or": "ରାହୁଲ ମଦନ IBBI ର ଅଧ୍ୟକ୍ଷ ଏବଂ ପ୍ରତାପ ସିଂହ ଫିନୋ ପେମେଣ୍ଟସ୍ ବ୍ୟାଙ୍କର MD ଓ CEO ଭାବେ ନିଯୁକ୍ତ ହୋଇଛନ୍ତି।"
+  },
+  {
+    "id": 142,
+    "type": "Extra Fact MCQ",
+    "category": "Sports",
+    "page": 163,
+    "q_en": "Who won the ICC Women's and Men's Player of the Month Awards for October 2026?",
+    "options": {
+      "A": "Deepti Sharma (India) & Marco Jansen (South Africa)",
+      "B": "Smriti Mandhana (India) & Kagiso Rabada (South Africa)",
+      "C": "Harmanpreet Kaur (India) & Jasprit Bumrah (India)",
+      "D": "Deepti Sharma (India) & Rachin Ravindra (New Zealand)"
+    },
+    "ans": "A",
+    "sol_en": "Deepti Sharma (India) won the ICC Women's Player of the Month for October 2026, and Marco Jansen (South Africa) won the Men's award.",
+    "sol_or": "ଅକ୍ଟୋବର ୨୦୨୬ ପାଇଁ ଭାରତର ଦୀପ୍ତି ଶର୍ମା ICC ମହିଳା ପ୍ଲେୟାର ଅଫ୍ ଦି ମନ୍ଥ ଏବଂ ଦକ୍ଷିଣ ଆଫ୍ରିକାର ମାର୍କୋ ଜାନସେନ୍ ପୁରୁଷ ପ୍ଲେୟାର ଅଫ୍ ଦି ମନ୍ଥ ପୁରସ୍କାର ଜିତିଛନ୍ତି।"
+  }
+];
+
+    const state = {
+      currentIndex: 0,
+      selected: {},   // id -> 'A'|'B'|'C'|'D'
+      solVisible: {}  // id -> boolean
+    };
+
+    const typeFilter = document.getElementById("type-filter");
+    const catFilter = document.getElementById("cat-filter");
+    const cardMount = document.getElementById("card-mount");
+
+    function getFiltered() {
+      const t = typeFilter.value;
+      const c = catFilter.value;
+      return QUESTIONS.filter(q => {
+        if (t !== "ALL" && q.type !== t) return false;
+        if (c !== "ALL" && q.category !== c) return false;
+        return true;
+      });
+    }
+
+    function updateHeaderStats(filteredList) {
+      const total = QUESTIONS.length;
+      const attemptedIds = Object.keys(state.selected);
+      let correct = 0;
+      attemptedIds.forEach(id => {
+        const q = QUESTIONS.find(x => x.id === Number(id));
+        if (q && state.selected[id] === q.ans) correct++;
+      });
+      const wrong = attemptedIds.length - correct;
+
+      document.getElementById("pill-prog").textContent = `${attemptedIds.length} / ${total}`;
+      document.getElementById("pill-correct").textContent = `✓ ${correct}`;
+      document.getElementById("pill-wrong").textContent = `✗ ${wrong}`;
+
+      const pct = filteredList.length > 0 ? (((state.currentIndex + 1) / filteredList.length) * 100) : 0;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function chooseOption(qId, key) {
+      state.selected[qId] = key;
+      state.solVisible[qId] = true;
+      renderCard();
+    }
+
+    function toggleSol(qId) {
+      state.solVisible[qId] = !state.solVisible[qId];
+      renderCard();
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCard();
+      }
+    }
+
+    function goNext() {
+      const list = getFiltered();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderCard();
+      }
+    }
+
+    function jumpTo(val, maxLen) {
+      const num = parseInt(val, 10);
+      if (!isNaN(num) && num >= 1 && num <= maxLen) {
+        state.currentIndex = num - 1;
+        renderCard();
+      }
+    }
+
+    function resetAll() {
+      state.selected = {};
+      state.solVisible = {};
+      state.currentIndex = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      const list = getFiltered();
+      if (list.length === 0) {
+        cardMount.innerHTML = `<div class="quiz-card"><p style="text-align:center;color:#64748b;">No questions available for this filter.</p></div>`;
+        updateHeaderStats(list);
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const chosen = state.selected[q.id];
+      const showSol = Boolean(state.solVisible[q.id]);
+      const isExtra = q.type === "Extra Fact MCQ";
+
+      const optionsHtml = ["A", "B", "C", "D"].map(k => {
+        let cls = "opt-btn";
+        if (chosen) {
+          if (k === q.ans) cls += " correct";
+          else if (k === chosen && chosen !== q.ans) cls += " wrong";
+        }
+        return `
+          <button type="button" class="${cls}" onclick="chooseOption(${q.id}, '${k}')">
+            <span class="opt-badge">${k}</span>
+            <span>${q.options[k]}</span>
+          </button>
+        `;
+      }).join("");
+
+      let headerClass = "neutral";
+      let statusTitle = `Correct Answer: ${q.ans} (${q.options[q.ans]})`;
+      if (chosen) {
+        if (chosen === q.ans) {
+          headerClass = "right";
+          statusTitle = `✓ Correct! Answer: ${q.ans} (${q.options[q.ans]})`;
+        } else {
+          headerClass = "wrong";
+          statusTitle = `✗ Wrong (You picked ${chosen}) • Correct Answer: ${q.ans} (${q.options[q.ans]})`;
+        }
+      }
+
+      const odiaHtml = q.sol_or
+        ? `<div class="odia-box"><strong>Important Fact (ଓଡ଼ିଆରେ):</strong> (${q.sol_or})</div>`
+        : "";
+
+      cardMount.innerHTML = `
+        <div class="quiz-card">
+          <div class="card-top">
+            <span class="q-counter">Question ${state.currentIndex + 1} of ${list.length}</span>
+            <span class="tag ${isExtra ? "extra" : ""}">${q.type}</span>
+            <span class="tag">${q.category}</span>
+            <div class="jump-wrap">
+              <span>Go to:</span>
+              <input type="number" min="1" max="${list.length}" value="${state.currentIndex + 1}" onchange="jumpTo(this.value, ${list.length})" />
+            </div>
+          </div>
+
+          <div class="question-text">${q.q_en}</div>
+
+          <div class="options-list">${optionsHtml}</div>
+
+          <div class="solution-panel ${showSol ? "show" : ""}">
+            <div class="sol-header ${headerClass}">
+              <span>${statusTitle}</span>
+            </div>
+            <div class="sol-body">
+              <div>${q.sol_en}</div>
+              ${odiaHtml}
+            </div>
+          </div>
+
+          <div class="nav-footer">
+            <div class="nav-group">
+              <button type="button" class="btn" onclick="goPrev()" ${state.currentIndex === 0 ? "disabled" : ""}>← Previous</button>
+              <button type="button" class="btn btn-primary" onclick="goNext()" ${state.currentIndex === list.length - 1 ? "disabled" : ""}>Next →</button>
+            </div>
+            <div class="nav-group">
+              <button type="button" class="btn btn-ghost" onclick="toggleSol(${q.id})">${showSol ? "Hide Solution" : "View Solution"}</button>
+              <button type="button" class="btn" onclick="resetAll()">Reset</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      updateHeaderStats(list);
+    }
+
+    typeFilter.addEventListener("change", () => { state.currentIndex = 0; renderCard(); });
+    catFilter.addEventListener("change", () => { state.currentIndex = 0; renderCard(); });
+
+    // Keyboard shortcuts: Left/Right arrows for Prev/Next, A/B/C/D to answer
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      const list = getFiltered();
+      if (!list.length) return;
+      const q = list[state.currentIndex];
+      if (e.key === "ArrowRight") goNext();
+      else if (e.key === "ArrowLeft") goPrev();
+      else if (["a", "b", "c", "d"].includes(e.key.toLowerCase())) {
+        chooseOption(q.id, e.key.toUpperCase());
+      }
+    });
+
+    renderCard();
+  </script>
+</body>
+</html>
