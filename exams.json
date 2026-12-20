@@ -29,7 +29,9 @@
     }
   },
   "OSTET ARTS": {
-    "subjects": {},
+    "subjects": {
+      "HISTORY": ""
+    },
     "price": 500,
     "days": 365
   }
