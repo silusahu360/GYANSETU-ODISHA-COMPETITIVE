@@ -27,5 +27,10 @@
       "CHILD DEVELOPMENT": "",
       "SUBJECT CONTENT": ""
     }
+  },
+  "OSTET ARTS": {
+    "subjects": {},
+    "price": 500,
+    "days": 365
   }
 }
