@@ -1,0 +1,31 @@
+{
+  "SSB TGT ARTS": {
+    "price": 699,
+    "days": 365,
+    "subjects": {
+      "CURRENT AFFAIRS": "",
+      "ODIA": "",
+      "ENGLISH": "",
+      "PEDAGOGY": "https://drive.google.com/drive/folders/PASTE_FOLDER_ID_HERE",
+      "CHILD DEVELOPMENT": ""
+    }
+  },
+  "OTET PAPER 1": {
+    "price": 499,
+    "days": 365,
+    "subjects": {
+      "PEDAGOGY": "",
+      "CHILD DEVELOPMENT": "",
+      "SUBJECT CONTENT": ""
+    }
+  },
+  "OTET PAPER 2": {
+    "price": 499,
+    "days": 365,
+    "subjects": {
+      "PEDAGOGY": "",
+      "CHILD DEVELOPMENT": "",
+      "SUBJECT CONTENT": ""
+    }
+  }
+}
