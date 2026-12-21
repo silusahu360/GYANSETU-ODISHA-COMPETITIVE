@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GyanSetu Odisha · Pricing and Policies</title>
+<style>body{font-family:sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.6}table{width:100%;border-collapse:collapse}td{border:1px solid #ccc;padding:6px}</style></head><body>
+<h1>GyanSetu Odisha</h1>
+<p><a href="index.html">Home</a> · <a href="#pricing">Pricing</a> · <a href="#contact">Contact</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#refund">Refund</a></p>
+<p>GyanSetu Odisha is a learning app with study notes and MCQ practice for Odisha competitive examinations, run by Sangram Sahu.</p>
+<h2 id="pricing">Pricing</h2><p>Digital study notes, one-time payment per exam (INR).</p><table><tr><td>OAVS</td><td>₹99</td></tr><tr><td>OSSSC RI / ARI / AMIN</td><td>₹99</td></tr><tr><td>OSSSC CRE / JA</td><td>₹99</td></tr><tr><td>OSSSC FOREST GUARD</td><td>₹499</td></tr><tr><td>OSSSC EXCISE CONSTABLE</td><td>₹99</td></tr><tr><td>ODISHA POLICE SI</td><td>₹699</td></tr><tr><td>ODISHA POLICE CONSTABLE</td><td>₹99</td></tr><tr><td>SSB ODISHA JUNIOR ASSISTANT</td><td>₹99</td></tr><tr><td>ODISHA TGT</td><td>₹699</td></tr><tr><td>OTET / OSSTET</td><td>₹499</td></tr><tr><td>RAILWAY GROUP D</td><td>₹99</td></tr><tr><td>RAILWAY NTPC</td><td>₹99</td></tr><tr><td>SSC / CHSL / MTS</td><td>₹99</td></tr><tr><td>BANKING / IBPS</td><td>₹99</td></tr><tr><td>OTHER EXAMS</td><td>₹99</td></tr></table>
+<h2 id="contact">Contact Us</h2><p>Sangram Sahu<br>Email: <a href="mailto:Gyansetuodisha@gmail.com">Gyansetuodisha@gmail.com</a><br>Phone: <a href="tel:+918338090291">+91 8338090291</a></p>
+<h2 id="terms">Terms and Conditions</h2><ul>
+<li>A purchase gives access to the notes of the selected exam for personal study only.</li>
+<li>Do not copy, resell or share the notes.</li>
+<li>Access is saved on the device used for purchase. Clearing app data or changing the device can remove it. Contact us with your Payment ID.</li>
+<li>We do not guarantee any exam result. We are not a government organisation.</li></ul>
+<p><b>Delivery:</b> Digital only. Notes unlock in the app after successful payment. Nothing is shipped.</p>
+<h2 id="privacy">Privacy Policy</h2><ul>
+<li>Payments are processed by Razorpay. We do not see or store your card, bank or UPI PIN details.</li>
+<li>Our server stores the payment ID, order ID, exam name, amount and time of purchase.</li>
+<li>Study progress and bookmarks are saved on your device.</li>
+<li>We do not sell your data. For questions, contact us by email.</li></ul>
+<h2 id="refund">Refund and Cancellation Policy</h2><p>Digital notes cannot be cancelled or refunded once unlocked. If you were charged twice, or money was deducted but the notes did not unlock, email us within 7 days with your Payment ID. Approved refunds go to the original payment method in 5 to 7 working days.</p>
+<script>
+fetch("exams.json?t=" + Date.now()).then(r => r.json()).then(cfg => {
+  const table = document.querySelector("table");
+  Object.keys(cfg).forEach(name => {
+    if (!(Number(cfg[name].price) > 0)) return;
+    let row = [...table.rows].find(r => r.cells[0].textContent === name);
+    if (!row) { row = table.insertRow(); row.insertCell().textContent = name; row.insertCell(); }
+    row.cells[1].textContent = "₹" + cfg[name].price;
+  });
+}).catch(() => {});
+</script>
+</body></html>
