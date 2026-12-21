@@ -22,6 +22,11 @@
         "price": 499,
         "days": 180
       }
+    },
+    "chapters": {
+      "HISTORY": [
+        "chapter 1"
+      ]
     }
   },
   "OTET PAPER 1": {
