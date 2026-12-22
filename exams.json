@@ -52,5 +52,12 @@
     },
     "price": 500,
     "days": 365
+  },
+  "CA": {
+    "subjects": {},
+    "folders": {},
+    "price": 10,
+    "days": 30,
+    "status": "published"
   }
 }
