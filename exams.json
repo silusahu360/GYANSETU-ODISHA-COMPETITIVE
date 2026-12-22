@@ -1,6 +1,6 @@
 {
   "SSB TGT ARTS": {
-    "price": 699,
+    "price": 599,
     "days": 365,
     "subjects": {
       "CURRENT AFFAIRS": "",
@@ -16,7 +16,6 @@
     },
     "folders": {},
     "status": "published",
-    "offer": 599,
     "plans": {
       "m6": {
         "price": 499,
