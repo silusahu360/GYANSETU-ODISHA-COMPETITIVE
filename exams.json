@@ -1,33 +1,4 @@
 {
-  "SSB TGT ARTS": {
-    "price": 599,
-    "days": 365,
-    "subjects": {
-      "CURRENT AFFAIRS": "",
-      "ODIA": "",
-      "ENGLISH": "",
-      "CHILD DEVELOPMENT": "",
-      "HISTORY": "",
-      "PEDAGOGY": "",
-      "POLITICAL SCIENCE": "",
-      "INDIAN GEOGRAPHY": "",
-      "WORLD GEOGRAPHY": "",
-      "WORLD HISTORY": ""
-    },
-    "folders": {},
-    "status": "published",
-    "plans": {
-      "m6": {
-        "price": 499,
-        "days": 180
-      }
-    },
-    "chapters": {
-      "HISTORY": [
-        "chapter 1"
-      ]
-    }
-  },
   "OTET PAPER 1": {
     "price": 499,
     "days": 365,
