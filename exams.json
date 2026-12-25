@@ -1,12 +1,14 @@
 {
   "OTET PAPER 1": {
-    "price": 499,
-    "days": 365,
+    "price": 0,
+    "days": 90,
     "subjects": {
       "PEDAGOGY": "",
       "CHILD DEVELOPMENT": "",
       "SUBJECT CONTENT": ""
-    }
+    },
+    "folders": {},
+    "status": "published"
   },
   "OTET PAPER 2": {
     "price": 499,
