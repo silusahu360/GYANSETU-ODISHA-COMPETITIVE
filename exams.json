@@ -13,11 +13,21 @@
   },
   "OTET PAPER 2": {
     "price": 499,
-    "days": 365,
+    "days": 180,
     "subjects": {
       "PEDAGOGY": "",
       "CHILD DEVELOPMENT": "",
       "SUBJECT CONTENT": ""
+    },
+    "folders": {},
+    "status": "published",
+    "free": false,
+    "plans": {
+      "m6": {
+        "price": 499,
+        "days": 180,
+        "months": 6
+      }
     }
   }
 }
