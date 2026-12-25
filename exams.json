@@ -9,7 +9,35 @@
       "ODIA": ""
     },
     "folders": {},
-    "status": "published"
+    "status": "published",
+    "chapters": {
+      "ODIA": [
+        "Chapter 1 - ଭାଷା ଓ ବ୍ୟାକରଣ",
+        "Chapter 2 - ଧ୍ୱନି ଓ ବର୍ଣ୍ଣ",
+        "Chapter 3 - ସ୍ୱରବର୍ଣ୍ଣ ଓ ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ",
+        "Chapter 4 - ଶବ୍ଦ ଓ ଶବ୍ଦର ପ୍ରକାର",
+        "Chapter 5 - ରୂଢ଼ି, ଯୋଗିକ ଓ ଯୋଗରୂଢ଼ ଶବ୍ଦ",
+        "Chapter 6 - ପଦ ଓ ପଦର ପ୍ରକାର",
+        "Chapter 7 - ବିଶେଷ୍ୟ",
+        "Chapter 8 - ସର୍ବନାମ",
+        "Chapter 9 - ବିଶେଷଣ",
+        "Chapter 10 - କ୍ରିୟା",
+        "Chapter 11 - ଅବ୍ୟୟ",
+        "Chapter 12 - ଲିଙ୍ଗ",
+        "Chapter 13 - ବଚନ",
+        "Chapter 14 - ପୁରୁଷ",
+        "Chapter 15 - କାରକ ଓ ବିଭକ୍ତି",
+        "Chapter 16 - କାଳ",
+        "Chapter 17 - ବାଚ୍ୟ",
+        "Chapter 18 - ସନ୍ଧି",
+        "Chapter 19 - ସମାସ",
+        "Chapter 20 - ଉପସର୍ଗ",
+        "Chapter 21 - ପ୍ରତ୍ୟୟ",
+        "Chapter 22 - ଣତ୍ୱ ବିଧି",
+        "Chapter 23 - ଷତ୍ୱ ବିଧି",
+        "Chapter 24 - ଶୁଦ୍ଧ ଓ ଅଶୁଦ୍ଧ"
+      ]
+    }
   },
   "OTET PAPER 2": {
     "price": 499,
