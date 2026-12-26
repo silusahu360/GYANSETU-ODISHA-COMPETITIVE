@@ -16,7 +16,8 @@
         "days": 180,
         "months": 6
       }
-    }
+    },
+    "allowDownload": true
   },
   "BSE ODISHA CLASS 10": {
     "subjects": {
