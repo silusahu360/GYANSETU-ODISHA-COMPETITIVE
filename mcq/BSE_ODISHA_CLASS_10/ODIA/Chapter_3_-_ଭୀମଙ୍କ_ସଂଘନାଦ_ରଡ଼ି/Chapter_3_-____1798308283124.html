@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 3 - ଭୀମଙ୍କ ସଂଘନାଦ ରଡ଼ି</title><style>
+:root{--bg:#fff8ef;--card:#fff;--ink:#3b2314;--line:#f6dfc3;--ok:#dcfce7;--bad:#fee2e2}
+@media(prefers-color-scheme:dark){:root{--bg:#17110c;--card:#241b13;--ink:#fff4e8;--line:#4a3725;--ok:#14532d;--bad:#7f1d1d}}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{margin:0;padding:14px 16px;font-size:18px;background:#b84d06;color:#fff}
+main{max-width:720px;margin:0 auto;padding:12px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;white-space:pre-line}
+button{display:block;width:100%;text-align:left;margin-top:8px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit}
+button.ok{background:var(--ok);border-color:#16a34a}button.bad{background:var(--bad);border-color:#dc2626}
+.e{margin-top:8px}#score{position:sticky;bottom:0;padding:12px;text-align:center;font-weight:700;background:var(--card);border-top:1px solid var(--line)}
+</style></head><body><h1>Chapter 3 - ଭୀମଙ୍କ ସଂଘନାଦ ରଡ଼ି</h1><main></main><div id="score"></div><script>
+const Q=[{"q":"ଓଡ଼ିଶାର ରାଜଧାନୀ କଣ?","o":["କଟକ","ଭୁବନେଶ୍ୱର","ପୁରୀ","ସମ୍ବଲପୁର"],"a":1,"e":""}];let right=0,tried=0;
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const show=()=>document.getElementById("score").textContent="Score: "+right+" / "+Q.length+"  (answered "+tried+")";
+Q.forEach((it,i)=>{const d=el("div","","q");d.append(el("b",(i+1)+". "+it.q));
+const bs=it.o.map((o,j)=>{const b=el("button","ABCD"[j]+") "+o);b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[it.a].className="ok";tried++;if(j===it.a)right++;else{b.className="bad";if(parent!==window)parent.postMessage({type:"gs_wrong",q:it.q,ans:"ABCD"[it.a]+") "+it.o[it.a]+(it.e?" | "+it.e:""),sub:document.title},"*")}if(it.e)d.append(el("div",it.e,"e"));show()};d.append(b);return b});
+document.querySelector("main").append(d)});show();
+</script></body></html>
