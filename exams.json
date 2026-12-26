@@ -17,5 +17,14 @@
         "months": 6
       }
     }
+  },
+  "BSE ODISHA CLASS 10": {
+    "subjects": {},
+    "folders": {},
+    "status": "published",
+    "free": true,
+    "allowDownload": false,
+    "price": 0,
+    "days": 365
   }
 }
