@@ -66,5 +66,21 @@
       ]
     },
     "tabs": []
+  },
+  "OSTET": {
+    "subjects": {},
+    "folders": {},
+    "status": "published",
+    "free": false,
+    "allowDownload": true,
+    "price": 499,
+    "days": 365,
+    "plans": {
+      "y1": {
+        "price": 499,
+        "days": 365,
+        "months": 12
+      }
+    }
   }
 }
