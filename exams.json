@@ -19,7 +19,9 @@
     }
   },
   "BSE ODISHA CLASS 10": {
-    "subjects": {},
+    "subjects": {
+      "ODIA": ""
+    },
     "folders": {},
     "status": "published",
     "free": true,
