@@ -9,7 +9,7 @@
     },
     "folders": {},
     "status": "published",
-    "free": false,
+    "free": true,
     "plans": {
       "m6": {
         "price": 499,
