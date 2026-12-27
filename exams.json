@@ -1,7 +1,7 @@
 {
   "OTET PAPER 2": {
-    "price": 499,
-    "days": 180,
+    "price": 0,
+    "days": 365,
     "subjects": {
       "CHILD DEVELOPMENT": "",
       "SUBJECT CONTENT": ""
@@ -9,13 +9,6 @@
     "folders": {},
     "status": "published",
     "free": true,
-    "plans": {
-      "m6": {
-        "price": 499,
-        "days": 180,
-        "months": 6
-      }
-    },
     "allowDownload": true,
     "tabs": [
       "PYQ"
