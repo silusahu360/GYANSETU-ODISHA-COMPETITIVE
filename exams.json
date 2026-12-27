@@ -71,7 +71,9 @@
     ]
   },
   "OAVS TGT SOCIAL STUDIES": {
-    "subjects": {},
+    "subjects": {
+      "GEOGRAPHY": ""
+    },
     "folders": {},
     "status": "published",
     "free": false,
