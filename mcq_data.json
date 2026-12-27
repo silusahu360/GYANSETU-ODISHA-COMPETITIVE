@@ -1114,6 +1114,13 @@
         "file": "mcq/OTET_PAPER_2/PEDAGOGY/Chapter_1/Chapter_1_1798344474756.html",
         "free": true
       }
+    ],
+    "PEDAGOGY::Chapter 2": [
+      {
+        "title": "Chapter 2",
+        "file": "mcq/OTET_PAPER_2/PEDAGOGY/Chapter_2/Chapter_2_1798347958398.html",
+        "free": false
+      }
     ]
   }
 }
