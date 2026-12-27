@@ -17,7 +17,10 @@
         "months": 6
       }
     },
-    "allowDownload": true
+    "allowDownload": true,
+    "tabs": [
+      "PYQ"
+    ]
   },
   "BSE ODISHA CLASS 10": {
     "subjects": {
