@@ -20,7 +20,12 @@
     "allowDownload": true,
     "tabs": [
       "PYQ"
-    ]
+    ],
+    "chapters": {
+      "PEDAGOGY": [
+        "Chapter 1"
+      ]
+    }
   },
   "BSE ODISHA CLASS 10": {
     "subjects": {
