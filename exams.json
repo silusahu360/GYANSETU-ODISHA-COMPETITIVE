@@ -62,7 +62,14 @@
   },
   "OTET PAPER 2 ARTS": {
     "subjects": {},
-    "folders": {},
+    "folders": {
+      "PEDAGOGY": {
+        "note": "",
+        "driveUrl": "",
+        "free": false,
+        "status": "published"
+      }
+    },
     "status": "published",
     "free": false,
     "allowDownload": true,
