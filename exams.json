@@ -69,24 +69,5 @@
     "tabs": [
       "BOOK SOLUTION"
     ]
-  },
-  "OAVS TGT SOCIAL STUDIES": {
-    "subjects": {
-      "GEOGRAPHY": "",
-      "POLITICAL SCIENCE": ""
-    },
-    "folders": {},
-    "status": "published",
-    "free": false,
-    "allowDownload": false,
-    "price": 499,
-    "days": 180,
-    "plans": {
-      "m6": {
-        "price": 499,
-        "days": 180,
-        "months": 6
-      }
-    }
   }
 }
