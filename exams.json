@@ -73,31 +73,5 @@
     "allowDownload": true,
     "price": 0,
     "days": 365
-  },
-  "OTET PAPER 2 ARTS": {
-    "subjects": {},
-    "folders": {
-      "PEDAGOGY": {
-        "note": "",
-        "driveUrl": "",
-        "free": false,
-        "status": "published"
-      }
-    },
-    "status": "published",
-    "free": false,
-    "allowDownload": true,
-    "price": 499,
-    "days": 180,
-    "plans": {
-      "m6": {
-        "price": 499,
-        "days": 180,
-        "months": 6
-      }
-    },
-    "tabs": [
-      "PYQ"
-    ]
   }
 }
