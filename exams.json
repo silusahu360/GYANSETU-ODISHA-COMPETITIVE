@@ -50,7 +50,9 @@
     ]
   },
   "OTET PAPER 1": {
-    "subjects": {},
+    "subjects": {
+      "PEDAGOGY": ""
+    },
     "folders": {},
     "status": "published",
     "free": false,
