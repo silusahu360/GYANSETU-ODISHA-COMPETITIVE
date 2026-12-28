@@ -1,25 +1,4 @@
 {
-  "OTET PAPER 2": {
-    "price": 0,
-    "days": 365,
-    "subjects": {
-      "CHILD DEVELOPMENT": "",
-      "SUBJECT CONTENT": ""
-    },
-    "folders": {},
-    "status": "published",
-    "free": true,
-    "allowDownload": true,
-    "tabs": [
-      "PYQ"
-    ],
-    "chapters": {
-      "PEDAGOGY": [
-        "Chapter 1",
-        "Chapter 2"
-      ]
-    }
-  },
   "BSE ODISHA CLASS 10": {
     "subjects": {
       "ENGLISH": "",
