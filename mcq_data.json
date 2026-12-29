@@ -74,6 +74,13 @@
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1RE7kL8sQxoa0y9lz1JPE60TTKy4RnMyr"
       }
     ],
-    "PEDAGOGY": []
+    "PEDAGOGY": [],
+    "PEDAGOGY::Chapter 2": [
+      {
+        "title": "Chapter 2",
+        "file": "fs:mcq__OAVS__PEDAGOGY__Chapter_2__Chapter_2.html",
+        "free": false
+      }
+    ]
   }
 }
