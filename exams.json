@@ -154,7 +154,9 @@
     }
   },
   "JTS": {
-    "subjects": {},
+    "subjects": {
+      "MATH": ""
+    },
     "folders": {},
     "status": "published",
     "free": false,
@@ -167,6 +169,11 @@
         "days": 365,
         "months": 12
       }
+    },
+    "chapters": {
+      "MATH": [
+        "chapter 1"
+      ]
     }
   }
 }
