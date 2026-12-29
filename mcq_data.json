@@ -64,9 +64,7 @@
         "free": false,
         "driveId": "1AGzuFs7RQt4TBjp_eeEGqfDXpgmtl91K",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1AGzuFs7RQt4TBjp_eeEGqfDXpgmtl91K"
-      }
-    ],
-    "PEDAGOGY": [
+      },
       {
         "title": "WhatsApp Image 2026-04-05 at 6.31.38 PM",
         "file": "https://drive.google.com/file/d/1RE7kL8sQxoa0y9lz1JPE60TTKy4RnMyr/preview",
@@ -75,6 +73,7 @@
         "driveId": "1RE7kL8sQxoa0y9lz1JPE60TTKy4RnMyr",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1RE7kL8sQxoa0y9lz1JPE60TTKy4RnMyr"
       }
-    ]
+    ],
+    "PEDAGOGY": []
   }
 }
