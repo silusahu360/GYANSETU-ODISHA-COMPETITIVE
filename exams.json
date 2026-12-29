@@ -75,7 +75,9 @@
     "days": 365
   },
   "OTET PAPER 2": {
-    "subjects": {},
+    "subjects": {
+      "ODIA": ""
+    },
     "folders": {},
     "status": "published",
     "free": false,
