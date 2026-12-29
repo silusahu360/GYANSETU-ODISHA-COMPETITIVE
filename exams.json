@@ -90,6 +90,11 @@
         "days": 180,
         "months": 6
       }
+    },
+    "chapters": {
+      "ODIA": [
+        "Chapter 1"
+      ]
     }
   }
 }
