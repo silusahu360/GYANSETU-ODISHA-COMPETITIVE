@@ -130,7 +130,9 @@
     }
   },
   "OAVS": {
-    "subjects": {},
+    "subjects": {
+      "PEDAGOGY": ""
+    },
     "folders": {},
     "status": "published",
     "free": false,
