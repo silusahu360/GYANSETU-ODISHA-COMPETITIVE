@@ -112,5 +112,21 @@
         "months": 6
       }
     }
+  },
+  "SSB TGT PCM": {
+    "subjects": {},
+    "folders": {},
+    "status": "published",
+    "free": false,
+    "allowDownload": true,
+    "price": 499,
+    "days": 180,
+    "plans": {
+      "m6": {
+        "price": 499,
+        "days": 180,
+        "months": 6
+      }
+    }
   }
 }
