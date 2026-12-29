@@ -130,7 +130,9 @@
     }
   },
   "OAVS": {
-    "subjects": {},
+    "subjects": {
+      "PEDAGOGY": ""
+    },
     "folders": {},
     "status": "published",
     "free": false,
@@ -143,6 +145,11 @@
         "days": 365,
         "months": 12
       }
+    },
+    "chapters": {
+      "PEDAGOGY": [
+        "chapter 1"
+      ]
     }
   }
 }
