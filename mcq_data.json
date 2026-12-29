@@ -76,5 +76,14 @@
     ],
     "PEDAGOGY": [],
     "PEDAGOGY::Chapter 2": []
+  },
+  "JTS": {
+    "MATH::chapter 1": [
+      {
+        "title": "chapter 1",
+        "file": "fs:mcq__JTS__MATH__chapter_1__chapter_1.html",
+        "free": false
+      }
+    ]
   }
 }
