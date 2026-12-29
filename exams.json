@@ -175,21 +175,5 @@
         "chapter 1"
       ]
     }
-  },
-  "JKKJGJHF": {
-    "subjects": {},
-    "folders": {},
-    "status": "published",
-    "free": false,
-    "allowDownload": true,
-    "price": 500,
-    "days": 365,
-    "plans": {
-      "y1": {
-        "price": 500,
-        "days": 365,
-        "months": 12
-      }
-    }
   }
 }
