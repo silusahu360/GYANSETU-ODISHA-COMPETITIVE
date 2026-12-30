@@ -86,22 +86,5 @@
     ],
     "PEDAGOGY": [],
     "PEDAGOGY::Chapter 2": []
-  },
-  "JTS": {
-    "MATH::chapter 1": [
-      {
-        "title": "chapter 1",
-        "file": "fs:mcq__JTS__MATH__chapter_1__chapter_1.html",
-        "free": false
-      },
-      {
-        "title": "chapter 1",
-        "file": "https://drive.google.com/file/d/1LYs49TfCaq9Aa3peqXWJA_mVktF3zuVO/preview",
-        "type": "pdf",
-        "free": false,
-        "driveId": "1LYs49TfCaq9Aa3peqXWJA_mVktF3zuVO",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1LYs49TfCaq9Aa3peqXWJA_mVktF3zuVO"
-      }
-    ]
   }
 }
