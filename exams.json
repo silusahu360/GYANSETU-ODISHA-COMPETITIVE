@@ -200,5 +200,21 @@
         "chapter 1"
       ]
     }
+  },
+  "OSSC CHSL": {
+    "subjects": {},
+    "folders": {},
+    "status": "published",
+    "free": false,
+    "allowDownload": true,
+    "price": 600,
+    "days": 180,
+    "plans": {
+      "m6": {
+        "price": 600,
+        "days": 180,
+        "months": 6
+      }
+    }
   }
 }
