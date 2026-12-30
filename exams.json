@@ -202,7 +202,9 @@
     }
   },
   "OSSC CHSL": {
-    "subjects": {},
+    "subjects": {
+      "HISTORY": ""
+    },
     "folders": {},
     "status": "published",
     "free": false,
