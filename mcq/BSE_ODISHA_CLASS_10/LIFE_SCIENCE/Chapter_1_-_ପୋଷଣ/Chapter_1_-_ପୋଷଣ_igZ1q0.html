@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition MCQ Practice - Class 10</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#edf2f7;font-family:"Noto Sans Oriya","Kalinga",sans-serif;color:#222;line-height:1.8}
+.container{max-width:650px;margin:25px auto;background:white;padding:22px;border-radius:15px;box-shadow:0 4px 20px #0001}
+header{text-align:center;background:#123b68;color:white;padding:20px;border-radius:12px}
+header h1{margin:0;font-size:26px}
+.progress{height:9px;background:#e5e7eb;border-radius:10px;margin:20px 0;overflow:hidden}
+#bar{height:100%;width:0;background:#159b68;transition:.3s}
+.info{display:flex;justify-content:space-between;color:#555;font-size:14px}
+#question{font-size:19px;font-weight:bold;margin:22px 0}
+.option{display:block;width:100%;text-align:left;padding:13px;margin:11px 0;border:1px solid #d5dce5;background:#f8fafc;border-radius:9px;font-size:16px;font-family:inherit;cursor:pointer;color:#222}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#d9f5e2;border:2px solid #169653;color:#11632e}
+.option.wrong{background:#ffe2e2;border:2px solid #dc4444;color:#a00000}
+#solution{display:none;padding:14px;background:#eaf7ee;border-left:5px solid #159b68;border-radius:8px;margin-top:18px}
+#solution h3{margin:0;color:#08783e}
+#next{display:none;width:100%;background:#1265a8;color:white;border:0;padding:14px;border-radius:9px;font-size:17px;font-family:inherit;margin-top:20px;cursor:pointer}
+#next:disabled{opacity:.5}
+#restart{background:#555;color:white;border:0;padding:12px 20px;border-radius:8px;font-size:16px;font-family:inherit;cursor:pointer}
+#result{display:none;text-align:center;padding:20px}
+.score{font-size:42px;color:#087b55;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>ପୋଷଣ (NUTRITION)</h1>
+<p>ଦଶମ ଶ୍ରେଣୀ | ଜୀବ ବିଜ୍ଞାନ</p>
+<p>MCQ Practice Test</p>
+</header>
+
+<div id="quiz">
+<div class="info">
+<span id="count">ପ୍ରଶ୍ନ 1 / 40</span>
+<span id="marks">ମାର୍କ: 0</span>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="question"></div>
+<div id="options"></div>
+<div id="solution">
+<h3 id="status"></h3>
+<p id="answer"></p>
+<p id="explanation"></p>
+</div>
+<button id="next" onclick="nextQuestion()">ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ ➜</button>
+</div>
+
+<div id="result">
+<h2>ଅଭ୍ୟାସ ସମାପ୍ତ</h2>
+<div class="score" id="finalScore"></div>
+<p id="percentage"></p>
+<p id="summary"></p>
+<button id="restart" onclick="restartQuiz()">ପୁନର୍ବାର ଅଭ୍ୟାସ କରନ୍ତୁ</button>
+</div>
+</div>
+
+<script>
+const questions=[
+{q:"ପୋଷଣ କାହାକୁ କୁହାଯାଏ?",o:["କେବଳ ଖାଦ୍ୟ ଗ୍ରହଣ","ଖାଦ୍ୟ ଗ୍ରହଣ ଓ ଉପଯୋଗ","କେବଳ ଶ୍ୱାସକ୍ରିୟା","କେବଳ ରେଚନ"],a:1,e:"ଜୀବ ଖାଦ୍ୟ ଗ୍ରହଣ କରି ତାହାକୁ ଶକ୍ତି, ବୃଦ୍ଧି ଓ କ୍ଷୟପୂରଣ ପାଇଁ ବ୍ୟବହାର କରିବାକୁ ପୋଷଣ କୁହାଯାଏ।"},
+{q:"ଚୟାପଚୟ କେଉଁ ଦୁଇଟି ପ୍ରକ୍ରିୟାର ସମଷ୍ଟି?",o:["ଶ୍ୱସନ ଓ ରେଚନ","ପରିପାକ ଓ ଅବଶୋଷଣ","ଗଠନାତ୍ମକ ଓ ଭଙ୍ଗାତ୍ମକ ଚୟାପଚୟ","ବୃଦ୍ଧି ଓ ବିକାଶ"],a:2,e:"Anabolism ଓ Catabolism ମିଶି Metabolism ହୁଏ।"},
+{q:"ଶରୀରର ମୁଖ୍ୟ ଶକ୍ତି ଉତ୍ସ କେଉଁଟି?",o:["ପୁଷ୍ଟିସାର","ଶ୍ୱେତସାର","ଭିଟାମିନ୍","ଖଣିଜ ଲବଣ"],a:1,e:"ଶ୍ୱେତସାର ଶରୀରକୁ ମୁଖ୍ୟ ଶକ୍ତି ଯୋଗାଇଥାଏ।"},
+{q:"ପୁଷ୍ଟିସାର କେଉଁ ମୌଳିକ ଏକକରେ ଗଠିତ?",o:["ଫ୍ୟାଟି ଏସିଡ୍","ଗ୍ଲୁକୋଜ","ଆମିନୋ ଅମ୍ଳ","ଗ୍ଲିସେରଲ୍"],a:2,e:"ପ୍ରୋଟିନ୍ ଆମିନୋ ଅମ୍ଳରେ ଗଠିତ।"},
+{q:"କେଉଁ ଭିଟାମିନ୍ ଅଭାବରେ ରାତିକଣା ହୁଏ?",o:["ଭିଟାମିନ୍ A","ଭିଟାମିନ୍ B","ଭିଟାମିନ୍ C","ଭିଟାମିନ୍ D"],a:0,e:"ଭିଟାମିନ୍ A ଅଭାବରୁ ରାତିକଣା ହୁଏ।"},
+{q:"ବେରିବେରି କେଉଁ ଭିଟାମିନ୍ ଅଭାବରୁ ହୁଏ?",o:["A","B₁","C","K"],a:1,e:"ଭିଟାମିନ୍ B₁ ଅଭାବରୁ ବେରିବେରି ହୁଏ।"},
+{q:"ସ୍କର୍ଭି କେଉଁ ଭିଟାମିନ୍ ଅଭାବରୁ ହୁଏ?",o:["A","B₁₂","C","D"],a:2,e:"ଭିଟାମିନ୍ C ଅଭାବରୁ ସ୍କର୍ଭି ହୁଏ।"},
+{q:"ରିକେଟ୍ସ କେଉଁ ଭିଟାମିନ୍ ଅଭାବରୁ ହୁଏ?",o:["A","B","C","D"],a:3,e:"ଭିଟାମିନ୍ D ଅଭାବରୁ ରିକେଟ୍ସ ହୁଏ।"},
+{q:"ରକ୍ତ ଜମାଟ ବାନ୍ଧିବାରେ କେଉଁ ଭିଟାମିନ୍ ସାହାଯ୍ୟ କରେ?",o:["A","C","D","K"],a:3,e:"ଭିଟାମିନ୍ K ରକ୍ତ ଜମାଟ ବାନ୍ଧିବାରେ ସାହାଯ୍ୟ କରେ।"},
+{q:"ଘେଙ୍ଗା ରୋଗ କେଉଁ ଖଣିଜ ଲବଣ ଅଭାବରୁ ହୁଏ?",o:["କ୍ୟାଲସିୟମ୍","ଆୟୋଡିନ୍","ଲୌହ","ସୋଡିୟମ୍"],a:1,e:"ଆୟୋଡିନ୍ ଅଭାବରୁ ଘେଙ୍ଗା ହୁଏ।"},
+{q:"ସ୍ୱଭୋଜୀୟ ପୋଷଣର ଉଦାହରଣ କେଉଁଟି?",o:["ମଣିଷ","ସିଂହ","ସବୁଜ ଉଦ୍ଭିଦ","ଛତୁ"],a:2,e:"ସବୁଜ ଉଦ୍ଭିଦ ନିଜ ଖାଦ୍ୟ ନିଜେ ପ୍ରସ୍ତୁତ କରେ।"},
+{q:"ରସାୟନସଂଶ୍ଳେଷୀ ପୋଷଣରେ ଶକ୍ତି କେଉଁଠାରୁ ମିଳେ?",o:["ସୂର୍ଯ୍ୟାଲୋକ","ରାସାୟନିକ ପ୍ରତିକ୍ରିୟା","ଚନ୍ଦ୍ରାଲୋକ","ବାୟୁ"],a:1,e:"ରାସାୟନିକ ପ୍ରତିକ୍ରିୟାରୁ ମିଳୁଥିବା ଶକ୍ତି ବ୍ୟବହାର ହୁଏ।"},
+{q:"ମୃତୋପଜୀବୀୟ ପୋଷଣର ଉଦାହରଣ କେଉଁଟି?",o:["ଛତୁ","ଗାଈ","ମଣିଷ","ଆମିବା"],a:0,e:"ଛତୁ ମୃତ ଓ ପଚାସଢ଼ା ପଦାର୍ଥରୁ ପୋଷଣ ଗ୍ରହଣ କରେ।"},
+{q:"Cuscuta କେଉଁ ପ୍ରକାର ପୋଷଣ କରେ?",o:["ସ୍ୱଭୋଜୀୟ","ପରଜୀବୀୟ","ମୃତୋପଜୀବୀୟ","ସହଜୀବୀୟ"],a:1,e:"Cuscuta ଅନ୍ୟ ଉଦ୍ଭିଦରୁ ଖାଦ୍ୟ ଗ୍ରହଣ କରେ।"},
+{q:"ଲାଇକେନ୍ କେଉଁ ଦୁଇ ଜୀବଙ୍କ ସହଜୀବନ?",o:["ଶୈବାଳ ଓ କବକ","ବ୍ୟାକ୍ଟେରିଆ ଓ କବକ","ଶୈବାଳ ଓ ପ୍ରୋଟୋଜୋଆ","ଶୈବାଳ ଓ ଉଦ୍ଭିଦ"],a:0,e:"ଲାଇକେନ୍ ଶୈବାଳ ଓ କବକର ସହଜୀବୀ ସଂଗଠନ।"},
+{q:"ଆଲୋକସଂଶ୍ଳେଷଣ କେଉଁ ଅଙ୍ଗାଣୁରେ ହୁଏ?",o:["ମାଇଟୋକଣ୍ଡ୍ରିଆ","ରାଇବୋସୋମ୍","କ୍ଲୋରୋପ୍ଲାଷ୍ଟ","ନ୍ୟଷ୍ଟି"],a:2,e:"କ୍ଲୋରୋପ୍ଲାଷ୍ଟ ହେଉଛି ଆଲୋକସଂଶ୍ଳେଷଣର ସ୍ଥାନ।"},
+{q:"ପତ୍ରକୁ ସବୁଜ ରଙ୍ଗ କିଏ ପ୍ରଦାନ କରେ?",o:["ହିମୋଗ୍ଲୋବିନ୍","ପତ୍ରହରିତ","କାରୋଟିନ୍","ମେଲାନିନ୍"],a:1,e:"ପତ୍ରହରିତ ବା Chlorophyll ପତ୍ରକୁ ସବୁଜ ରଙ୍ଗ ଦିଏ।"},
+{q:"ଆଲୋକସଂଶ୍ଳେଷଣରେ କେଉଁ ଗ୍ୟାସ୍ ଗ୍ରହଣ କରାଯାଏ?",o:["ଅମ୍ଳଜାନ","ଯବକ୍ଷାରଜାନ","ଅଙ୍ଗାରକାମ୍ଳ","ହାଇଡ୍ରୋଜେନ୍"],a:2,e:"ଉଦ୍ଭିଦ ଅଙ୍ଗାରକାମ୍ଳ ଗ୍ରହଣ କରେ।"},
+{q:"ଆଲୋକସଂଶ୍ଳେଷଣରେ କେଉଁ ଗ୍ୟାସ୍ ନିର୍ଗତ ହୁଏ?",o:["ଅମ୍ଳଜାନ","ଅଙ୍ଗାରକାମ୍ଳ","ଯବକ୍ଷାରଜାନ","ମିଥେନ୍"],a:0,e:"ଆଲୋକସଂଶ୍ଳେଷଣରେ ଅମ୍ଳଜାନ ନିର୍ଗତ ହୁଏ।"},
+{q:"ଆଲୋକ ପ୍ରକ୍ରିୟା କ୍ଲୋରୋପ୍ଲାଷ୍ଟର କେଉଁଠାରେ ହୁଏ?",o:["ଷ୍ଟ୍ରୋମା","ଥାଇଲାକଏଡ୍ ଝିଲ୍ଲୀ","ସାଇଟୋପ୍ଲାଜମ୍","ନ୍ୟଷ୍ଟି"],a:1,e:"ଆଲୋକ ପ୍ରକ୍ରିୟା ଥାଇଲାକଏଡ୍ ଝିଲ୍ଲୀରେ ହୁଏ।"},
+{q:"କ୍ୟାଲଭିନ୍ ଚକ୍ର କେଉଁଠାରେ ହୁଏ?",o:["ଥାଇଲାକଏଡ୍","ଷ୍ଟ୍ରୋମା","ମାଇଟୋକଣ୍ଡ୍ରିଆ","ରାଇବୋସୋମ୍"],a:1,e:"କ୍ୟାଲଭିନ୍ ଚକ୍ର କ୍ଲୋରୋପ୍ଲାଷ୍ଟର ଷ୍ଟ୍ରୋମାରେ ହୁଏ।"},
+{q:"ଜଳର ଆଲୋକ ବିଶ୍ଳେଷଣକୁ କ'ଣ କୁହାଯାଏ?",o:["ହାଇଡ୍ରୋଲାଇସିସ୍","ଫଟୋଲାଇସିସ୍","ଗ୍ଲାଇକୋଲାଇସିସ୍","ଇମଲସିଫିକେସନ୍"],a:1,e:"ଆଲୋକ ଶକ୍ତି ସାହାଯ୍ୟରେ ଜଳ ଭାଙ୍ଗିବାକୁ ଫଟୋଲାଇସିସ୍ କୁହାଯାଏ।"},
+{q:"ଆଲୋକ ପ୍ରକ୍ରିୟାରେ କେଉଁ ଦୁଇଟି ପଦାର୍ଥ ଉତ୍ପନ୍ନ ହୁଏ?",o:["ATP ଓ NADPH","DNA ଓ RNA","ଗ୍ଲୁକୋଜ ଓ ପ୍ରୋଟିନ୍","ୟୁରିଆ ଓ ଆମୋନିଆ"],a:0,e:"ଆଲୋକ ପ୍ରକ୍ରିୟାରେ ATP ଓ NADPH ଉତ୍ପନ୍ନ ହୁଏ।"},
+{q:"CO₂ ସ୍ଥିରୀକରଣରେ ମୁଖ୍ୟ ଏନ୍‌ଜାଇମ୍ କେଉଁଟି?",o:["ପେପ୍‌ସିନ୍","ରୁବିସ୍କୋ","ଆମାଇଲେଜ୍","ଲାଇପେଜ୍"],a:1,e:"RuBisCO କାର୍ବନ୍ ଡାଇଅକ୍ସାଇଡ୍ ସ୍ଥିରୀକରଣ କରେ।"},
+{q:"ଆଲୋକସଂଶ୍ଳେଷଣରେ ଶକ୍ତି କେଉଁ ରୂପରେ ସଞ୍ଚିତ ହୁଏ?",o:["ଶବ୍ଦ ଶକ୍ତି","ରାସାୟନିକ ଶକ୍ତି","ତାପ ଶକ୍ତି","ଯାନ୍ତ୍ରିକ ଶକ୍ତି"],a:1,e:"ସୌରଶକ୍ତି ରାସାୟନିକ ଶକ୍ତିରେ ପରିଣତ ହୁଏ।"},
+{q:"ଆମିବା କେଉଁ ଅଙ୍ଗ ଦ୍ୱାରା ଖାଦ୍ୟ ଗ୍ରହଣ କରେ?",o:["ସିଲିଆ","କୂଟପାଦ","ଫ୍ଲାଜେଲା","ପକ୍ଷ"],a:1,e:"ଆମିବା କୂଟପାଦ ଦ୍ୱାରା ଖାଦ୍ୟକୁ ଘେରି ଗ୍ରହଣ କରେ।"},
+{q:"ଆମିବାରେ ଖାଦ୍ୟ ହଜମ କେଉଁଠାରେ ହୁଏ?",o:["ନ୍ୟଷ୍ଟି","ଖାଦ୍ୟ ଗହ୍ୱର","କୋଷ ଝିଲ୍ଲୀ","କୂଟପାଦ"],a:1,e:"ଖାଦ୍ୟ ଗହ୍ୱରରେ ଏନ୍‌ଜାଇମ୍ ଦ୍ୱାରା ଖାଦ୍ୟ ହଜମ ହୁଏ।"},
+{q:"ପ୍ରାଣୀସମ ପୋଷଣର ପ୍ରଥମ ପର୍ଯ୍ୟାୟ କେଉଁଟି?",o:["ପରିପାକ","ଅବଶୋଷଣ","ଖାଦ୍ୟ ଗ୍ରହଣ","ଆତ୍ମୀକରଣ"],a:2,e:"ପ୍ରାଣୀସମ ପୋଷଣର ପ୍ରଥମ ପର୍ଯ୍ୟାୟ ହେଉଛି Ingestion।"},
+{q:"ମଣିଷର ଶରୀରର ସବୁଠାରୁ ବଡ଼ ଗ୍ରନ୍ଥି କେଉଁଟି?",o:["ଅଗ୍ନାଶୟ","ଯକୃତ","ଥାଇରଏଡ୍","ଲାଳଗ୍ରନ୍ଥି"],a:1,e:"ଯକୃତ ହେଉଛି ମଣିଷ ଶରୀରର ସବୁଠାରୁ ବଡ଼ ଗ୍ରନ୍ଥି।"},
+{q:"ଲାଳରେ କେଉଁ ଏନ୍‌ଜାଇମ୍ ଥାଏ?",o:["ପେପ୍‌ସିନ୍","ଟ୍ରିପ୍‌ସିନ୍","ଆମାଇଲେଜ୍","ଲାଇପେଜ୍"],a:2,e:"ଲାଳରେ ସାଲାଇଭାରୀ ଆମାଇଲେଜ୍ ଥାଏ।"},
+{q:"ପାକସ୍ଥଳୀରେ କେଉଁ ଅମ୍ଳ ଥାଏ?",o:["ସଲଫ୍ୟୁରିକ୍ ଅମ୍ଳ","ହାଇଡ୍ରୋକ୍ଲୋରିକ୍ ଅମ୍ଳ","ନାଇଟ୍ରିକ୍ ଅମ୍ଳ","ଏସିଟିକ୍ ଅମ୍ଳ"],a:1,e:"ପାକସ୍ଥଳୀରେ HCl ରହିଥାଏ।"},
+{q:"ପାକସ୍ଥଳୀରେ ପୁଷ୍ଟିସାର ହଜମ କରୁଥିବା ଏନ୍‌ଜାଇମ୍ କେଉଁଟି?",o:["ଆମାଇଲେଜ୍","ପେପ୍‌ସିନ୍","ମାଲ୍ଟେଜ୍","ଲାକ୍ଟେଜ୍"],a:1,e:"ପେପ୍‌ସିନ୍ ପୁଷ୍ଟିସାରର ପରିପାକ କରେ।"},
+{q:"ଖାଦ୍ୟକୁ ପାକସ୍ଥଳୀକୁ ନେବାରେ କେଉଁ ଗତି ସାହାଯ୍ୟ କରେ?",o:["ବିସରଣ","ପେରିଷ୍ଟାଲସିସ୍","ଅସ୍ମୋସିସ୍","ଶ୍ୱସନ"],a:1,e:"ପେରିଷ୍ଟାଲସିସ୍ ଦ୍ୱାରା ଖାଦ୍ୟ ଗ୍ରାସନଳୀରେ ଆଗକୁ ଗତି କରେ।"},
+{q:"ପିତ୍ତରସ କେଉଁ ଅଙ୍ଗରେ ଉତ୍ପନ୍ନ ହୁଏ?",o:["ପାକସ୍ଥଳୀ","ଅଗ୍ନାଶୟ","ଯକୃତ","କ୍ଷୁଦ୍ରାନ୍ତ୍ର"],a:2,e:"ଯକୃତରେ ପିତ୍ତରସ ଉତ୍ପନ୍ନ ହୁଏ।"},
+{q:"ପିତ୍ତରସ କେଉଁଠାରେ ସଞ୍ଚିତ ହୁଏ?",o:["ପାକସ୍ଥଳୀ","ପିତ୍ତାଶୟ","ଅଗ୍ନାଶୟ","ମଳାଶୟ"],a:1,e:"ପିତ୍ତରସ ପିତ୍ତାଶୟରେ ସଞ୍ଚିତ ହୁଏ।"},
+{q:"ପିତ୍ତରସରେ କ'ଣ ନଥାଏ?",o:["ପିତ୍ତଲବଣ","ପିତ୍ତ ରଞ୍ଜକ","ପାଚକ ଏନ୍‌ଜାଇମ୍","ଜଳ"],a:2,e:"ପିତ୍ତରସରେ କୌଣସି ପାଚକ ଏନ୍‌ଜାଇମ୍ ନଥାଏ।"},
+{q:"ଅଗ୍ନାଶୟ କେଉଁ ପ୍ରକାର ଗ୍ରନ୍ଥି?",o:["ଅନ୍ତଃସ୍ରାବୀ","ବହିଃସ୍ରାବୀ","ମିଶ୍ର","କେବଳ ଲାଳଗ୍ରନ୍ଥି"],a:2,e:"ଅଗ୍ନାଶୟ ଅନ୍ତଃସ୍ରାବୀ ଓ ବହିଃସ୍ରାବୀ ଉଭୟ କାର୍ଯ୍ୟ କରେ।"},
+{q:"ଇନ୍‌ସୁଲିନ୍ କେଉଁ ଗ୍ରନ୍ଥିରୁ କ୍ଷରିତ ହୁଏ?",o:["ଯକୃତ","ଅଗ୍ନାଶୟ","ଥାଇରଏଡ୍","ପିଟୁଇଟାରୀ"],a:1,e:"ଅଗ୍ନାଶୟର ବିଟା କୋଷରୁ ଇନ୍‌ସୁଲିନ୍ କ୍ଷରିତ ହୁଏ।"},
+{q:"ହଜମ ହୋଇଥିବା ଖାଦ୍ୟର ମୁଖ୍ୟ ଅବଶୋଷଣ କେଉଁଠାରେ ହୁଏ?",o:["ପାକସ୍ଥଳୀ","ବୃହଦନ୍ତ୍ର","କ୍ଷୁଦ୍ରାନ୍ତ୍ର","ଗ୍ରାସନଳୀ"],a:2,e:"କ୍ଷୁଦ୍ରାନ୍ତ୍ରରେ ପୋଷକ ପଦାର୍ଥର ମୁଖ୍ୟ ଅବଶୋଷଣ ହୁଏ।"},
+{q:"ଭିଲାଇର ମୁଖ୍ୟ କାର୍ଯ୍ୟ କ'ଣ?",o:["ଖାଦ୍ୟ ଗ୍ରହଣ","ଖାଦ୍ୟ ମନ୍ଥନ","ଶୋଷଣ କ୍ଷେତ୍ରଫଳ ବୃଦ୍ଧି","ମଳ ନିଷ୍କାସନ"],a:2,e:"ଭିଲାଇ କ୍ଷୁଦ୍ରାନ୍ତ୍ରର ଶୋଷଣ କ୍ଷେତ୍ରଫଳ ବୃଦ୍ଧି କରେ।"},
+{q:"ବୃହଦନ୍ତ୍ରର ମୁଖ୍ୟ କାର୍ଯ୍ୟ କ'ଣ?",o:["ପୁଷ୍ଟିସାର ହଜମ","ଜଳ ଓ ଲବଣ ଶୋଷଣ","ପିତ୍ତରସ ଉତ୍ପାଦନ","ଲାଳ କ୍ଷରଣ"],a:1,e:"ବୃହଦନ୍ତ୍ରରେ ଜଳ ଓ ଲବଣ ଶୋଷିତ ହୁଏ।"},
+{q:"ଚର୍ବିର ପରିପାକର ଶେଷ ଉତ୍ପାଦ କ'ଣ?",o:["ଗ୍ଲୁକୋଜ","ଆମିନୋ ଅମ୍ଳ","ଫ୍ୟାଟି ଏସିଡ୍ ଓ ଗ୍ଲିସେରଲ୍","ମାଲ୍ଟୋଜ୍"],a:2,e:"ଲାଇପେଜ୍ ଚର୍ବିକୁ ଫ୍ୟାଟି ଏସିଡ୍ ଓ ଗ୍ଲିସେରଲ୍‌ରେ ଭାଙ୍ଗେ।"},
+{q:"କୋଷର ଶକ୍ତି ମୁଦ୍ରା କାହାକୁ କୁହାଯାଏ?",o:["DNA","ATP","RNA","ADP"],a:1,e:"ATP କୋଷର ଶକ୍ତି ମୁଦ୍ରା ଅଟେ।"}
+];
+
+let current=0,score=0,answered=false;
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById("count").innerText=`ପ୍ରଶ୍ନ ${current+1} / ${questions.length}`;
+ document.getElementById("marks").innerText=`ମାର୍କ: ${score}`;
+ document.getElementById("bar").style.width=(current/questions.length*100)+"%";
+ document.getElementById("question").innerText=(current+1)+". "+q.q;
+ document.getElementById("options").innerHTML="";
+ q.o.forEach((op,i)=>{
+ let btn=document.createElement("button");
+ btn.className="option";
+ btn.innerText="("+String.fromCharCode(65+i)+") "+op;
+ btn.onclick=()=>checkAnswer(i);
+ document.getElementById("options").appendChild(btn);
+ });
+ document.getElementById("solution").style.display="none";
+ document.getElementById("next").style.display="none";
+ document.getElementById("next").innerText=current===questions.length-1?"ଫଳାଫଳ ଦେଖନ୍ତୁ":"ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ ➜";
+}
+
+function checkAnswer(choice){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ if(choice===q.a)score++;
+ document.querySelectorAll(".option").forEach((btn,i)=>{
+ btn.disabled=true;
+ if(i===q.a)btn.classList.add("correct");
+ else if(i===choice)btn.classList.add("wrong");
+ });
+ document.getElementById("status").innerText=choice===q.a?"✓ ସଠିକ୍ ଉତ୍ତର!":"✗ ଭୁଲ ଉତ୍ତର!";
+ document.getElementById("answer").innerHTML="<b>ସଠିକ୍ ଉତ୍ତର:</b> "+q.o[q.a];
+ document.getElementById("explanation").innerText=q.e;
+ document.getElementById("solution").style.display="block";
+ document.getElementById("marks").innerText=`ମାର୍କ: ${score}`;
+ document.getElementById("next").style.display="block";
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<questions.length)showQuestion();
+ else showResult();
+}
+
+function showResult(){
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").innerText=score+" / "+questions.length;
+ document.getElementById("percentage").innerText="ପ୍ରାପ୍ତ ନମ୍ବର: "+(score/questions.length*100).toFixed(1)+"%";
+ document.getElementById("summary").innerText="ସଠିକ୍ ଉତ୍ତର: "+score+" | ଭୁଲ ଉତ୍ତର: "+(questions.length-score);
+}
+
+function restartQuiz(){
+ current=0;score=0;
+ document.getElementById("quiz").style.display="block";
+ document.getElementById("result").style.display="none";
+ showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
